@@ -211,7 +211,16 @@ class CalStagingRouter:
                     value=json.loads(row['value'],object_pairs_hook=strict_object)
                     if type(value) is not dict or set(value)!={'format','attribution_ref','quote'} or value['format']!='loci.attributed_quote.v1' or value['attribution_ref']!=candidate.attribution_ref or value['quote']!=ref.quote or candidate.statement!=ref.quote:raise ValueError('exact source-attributed quotation required')
                     text(candidate.attribution_ref,256);attribution=candidate.attribution_ref
-                elif ref.quote not in row['value']:raise ValueError('quoted evidence not present')
+                elif ref.quote not in row['value']:
+                    # JSON escaping in completed-stream sources must not erase
+                    # literal Unicode/quoted evidence. Integrity is checked again;
+                    # this creates no consent, paraphrase or model-truth shortcut.
+                    from .stream_relevance import decode_stream_record
+                    try:
+                        decoded=decode_stream_record(row,identity,occurred_at=0)
+                    except (ValueError,KeyError,TypeError):
+                        raise ValueError('quoted evidence not present') from None
+                    if ref.quote not in decoded.text:raise ValueError('quoted evidence not present')
                 citations.append({'record_id':ref.record_id,'revision_id':ref.revision_id,'content_sha256':ref.content_sha256,'quote':ref.quote});rows.append(row)
             if candidate.kind=='source_quote' and candidate.statement not in [r.quote for r in candidate.sources]:raise ValueError('observation must remain literal source quotation')
             if candidate.kind in HYPOTHESES:

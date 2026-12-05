@@ -21,17 +21,26 @@ def _finite(value, name):
     return result
 
 
+def normalized_embedding(values):
+    """Stable unit vector for request-local reuse; no persistent/shared cache.
+
+    Preparation performs the same strict finite-component and nonzero checks as
+    cosine_similarity. Vector-space/model and authorization binding remain external.
+    """
+    if not isinstance(values,(tuple,list)) or not values:
+        raise ValueError('nonempty vector required')
+    values=[_finite(v,'vector component') for v in values]
+    scale=max(abs(v) for v in values)
+    if not scale:raise ValueError('zero vector has no cosine similarity')
+    values=[v/scale for v in values]
+    norm=math.sqrt(math.fsum(v*v for v in values))
+    return tuple(v/norm for v in values)
+
+
 def cosine_similarity(left, right):
     if not isinstance(left,(tuple,list)) or not isinstance(right,(tuple,list)) or not left or len(left)!=len(right):
         raise ValueError('nonempty equal-dimensional vectors required')
-    def unit(values):
-        values=[_finite(v,'vector component') for v in values]
-        scale=max(abs(v) for v in values)
-        if not scale:raise ValueError('zero vector has no cosine similarity')
-        values=[v/scale for v in values]
-        norm=math.sqrt(math.fsum(v*v for v in values))
-        return [v/norm for v in values]
-    a,b=unit(left),unit(right)
+    a,b=normalized_embedding(left),normalized_embedding(right)
     return max(-1.0,min(1.0,math.fsum(x*y for x,y in zip(a,b))))
 
 
