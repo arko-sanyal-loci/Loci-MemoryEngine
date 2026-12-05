@@ -10,8 +10,8 @@ Ported from `arko-sanyal-loci/loci-memory-engine-1` [legacy] (consolidated Nov 2
 
 Requires [Ollama](https://ollama.com) running locally:
 ```bash
-ollama pull nomic-embed-text   # embeddings
-ollama pull llama3.2            # generation (compact lane)
+ollama pull nomic-embed-text:v1.5   # embeddings
+ollama pull loci-coder:7b             # generation (compact lane)
 ollama serve
 ```
 
@@ -53,8 +53,8 @@ All settings are environment-overridable via `rag/config.py`:
 | Variable | Default | Meaning |
 |---|---|---|
 | `RAG_OLLAMA_HOST` | `http://127.0.0.1:11434` | Ollama server URL |
-| `RAG_EMBEDDING_MODEL` | `nomic-embed-text` | Embedding model |
-| `RAG_LLM_MODEL` | `llama3.2` | Compact-lane generation model |
+| `RAG_EMBEDDING_MODEL` | `nomic-embed-text:v1.5` | Embedding model |
+| `RAG_LLM_MODEL` | `loci-coder:7b` | Compact-lane generation model |
 | `RAG_EXPAND_HOST` / `RAG_EXPAND_MODEL` | unset | Expand-lane (high-param) model |
 | `RAG_DB_PATH` | `./loci_rag.db` | SQLite file containing chunks, vectors and FTS indexes |
 | `RAG_CHROMA_DB_PATH` | unset | Deprecated fallback used only when `RAG_DB_PATH` is empty or unset; must name a SQLite file, not a legacy directory |

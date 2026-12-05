@@ -7,8 +7,8 @@ See USER_GUIDE.md for the full table.
 import os
 
 OLLAMA_HOST = os.environ.get("RAG_OLLAMA_HOST", "http://127.0.0.1:11434")
-EMBEDDING_MODEL = os.environ.get("RAG_EMBEDDING_MODEL", "nomic-embed-text")
-LLM_MODEL = os.environ.get("RAG_LLM_MODEL", "llama3.2")
+EMBEDDING_MODEL = os.environ.get("RAG_EMBEDDING_MODEL", "nomic-embed-text:v1.5")
+LLM_MODEL = os.environ.get("RAG_LLM_MODEL", "loci-coder:7b")
 OLLAMA_CONNECT_TIMEOUT_SECONDS = float(
     os.environ.get("RAG_OLLAMA_CONNECT_TIMEOUT_SECONDS", "10")
 )

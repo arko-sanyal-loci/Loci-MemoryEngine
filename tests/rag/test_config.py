@@ -20,13 +20,13 @@ def test_compact_and_embedding_default_to_the_existing_ollama_host(monkeypatch):
     monkeypatch.delenv("RAG_EMBEDDING_HOST", raising=False)
     monkeypatch.delenv("RAG_COMPACT_MODEL", raising=False)
     monkeypatch.setenv("RAG_OLLAMA_HOST", "http://127.0.0.1:11434")
-    monkeypatch.setenv("RAG_LLM_MODEL", "llama3.2")
+    monkeypatch.setenv("RAG_LLM_MODEL", "loci-coder:7b")
 
     reloaded = importlib.reload(config)
 
     assert reloaded.COMPACT_HOST == reloaded.OLLAMA_HOST == "http://127.0.0.1:11434"
     assert reloaded.EMBEDDING_HOST == reloaded.OLLAMA_HOST
-    assert reloaded.COMPACT_MODEL == reloaded.LLM_MODEL == "llama3.2"
+    assert reloaded.COMPACT_MODEL == reloaded.LLM_MODEL == "loci-coder:7b"
 
 
 def test_compact_host_can_be_overridden_independently_of_ollama_host(monkeypatch):
