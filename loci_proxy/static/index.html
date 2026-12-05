@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOCI Proxy</title>
+<style>
+/* ── Tokens ──────────────────────────────────────────────────────── */
+:root {
+  --bg:       #0d1117;
+  --surface:  #161b22;
+  --border:   #30363d;
+  --fg:       #e6edf3;
+  --muted:    #8b949e;
+  --accent:   #58a6ff;
+  --green:    #3fb950;
+  --red:      #f85149;
+  --amber:    #d29922;
+  --purple:   #bc8cff;
+  --radius:   10px;
+  color-scheme: dark;
+}
+
+/* ── Reset ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+a { color: var(--accent); text-decoration: none }
+a:hover { text-decoration: underline }
+
+/* ── Layout ──────────────────────────────────────────────────────── */
+.shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0 16px;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+}
+.logo-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, #1f6feb 0%, #bc8cff 100%);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; line-height: 1;
+}
+.tagline { color: var(--muted); font-size: 12px; font-weight: 400 }
+
+.user-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.user-pic {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.user-pic img { width: 100%; height: 100%; object-fit: cover }
+.user-name { font-size: 13px; color: var(--muted) }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  transition: background .15s;
+  text-decoration: none;
+}
+.btn:hover { background: #21262d; text-decoration: none }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #0d1117 }
+.btn-primary:hover { background: #79b8ff; border-color: #79b8ff }
+
+/* ── Section header ──────────────────────────────────────────────── */
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 28px 0 12px;
+}
+
+/* ── Status dot ──────────────────────────────────────────────────── */
+.dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.dot-green  { background: var(--green) }
+.dot-red    { background: var(--red) }
+.dot-amber  { background: var(--amber) }
+.dot-spin   { background: var(--border); animation: spin-pulse 1.2s ease-in-out infinite }
+@keyframes spin-pulse {
+  0%, 100% { opacity: .3 } 50% { opacity: 1 }
+}
+
+/* ── Backend pills ───────────────────────────────────────────────── */
+.backends {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.backend-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+.backend-name { font-weight: 600 }
+.backend-url { color: var(--muted); font-size: 12px }
+
+/* ── Tier cards ──────────────────────────────────────────────────── */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.tier-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.tier-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.tier-small::before  { background: linear-gradient(90deg, #1f6feb, #58a6ff) }
+.tier-medium::before { background: linear-gradient(90deg, #bc8cff, #d2a8ff) }
+.tier-large::before  { background: linear-gradient(90deg, #d29922, #f0a834) }
+
+.tier-header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  margin-bottom: 14px;
+}
+.tier-name {
+  font-size: 15px; font-weight: 700;
+  text-transform: capitalize;
+}
+.tier-grades {
+  font-size: 11px; color: var(--muted); font-weight: 400;
+  background: #21262d; border-radius: 4px; padding: 2px 6px;
+  margin-top: 2px;
+  display: inline-block;
+}
+.tier-badge {
+  font-size: 11px; font-weight: 600; padding: 3px 8px;
+  border-radius: 20px; white-space: nowrap;
+}
+.badge-ollama { background: #1f3f70; color: #79b8ff }
+.badge-ipex   { background: #3f2065; color: #d2a8ff }
+
+.tier-model {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 12px; color: var(--accent);
+  margin-bottom: 14px;
+  word-break: break-all;
+}
+
+/* VRAM bar */
+.vram-label {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; color: var(--muted); margin-bottom: 5px;
+}
+.vram-bar {
+  height: 6px; border-radius: 3px;
+  background: var(--border);
+  overflow: hidden; margin-bottom: 14px;
+}
+.vram-fill {
+  height: 100%; border-radius: 3px;
+  transition: width .5s ease;
+}
+.vram-small  .vram-fill { background: linear-gradient(90deg, #1f6feb, #58a6ff) }
+.vram-medium .vram-fill { background: linear-gradient(90deg, #bc8cff, #d2a8ff) }
+.vram-large  .vram-fill { background: linear-gradient(90deg, #d29922, #f0a834) }
+
+.tier-stats {
+  display: flex; gap: 20px;
+  font-size: 12px; color: var(--muted);
+}
+.stat-val { font-weight: 700; color: var(--fg); display: block }
+
+/* ── Route table ─────────────────────────────────────────────────── */
+.route-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.route-table th {
+  text-align: left; font-weight: 600;
+  color: var(--muted); font-size: 11px; letter-spacing: .05em; text-transform: uppercase;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.route-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #21262d;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+}
+.route-table tr:last-child td { border-bottom: none }
+.route-table tr:hover td { background: #161b22 }
+.tag {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  padding: 1px 7px; border-radius: 20px;
+}
+.tag-ollama { background: #1f3f70; color: #79b8ff }
+.tag-ipex   { background: #3f2065; color: #d2a8ff }
+
+/* ── Footer ──────────────────────────────────────────────────────── */
+.footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 12px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  flex-wrap: wrap;
+}
+.refresh-ts { font-variant-numeric: tabular-nums }
+
+/* ── Login page ──────────────────────────────────────────────────── */
+.login-wrap {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 20px;
+}
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 40px 48px;
+  text-align: center;
+  max-width: 380px; width: 100%;
+}
+.login-logo { font-size: 40px; margin-bottom: 10px }
+.login-title { font-size: 20px; font-weight: 700; margin-bottom: 6px }
+.login-sub { color: var(--muted); font-size: 13px; margin-bottom: 28px }
+.btn-google {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 11px 16px;
+  border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--fg); font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: background .15s; text-decoration: none;
+}
+.btn-google:hover { background: #21262d; text-decoration: none }
+.btn-google svg { flex-shrink: 0 }
+
+/* ── Misc ────────────────────────────────────────────────────────── */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.empty { color: var(--muted); padding: 20px; text-align: center }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+// ── State ─────────────────────────────────────────────────────────────────
+let state = { loading: true, data: null, error: null, lastRefresh: null };
+
+// ── Fetch status ──────────────────────────────────────────────────────────
+async function fetchStatus() {
+  try {
+    const r = await fetch('/api/status');
+    if (r.status === 401 || r.status === 403) {
+      showLogin();
+      return;
+    }
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    state.data = await r.json();
+    state.error = null;
+    state.lastRefresh = new Date();
+  } catch (e) {
+    state.error = e.message;
+  }
+  state.loading = false;
+  render();
+}
+
+// ── Render ────────────────────────────────────────────────────────────────
+function render() {
+  const root = document.getElementById('root');
+  if (state.loading) {
+    root.innerHTML = `<div class="login-wrap"><div style="color:var(--muted)">Loading…</div></div>`;
+    return;
+  }
+  if (state.error && !state.data) {
+    root.innerHTML = `<div class="shell"><p style="color:var(--red);margin-top:40px">Error: ${state.error}</p></div>`;
+    return;
+  }
+
+  const d = state.data;
+  const user = d.user;
+  const backends = d.backends;
+  const tiers = d.tiers;
+  const routes = d.model_routes || {};
+
+  root.innerHTML = `
+  <div class="shell">
+    ${renderHeader(user)}
+    ${renderBackends(backends)}
+    ${renderTiers(tiers)}
+    ${renderRoutes(routes)}
+    ${renderFooter()}
+  </div>`;
+}
+
+function renderHeader(user) {
+  const userHtml = user
+    ? `<div class="user-row">
+        <div class="user-pic">${user.picture ? `<img src="${esc(user.picture)}" alt="">` : '👤'}</div>
+        <span class="user-name">${esc(user.name || user.email)}</span>
+        <a href="/logout" class="btn">Sign out</a>
+       </div>`
+    : `<a href="/login" class="btn btn-primary">Sign in with Google</a>`;
+
+  return `<header>
+    <div>
+      <div class="logo">
+        <div class="logo-icon">⬡</div>
+        <div>
+          LOCI Proxy
+          <div class="tagline">Billo Tech · Dual-GPU Inference Router</div>
+        </div>
+      </div>
+    </div>
+    ${userHtml}
+  </header>`;
+}
+
+function renderBackends(backends) {
+  const pills = Object.entries(backends).map(([name, b]) => {
+    const cls = b.healthy ? 'dot-green' : 'dot-red';
+    const label = b.healthy ? 'online' : 'offline';
+    return `<div class="backend-pill">
+      <span class="dot ${cls}"></span>
+      <span class="backend-name">${name === 'ollama' ? 'Ollama (CUDA)' : 'IPEX-LLM (XPU)'}</span>
+      <span class="backend-url">${esc(b.url)}</span>
+    </div>`;
+  }).join('');
+
+  return `<div class="section-title">Backends</div>
+    <div class="backends">${pills}</div>`;
+}
+
+function renderTiers(tiers) {
+  const cards = Object.entries(tiers).map(([tier, t]) => {
+    const pct = Math.round((t.vram_gb / t.vram_total_gb) * 100);
+    const badgeClass = t.backend === 'ollama' ? 'badge-ollama' : 'badge-ipex';
+    return `<div class="tier-card tier-${tier}">
+      <div class="tier-header">
+        <div>
+          <div class="tier-name">${tier}</div>
+          <span class="tier-grades">Grades ${esc(t.grades)}</span>
+        </div>
+        <span class="tier-badge ${badgeClass}">${esc(t.backend)}</span>
+      </div>
+      <div class="tier-model">${esc(t.model)}</div>
+      <div class="vram-label">
+        <span>VRAM</span>
+        <span>${t.vram_gb} GB / ${t.vram_total_gb} GB</span>
+      </div>
+      <div class="vram-bar vram-${tier}">
+        <div class="vram-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="tier-stats">
+        <div>
+          <span class="stat-val">${esc(t.tok_s)} t/s</span>
+          Throughput
+        </div>
+        <div>
+          <span class="stat-val">${esc(t.device)}</span>
+          Device
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `<div class="section-title">Model Tiers</div>
+    <div class="tiers">${cards}</div>`;
+}
+
+function renderRoutes(routes) {
+  const entries = Object.entries(routes);
+  const rows = entries.map(([model, backend]) =>
+    `<tr>
+      <td>${esc(model)}</td>
+      <td><span class="tag tag-${backend}">${esc(backend)}</span></td>
+    </tr>`
+  ).join('');
+
+  return `<div class="section-title">Model Routing Table</div>
+    <div class="table-wrap">
+      <table class="route-table">
+        <thead><tr><th>Model</th><th>Backend</th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="2" class="empty">No routes configured</td></tr>'}</tbody>
+      </table>
+    </div>`;
+}
+
+function renderFooter() {
+  const ts = state.lastRefresh
+    ? state.lastRefresh.toLocaleTimeString()
+    : '—';
+  return `<div class="footer">
+    <span>LOCI Engine · Billo Tech</span>
+    <span class="refresh-ts">Last refresh: ${ts}</span>
+  </div>`;
+}
+
+// ── Login page ────────────────────────────────────────────────────────────
+function showLogin() {
+  const root = document.getElementById('root');
+  root.innerHTML = `
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">⬡</div>
+      <div class="login-title">LOCI Proxy</div>
+      <div class="login-sub">Sign in to access the GPU inference dashboard</div>
+      <a href="/login" class="btn-google">
+        <svg width="18" height="18" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.1l6.7-6.7C35.8 2.4 30.2 0 24 0 14.7 0 6.7 5.5 2.7 13.5l7.8 6C12.3 13.3 17.7 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.4 5.7c4.4-4 6.9-10 6.9-16.9z"/>
+          <path fill="#FBBC05" d="M10.5 28.5A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.7-4.5l-7.8-6A23.9 23.9 0 0 0 0 24c0 3.9.9 7.5 2.5 10.7l7.9-6.2z"/>
+          <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.2 1.5-5 2.3-8.5 2.3-6.3 0-11.6-3.8-13.5-9.3l-7.9 6.2C6.7 42.5 14.7 48 24 48z"/>
+        </svg>
+        Continue with Google
+      </a>
+    </div>
+  </div>`;
+}
+
+// ── Escape ────────────────────────────────────────────────────────────────
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// ── Boot ──────────────────────────────────────────────────────────────────
+fetchStatus();
+// Auto-refresh every 15 s
+setInterval(fetchStatus, 15_000);
+</script>
+</body>
+</html>

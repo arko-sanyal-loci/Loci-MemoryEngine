@@ -191,3 +191,84 @@ that match the routing table in `proxy_config.yaml`.
 - Cloudflare Tunnel encrypts all traffic end-to-end.
 - The proxy binds to `0.0.0.0` locally but Cloudflare is the only entry point.
 - Rotate the API key: change it in `proxy_config.yaml` and restart.
+
+---
+
+## GUI Dashboard + Google OAuth (`proxy_server.py`)
+
+`proxy_server.py` is a drop-in companion that adds a web dashboard and
+Google OAuth login on top of the existing proxy logic.
+
+```
+Browser (Google login)
+       │
+       ▼  HTTPS
+Cloudflare Tunnel
+       │
+       ▼
+localhost:8081  ← LOCI Proxy GUI (proxy_server.py)
+       │  Bearer token still works for API clients ↗
+       ├──► localhost:11434  Ollama (CUDA)   RTX 5060 Ti  small/medium
+       └──► localhost:8001   IPEX-LLM (XPU)  Arc B70      large
+```
+
+### Step 1 — Install GUI dependencies
+
+```bash
+pip install -r loci_proxy/requirements_gui.txt
+```
+
+### Step 2 — Create a Google OAuth client
+
+1. Open [console.cloud.google.com](https://console.cloud.google.com) → **APIs & Services** → **Credentials**.
+2. Click **Create Credentials** → **OAuth 2.0 Client ID** → **Web application**.
+3. Under **Authorized redirect URIs** add:
+   - `http://localhost:8081/auth/callback` (development)
+   - `https://YOUR_TUNNEL.trycloudflare.com/auth/callback` (production)
+4. Copy the **Client ID** and **Client secret**.
+
+### Step 3 — Configure `.env`
+
+```bash
+cp loci_proxy/.env.example loci_proxy/.env
+# Then edit loci_proxy/.env with your values:
+#   GOOGLE_CLIENT_ID=...
+#   GOOGLE_CLIENT_SECRET=...
+#   SESSION_SECRET=$(python -c "import secrets; print(secrets.token_hex(32))")
+#   ALLOWED_EMAILS=you@example.com
+#   LOCI_API_KEY=your-inference-key
+```
+
+### Step 4 — Run the GUI server
+
+```bash
+cd loci_proxy
+python proxy_server.py
+# Dashboard: http://localhost:8081
+```
+
+Or with Cloudflare Tunnel (set `HTTPS_ONLY=true` in .env first):
+
+```bash
+cloudflared tunnel --url http://localhost:8081
+```
+
+### Auth modes
+
+| Client type | How to authenticate |
+|---|---|
+| Browser | Sign in with Google at `/login` |
+| API client (Cursor, Continue, etc.) | `Authorization: Bearer <LOCI_API_KEY>` |
+| Health monitor | `GET /health` — no auth required |
+
+### GUI endpoints
+
+| Endpoint | Auth | Description |
+|---|---|---|
+| `GET /` | session | Web dashboard |
+| `GET /login` | — | Google OAuth redirect |
+| `GET /auth/callback` | — | OAuth callback |
+| `GET /logout` | session | Clear session |
+| `GET /api/status` | session or Bearer | Tier / backend status (JSON) |
+| `GET /health` | none | Public health check |
+| `GET/POST /v1/*` | session or Bearer | All inference endpoints |
