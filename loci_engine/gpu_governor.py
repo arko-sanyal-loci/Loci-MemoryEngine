@@ -53,7 +53,7 @@ GPU_SPECS = {
         "vram_mb": 32768,
         "tdp_watts": 330,
         "thermal_limit_c": 95,
-        "compute_api": "pending",  # needs intel-opencl-icd + level-zero
+        "compute_api": "vulkan",
         "driver": "xe",
         # Safety margins: 5% below rated
         "safe_power_watts": 313,       # 330 * 0.95
@@ -149,7 +149,7 @@ def get_nvidia_status() -> Dict[str, Any]:
 
 
 def get_intel_arc_status() -> Dict[str, Any]:
-    """Poll Intel Arc GPU via sysfs (no compute runtime needed for basic status)."""
+    """Poll Intel Arc GPU and the configured local Vulkan inference lane."""
     spec = GPU_SPECS["intel_arc_b580_pro"]
     hwmon_path = "/sys/class/drm/card2/device/hwmon/hwmon7"
 
@@ -182,15 +182,29 @@ def get_intel_arc_status() -> Dict[str, Any]:
     except (FileNotFoundError, ValueError):
         status["temperature_c"] = None
         status["thermal_headroom_c"] = None
-        status["power_state"] = "D3hot (suspended — no compute runtime active)"
+        status["power_state"] = (
+            "telemetry-unavailable (lane active)"
+            if status.get("compute_ready")
+            else "D3hot (suspended — no compute runtime active)"
+        )
 
-    # Check if compute runtime is available
-    status["compute_ready"] = os.path.exists("/usr/lib/x86_64-linux-gnu/intel-opencl/libigdrcl.so")
+    # The active lane uses Vulkan, not the older OpenCL/Level Zero probe.
+    # Require both the render node and the user service so routing reflects
+    # the endpoint that can actually accept work.
+    service = subprocess.run(
+        ["systemctl", "--user", "is-active", "--quiet", "loci-ollama-intel.service"],
+        capture_output=True,
+        check=False,
+    )
+    status["compute_ready"] = (
+        os.path.exists("/dev/dri/renderD129") and service.returncode == 0
+    )
+    if status["compute_ready"] and status.get("power_state", "").startswith("D3hot"):
+        status["power_state"] = "telemetry-unavailable (lane active)"
     if not status["compute_ready"]:
         status["setup_needed"] = [
-            "sudo apt-get install -y intel-opencl-icd intel-gpu-tools",
-            f"sudo usermod -aG render,video {os.getenv('USER', 'arko-sanyal')}",
-            "# Then log out and back in for group membership to take effect",
+            "systemctl --user restart loci-ollama-intel.service",
+            "check /dev/dri/renderD129 and the Intel Vulkan lane on 127.0.0.1:11435",
         ]
 
     status["within_safety_margin"] = True  # Can't measure load until compute is active

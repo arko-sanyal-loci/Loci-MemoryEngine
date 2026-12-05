@@ -27,15 +27,16 @@
       "vram_reserved_system_mb": 256,
       "vram_available_mb": 32512,
       "driver": "xe",
-      "compute": "level_zero_sycl",
+      "compute": "vulkan",
       "role": "heavy_inference_and_comms",
-      "notes": "Requires intel-opencl-icd package. 32GB enables large context or bigger models.",
+      "endpoint": "ollama:localhost:11435",
+      "notes": "Verified local Vulkan lane; 32GB enables larger context or bigger models.",
       "allocated_models": [
         {
-          "model": "pending_selection",
+          "model": "loci-coder:7b",
           "vram_mb": 0,
           "purpose": "secondary_agent_or_large_context",
-          "context_window": 0
+          "context_window": 4096
         }
       ]
     },
@@ -67,11 +68,10 @@
     "arc_agent": {
       "type": "local_model",
       "gpu": "intel_arc_b580pro_sparkle",
-      "endpoint": "ollama:localhost:11434",
+      "endpoint": "ollama:localhost:11435",
       "vram_mb": 0,
-      "role": "pending_intel_compute_setup",
-      "capabilities": [],
-      "setup_required": "sudo apt-get install -y intel-opencl-icd intel-gpu-tools && sudo usermod -aG render arko-sanyal"
+      "role": "large_context_or_secondary_local_inference",
+      "capabilities": ["local_inference", "embedding", "overflow_queue"]
     }
   },
   "system_ram": {
