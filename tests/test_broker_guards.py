@@ -196,7 +196,7 @@ class BrokerGuardTests(unittest.TestCase):
         broker._grader.predict = Mock(return_value=1)
         broker._grader.grade_contract = Mock(return_value=9)
         grade, tier, _ = broker._grade_job(Job('same-type', 'public', contract='new contract'))
-        self.assertEqual((grade, tier), (9, 'max'))
+        self.assertEqual((grade, tier), (9, 'large'))
         broker._grader.grade_contract.assert_called_once_with('new contract', 'same-type')
 
     def test_unsatisfiable_job_and_invalid_timeout_do_not_wait_or_dispatch(self):
