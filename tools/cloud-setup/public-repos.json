@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "repos": [
+    {
+      "mount": "LOCI-MEMORY-ENGINE",
+      "repository": "arko-sanyal-loci/Loci-MemoryEngine",
+      "aliases": [
+        "arko-sanyal-loci/LOCI-MEMORY-ENGINE"
+      ],
+      "ref": "main",
+      "protected": false,
+      "python": {
+        "kind": "package",
+        "files": [],
+        "extras": [
+          "dev",
+          "mcp",
+          "bridge",
+          "docs"
+        ],
+        "manifest_sha256": {
+          "pyproject.toml": "2099083e7a69e0a6bf01fa1199d1c37a2edf7d24fe329ca76d6eb86334e9b936"
+        },
+        "provide_wheel": {
+          "name": "loci-memory-engine",
+          "version": "0.3.1"
+        }
+      },
+      "commit": "e96ce4540587264ae8214404825c345c7dfe3472",
+      "tree": "8ef8a78c1b6312778e58390f8cc8a437b0a79145"
+    },
+    {
+      "mount": "loci-coordination-bus",
+      "repository": "arko-sanyal-loci/Loci-CoordinationBus",
+      "aliases": [
+        "arko-sanyal-loci/loci-coordination-bus"
+      ],
+      "ref": "master",
+      "protected": false,
+      "python": {
+        "kind": "package",
+        "files": [],
+        "extras": [
+          "dev",
+          "mcp"
+        ],
+        "manifest_sha256": {
+          "pyproject.toml": "ff2b9689516a13cedde23a87de0f86a56806aabf607d7e066cf30540f0888db6"
+        }
+      }
+    },
+    {
+      "mount": "loci-card-papers",
+      "repository": "arko-sanyal-loci/Loci-CARD-Papers",
+      "aliases": [
+        "arko-sanyal-loci/loci-card-papers"
+      ],
+      "ref": "master",
+      "protected": false
+    },
+    {
+      "mount": "LOCI-Card",
+      "repository": "arko-sanyal-loci/Loci-CARD",
+      "aliases": [
+        "arko-sanyal-loci/LOCI-Card"
+      ],
+      "ref": "master",
+      "protected": false
+    },
+    {
+      "mount": "LOCI-Coordinate-BUS",
+      "repository": "arko-sanyal-loci/Loci-CoordinateBus",
+      "aliases": [
+        "arko-sanyal-loci/LOCI-Coordinate-BUS"
+      ],
+      "ref": "master",
+      "protected": false,
+      "python": {
+        "kind": "package",
+        "files": [],
+        "extras": [
+          "dev",
+          "mcp"
+        ],
+        "manifest_sha256": {
+          "pyproject.toml": "ff2b9689516a13cedde23a87de0f86a56806aabf607d7e066cf30540f0888db6"
+        }
+      }
+    },
+    {
+      "mount": "LOCI-CARD-PAPER",
+      "repository": "arko-sanyal-loci/Loci-CARD-Paper",
+      "aliases": [
+        "arko-sanyal-loci/LOCI-CARD-PAPER"
+      ],
+      "ref": "master",
+      "protected": false
+    },
+    {
+      "mount": "loci-memory-engine-1",
+      "repository": "arko-sanyal-loci/Loci-MemoryEngine-1",
+      "aliases": [
+        "arko-sanyal-loci/loci-memory-engine-1"
+      ],
+      "ref": "main",
+      "protected": false,
+      "python": {
+        "kind": "package",
+        "files": [],
+        "extras": [
+          "dev"
+        ],
+        "manifest_sha256": {
+          "pyproject.toml": "8d04bfdd592b52b6587ec67f075f76c027913890809de43beee2e6c4a8bc0c3f"
+        }
+      }
+    },
+    {
+      "mount": "academic-scheduler",
+      "repository": "arko-sanyal-loci/AcademicScheduler",
+      "aliases": [
+        "arko-sanyal-loci/academic-scheduler"
+      ],
+      "ref": "master",
+      "protected": false
+    },
+    {
+      "mount": "vision-hearing",
+      "repository": "arko-sanyal-loci/VisionHearing",
+      "aliases": [
+        "arko-sanyal-loci/vision-hearing"
+      ],
+      "ref": "main",
+      "protected": false,
+      "python": {
+        "kind": "requirements",
+        "files": [
+          "requirements.txt"
+        ],
+        "extras": [],
+        "manifest_sha256": {
+          "requirements.txt": "402fe8fa31e861a5a03b43a93e6ee791b626a78edacc991ffdbefc92ff840822"
+        }
+      }
+    },
+    {
+      "mount": "loci-evidence-system",
+      "repository": "arko-sanyal-loci/Loci-EvidenceSystem",
+      "aliases": [
+        "arko-sanyal-loci/loci-evidence-system"
+      ],
+      "ref": "main",
+      "protected": false,
+      "python": {
+        "kind": "uv",
+        "files": [],
+        "extras": [],
+        "manifest_sha256": {
+          "pyproject.toml": "e6b07bcb7f869275a6ac610df581ec2ed3317ec781f315a68af1285a403f581b",
+          "uv.lock": "21add8b83211313bf51b6e07e58151164d3a4ea6a9e6ac32c7efab76bc445a2b"
+        }
+      }
+    },
+    {
+      "mount": "arc",
+      "repository": "arko-sanyal-loci/Arc",
+      "aliases": [
+        "arko-sanyal-loci/arc"
+      ],
+      "ref": "main",
+      "protected": false,
+      "python": {
+        "kind": "requirements",
+        "files": [
+          "requirements.txt",
+          "requirements-scoped-notes.txt"
+        ],
+        "extras": [],
+        "manifest_sha256": {
+          "requirements.txt": "d2c0d1c63bb3afa951be6fee0b46709efc3c9ec0d532208889f36f83d9a638f3",
+          "requirements-scoped-notes.txt": "9ef61f1b7579b4605b047abd82948dddc72bbc710a007bbe689166459af6e2ed"
+        },
+        "wheel_dependencies": [
+          {
+            "mount": "LOCI-MEMORY-ENGINE",
+            "name": "loci-memory-engine",
+            "commit": "e96ce4540587264ae8214404825c345c7dfe3472",
+            "tree": "8ef8a78c1b6312778e58390f8cc8a437b0a79145"
+          }
+        ]
+      },
+      "commit": "9f834b0c93fb9adcba46d58518d0e41eb6789f02",
+      "tree": "da9c88a3c21877104377a440cd36965d89af7500"
+    }
+  ]
+}

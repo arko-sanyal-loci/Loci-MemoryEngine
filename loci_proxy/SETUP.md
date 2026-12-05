@@ -1,5 +1,10 @@
 # LOCI GPU Proxy — Setup Guide
 
+Read [SAFETY.md](SAFETY.md) before using these examples. An empty key now denies
+inference; the direct entry point binds to loopback. Hardware/model/IPEX claims
+below are unverified examples, not observations of the existing two-Ollama setup.
+No multi-user memory authorization or deployment approval follows from this guide.
+
 One-time setup. After this your phone and all agents hit one HTTPS URL and
 your local GPUs do the work — no cloud tokens burned.
 

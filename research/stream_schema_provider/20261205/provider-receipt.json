@@ -1,0 +1,41 @@
+{
+  "format": "loci.schema-provider-receipt.v1",
+  "requests_started": 1,
+  "status": "response_received_unvalidated",
+  "recorded_at_utc": "2026-12-05T17:26:19.509495+00:00",
+  "model_digest": "daf0f5720a817732b9c6fc91468dfebc73b03075e620c6983651fcebeb287e16",
+  "resident_model_count": 0,
+  "gpu": {
+    "free_mib": 14916.0,
+    "temperature_c": 44.0,
+    "utilization_pct": 5.0
+  },
+  "http_seconds": 5.873501001995464,
+  "response": "{\n  \"answers\": {\n    \"deadline\": [\n      {\n        \"point_id\": \"a121ed79a6ed46fbf8276c7117976a5fc088d5fd535e7587f449ec1dfbec56f9\",\n        \"quote\": \"The project delivery date is 12 December.\"\n      }\n    ],\n    \"contact\": [\n      {\n        \"point_id\": \"8ed1e155858f126be3d57ab109c480d197d765e7771b70faf5fbe441ccd337fa\",\n        \"quote\": \"Mira is the project contact and her email is mira@example.invalid.\"\n      }\n    ],\n    \"safety_steps\": [\n      {\n        \"point_id\": \"643534f589cb66906343795e8b7dc89add85907640d2b310a6ebb1f486c83b14\",\n        \"quote\": \"The release checklist requires a backup and a rollback test.\"\n      }\n    ]\n  }\n}",
+  "eval_count": 284,
+  "done_reason": "stop",
+  "residency_after": {
+    "models": [
+      {
+        "name": "loci-coder:7b",
+        "model": "loci-coder:7b",
+        "size": 4755397016,
+        "digest": "daf0f5720a817732b9c6fc91468dfebc73b03075e620c6983651fcebeb287e16",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-05T23:26:30.423398426+06:00",
+        "size_vram": 4755397016,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  }
+}

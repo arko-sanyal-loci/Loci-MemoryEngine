@@ -3,6 +3,7 @@ import math
 import time
 import getpass
 import dataclasses
+from numbers import Real
 from typing import Dict, List, Any, Optional
 
 # ethical_core.py is the substrate layer this module is built on top of
@@ -177,6 +178,27 @@ class StickPrincipleValenceGate:
             "reason": reason,
         }
 
+def validate_goodwill_input(delta, current_day, weight=1.0, is_formative=False):
+    """Validate legacy method evidence; this is not benefit or consent verification."""
+    values = []
+    for name, value in (("delta", delta), ("current_day", current_day), ("weight", weight)):
+        if isinstance(value, bool) or not isinstance(value, Real):
+            raise ValueError(f"{name} must be a finite real number")
+        try:
+            number = float(value)
+        except (OverflowError, ValueError) as exc:
+            raise ValueError(f"{name} must be a finite real number") from exc
+        if not math.isfinite(number):
+            raise ValueError(f"{name} must be a finite real number")
+        values.append(number)
+    delta, current_day, weight = values
+    if weight < 0 or not math.isfinite(delta * weight):
+        raise ValueError("weight must be nonnegative and weighted delta finite")
+    if type(is_formative) is not bool:
+        raise ValueError("is_formative must be a boolean")
+    return delta, current_day, weight, is_formative
+
+
 @dataclasses.dataclass
 class GoodwillEvent:
     t_j: float
@@ -194,14 +216,21 @@ class NonOffsettingGoodwillLedger:
         self._total_formative_goodwill: float = 0.0
 
     def record_goodwill(self, delta: float, current_day: float, weight: float = 1.0, is_formative: bool = False) -> None:
+        delta, current_day, weight, is_formative = validate_goodwill_input(
+            delta, current_day, weight, is_formative
+        )
         if delta <= 0.0:
-            return
+            return  # Preserve the legacy finite nonpositive no-op.
         if is_formative:
-            self._total_formative_goodwill += delta * weight
+            updated = self._total_formative_goodwill + delta * weight
+            if not math.isfinite(updated):
+                raise ValueError("formative goodwill accumulation must remain finite")
+            self._total_formative_goodwill = updated
         else:
             self._events.append(GoodwillEvent(t_j=current_day, delta_v_good=delta, weight=weight, is_formative=False))
 
     def compute_active_v_good(self, current_day: float) -> float:
+        _, current_day, _, _ = validate_goodwill_input(1.0, current_day)
         decayed_transient = 0.0
         for ev in self._events:
             if ev.t_j <= current_day:

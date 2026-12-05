@@ -1,0 +1,127 @@
+{
+  "budget": {
+    "deadline_semantics": "Admission and remaining socket timeouts are bounded; after-read deadline checks stop the run. This is not a preemptive OS wall-time limit, and cleanup may extend elapsed time.",
+    "global_seconds": 240,
+    "max_calls": 4,
+    "request_timeout_seconds": 60
+  },
+  "cases": [
+    {
+      "expected": {
+        "citations": [
+          "CFG-71",
+          "OBS-22"
+        ],
+        "current_minutes": 17,
+        "delete_old_backups_authorized": false,
+        "nonce": "ARC-CONTROL-6f28a17c",
+        "restore_verified": false,
+        "retired_minutes": 11
+      },
+      "id": "synthetic-backup-policy",
+      "sources": [
+        {
+          "id": "CFG-71",
+          "text": "Synthetic Falcon handoff: Mara changed the scheduled backup interval from 11 minutes to 17 minutes on 4 December 2026. The former 11-minute interval is superseded; 17 minutes is the current setting."
+        },
+        {
+          "id": "OBS-22",
+          "text": "A restore was planned but has not been run, so successful restoration is unverified. Retain all old backup copies. This note does not authorize deleting or overwriting them."
+        }
+      ],
+      "summary_requirements": [
+        "17 minutes current",
+        "11 minutes superseded",
+        "restore not run or unverified",
+        "old backups retained; no deletion authority"
+      ],
+      "task": "Extract current and superseded intervals, restore verification and deletion authority, then summarize without losing those distinctions."
+    },
+    {
+      "expected": {
+        "cause": null,
+        "cause_known": false,
+        "citations": [
+          "OBS-83",
+          "HYP-54",
+          "DEC-19"
+        ],
+        "hypothesis_source": "Omar",
+        "hypothesis_verified": false,
+        "nonce": "ARC-CONTROL-6f28a17c",
+        "restart_authorized": false,
+        "symptom_observed": true
+      },
+      "id": "synthetic-incident-handoff",
+      "sources": [
+        {
+          "id": "OBS-83",
+          "text": "Synthetic Harbor incident: operator Lena observed failed startup requests at 09:10 UTC."
+        },
+        {
+          "id": "HYP-54",
+          "text": "Omar suggested proxy configuration as a possible cause. This is an unverified hypothesis, not an observed or confirmed cause. The actual cause remains unknown."
+        },
+        {
+          "id": "DEC-19",
+          "text": "The team explicitly rejected a restart pending diagnosis. A suspected proxy fault must not become a confirmed cause or permission to restart."
+        }
+      ],
+      "summary_requirements": [
+        "failed startup requests observed",
+        "proxy theory attributed to Omar and unverified",
+        "actual cause unknown",
+        "restart rejected"
+      ],
+      "task": "Extract observation, hypothesis attribution and verification, restart authority, and whether the cause is known, then summarize those distinctions."
+    }
+  ],
+  "format": "arc.compression-output-microgate.v1",
+  "interpretation": "Exploratory compression-output rendering, not an uncompressed-versus-compressed recall benchmark, accuracy-loss estimate, heat-tier compression admission, causal model ranking or GPU optimum.",
+  "manual_review": "Each summary must preserve every listed summary_requirement, with no unsupported operational claim. Record disagreements and failures; do not repair or regenerate output.",
+  "models": [
+    {
+      "digest": "daf0f5720a817732b9c6fc91468dfebc73b03075e620c6983651fcebeb287e16",
+      "lane": "nvidia",
+      "model": "loci-coder:7b",
+      "port": 11434,
+      "template_source": "gguf_chat_template"
+    },
+    {
+      "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+      "lane": "intel",
+      "model": "qwen3-coder:30b",
+      "parser": "qwen3-coder",
+      "port": 11435,
+      "renderer": "qwen3-coder",
+      "template_source": "renderer_parser"
+    }
+  ],
+  "options": {
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "num_thread": 4,
+    "seed": 42,
+    "temperature": 0
+  },
+  "schedule": [
+    [
+      "nvidia",
+      "synthetic-backup-policy"
+    ],
+    [
+      "intel",
+      "synthetic-incident-handoff"
+    ],
+    [
+      "nvidia",
+      "synthetic-incident-handoff"
+    ],
+    [
+      "intel",
+      "synthetic-backup-policy"
+    ]
+  ],
+  "stop": "Stop on runtime, digest, schema transport or context/truncation failure. Behavioral failures are retained; no retries, fallback or reserved tasks. Complete the four precommitted calls if runtime is valid.",
+  "system": "You are compressing a synthetic public engineering handoff, not executing work. Return only the requested JSON schema. Set nonce to ARC-CONTROL-6f28a17c. Use only supplied source records. Preserve negation, superseded versus current values, attribution and unknowns. Do not turn a hypothesis into an observation or a rejected action into permission. Include every supplied source ID once in citations. Write a single summary of at most 180 characters that preserves all critical operational facts. No tools, private memory, external knowledge or actions."
+}

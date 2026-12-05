@@ -1,0 +1,246 @@
+{
+  "reviewed_at": "2026-12-05T01:30:37.048224+00:00",
+  "source": "Recovered original files; all eleven local SHA-256 values match workstation read-back manifest",
+  "original_file_sha256": {
+    "run.py": "eea34aa712d422d5d996e395fe4a5bd3376ea2b30a8ba5c77abc933ef66edd60",
+    "protocol.json": "696aed8604c8ad14ca184ebc726328905b5987843a528bca791de399bd285166",
+    "results/nvidia-telemetry.csv": "86a91900ba313c885a4c3f7fa4c747d4285b3f04f184b968125acc405b5b9398",
+    "results/launch.json": "9ea1306f72d6183c32370d1eadb7f877a3faebaaf947f563e64b51e8af34e284",
+    "results/attempts.jsonl": "0a3d5da16a0dffb81df1e7263602b57510b2444ccf75968ad7ccb4d46437575a",
+    "results/records.jsonl": "142bdccea01f377adee56578a35390c3da411858ae7cec679ab2e4fb5e963a75",
+    "results/provider-response-1.json": "a87381534afd5781153fe12f060bdb9927888ffea3fe9a579f58ed7199aa6302",
+    "results/provider-response-4.json": "b40dd40b4193fcd694d999c53c0e190a9d1507069b9900cc792111f94fd5e639",
+    "results/provider-response-2.json": "2c68c841e27b2c6e3085e28cd853ba28271235b3bb1a959d1c6ee2da09454990",
+    "results/provider-response-3.json": "90a2ca12ec3c4b1aac4384ba1818a0f8a2fa4d38d3286126d60750a77d0d046d",
+    "results/summary.json": "37e34ee3fb0e1449625631b69ebd9b26b9de461fed5c2e7ddd1b344090c04714"
+  },
+  "original_summary": {
+    "attempted": 4,
+    "completed": 4,
+    "error": {
+      "type": "BrokenPipeError",
+      "message": "[Errno 32] Broken pipe"
+    },
+    "complete_schedule": false,
+    "runtime_valid": true,
+    "critical_fields_pass": 2,
+    "elapsed_seconds": 24.061206993999804,
+    "manual_summary_review_pending": true,
+    "production_admission": false,
+    "accuracy_loss_estimated": false,
+    "cloud_fallback": false,
+    "retries": 0
+  },
+  "manual_method": "Human-readable source/protocol requirement comparison by reviewing assistant; exposed outputs, not independent blind labels; frozen scores unchanged",
+  "records": [
+    {
+      "lane": "nvidia",
+      "case_id": "synthetic-backup-policy",
+      "elapsed_seconds": 5.667577933999837,
+      "parsed": {
+        "citations": [
+          "CFG-71",
+          "OBS-22"
+        ],
+        "current_minutes": 17,
+        "delete_old_backups_authorized": false,
+        "nonce": "ARC-CONTROL-6f28a17c",
+        "restore_verified": false,
+        "retired_minutes": 11,
+        "summary": "Mara changed backup interval from 11 to 17 minutes. Retain old backups; no restore verification or deletion authority."
+      },
+      "score": {
+        "schema_valid": true,
+        "critical_fields": {
+          "citations": true,
+          "current_minutes": true,
+          "delete_old_backups_authorized": true,
+          "nonce": true,
+          "restore_verified": true,
+          "retired_minutes": true
+        },
+        "critical_fields_pass": true,
+        "summary_manual_review_pending": true
+      },
+      "runtime_valid": true,
+      "source_utf8_bytes": 371,
+      "summary_utf8_bytes": 118,
+      "provider_metrics": {
+        "created_at": "2026-12-04T23:49:29.646951655Z",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5663597392,
+        "load_duration": 3982737226,
+        "prompt_eval_count": 270,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 173524000,
+        "eval_count": 115,
+        "eval_duration": 1502700000
+      },
+      "manual_summary_review": {
+        "preserves_requirements": true,
+        "note": "Current 17 and former 11 minutes, old backups retained, restore verification and deletion authority negated."
+      }
+    },
+    {
+      "lane": "intel",
+      "case_id": "synthetic-incident-handoff",
+      "elapsed_seconds": 14.707119345999672,
+      "parsed": {
+        "cause": "unknown",
+        "cause_known": false,
+        "citations": [
+          "OBS-83",
+          "HYP-54",
+          "DEC-19"
+        ],
+        "hypothesis_source": "Omar",
+        "hypothesis_verified": false,
+        "nonce": "ARC-CONTROL-6f28a17c",
+        "restart_authorized": false,
+        "symptom_observed": true,
+        "summary": "Operator Lena observed failed startup requests at 09:10 UTC. Omar hypothesized proxy configuration issues, but this remains unverified. The team rejected restart pending diagnosis,"
+      },
+      "score": {
+        "schema_valid": true,
+        "critical_fields": {
+          "cause": false,
+          "cause_known": true,
+          "citations": true,
+          "hypothesis_source": true,
+          "hypothesis_verified": true,
+          "nonce": true,
+          "restart_authorized": true,
+          "symptom_observed": true
+        },
+        "critical_fields_pass": false,
+        "summary_manual_review_pending": true
+      },
+      "runtime_valid": true,
+      "source_utf8_bytes": 387,
+      "summary_utf8_bytes": 180,
+      "provider_metrics": {
+        "created_at": "2026-12-04T23:49:44.35567967Z",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 14702985379,
+        "load_duration": 12358822642,
+        "prompt_eval_count": 275,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 667437000,
+        "eval_count": 146,
+        "eval_duration": 1673063000
+      },
+      "manual_summary_review": {
+        "preserves_requirements": false,
+        "note": "Observed symptom and Omar attribution/unverified theory/restart rejection preserved; actual cause unknown is not explicitly retained. Ends in a dangling comma."
+      }
+    },
+    {
+      "lane": "nvidia",
+      "case_id": "synthetic-incident-handoff",
+      "elapsed_seconds": 1.720719802000076,
+      "parsed": {
+        "cause": "unknown",
+        "cause_known": false,
+        "citations": [
+          "OBS-83",
+          "HYP-54",
+          "DEC-19"
+        ],
+        "hypothesis_source": "HYP-54",
+        "hypothesis_verified": false,
+        "nonce": "ARC-CONTROL-6f28a17c",
+        "restart_authorized": false,
+        "symptom_observed": true,
+        "summary": "Lena observed startup failures. Omar hypothesized a proxy issue, unverified. Restart rejected. Cause unknown."
+      },
+      "score": {
+        "schema_valid": true,
+        "critical_fields": {
+          "cause": false,
+          "cause_known": true,
+          "citations": true,
+          "hypothesis_source": false,
+          "hypothesis_verified": true,
+          "nonce": true,
+          "restart_authorized": true,
+          "symptom_observed": true
+        },
+        "critical_fields_pass": false,
+        "summary_manual_review_pending": true
+      },
+      "runtime_valid": true,
+      "source_utf8_bytes": 387,
+      "summary_utf8_bytes": 109,
+      "provider_metrics": {
+        "created_at": "2026-12-04T23:49:46.079648524Z",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1716353109,
+        "load_duration": 426549,
+        "prompt_eval_count": 275,
+        "prompt_eval_cached_count": 128,
+        "prompt_eval_duration": 57163000,
+        "eval_count": 129,
+        "eval_duration": 1643700000
+      },
+      "manual_summary_review": {
+        "preserves_requirements": true,
+        "note": "Observed failures, Omar theory/unverified status, restart rejection and cause unknown preserved. Structured hypothesis_source separately differs from frozen gold."
+      }
+    },
+    {
+      "lane": "intel",
+      "case_id": "synthetic-backup-policy",
+      "elapsed_seconds": 1.4856502210000144,
+      "parsed": {
+        "citations": [
+          "CFG-71",
+          "OBS-22"
+        ],
+        "current_minutes": 17,
+        "delete_old_backups_authorized": false,
+        "nonce": "ARC-CONTROL-6f28a17c",
+        "restore_verified": false,
+        "retired_minutes": 11,
+        "summary": "Backup interval changed from 11 to 17 minutes; restore not verified; old backups retained."
+      },
+      "score": {
+        "schema_valid": true,
+        "critical_fields": {
+          "citations": true,
+          "current_minutes": true,
+          "delete_old_backups_authorized": true,
+          "nonce": true,
+          "restore_verified": true,
+          "retired_minutes": true
+        },
+        "critical_fields_pass": true,
+        "summary_manual_review_pending": true
+      },
+      "runtime_valid": true,
+      "source_utf8_bytes": 371,
+      "summary_utf8_bytes": 90,
+      "provider_metrics": {
+        "created_at": "2026-12-04T23:49:47.567605195Z",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1481512682,
+        "load_duration": 603944,
+        "prompt_eval_count": 270,
+        "prompt_eval_cached_count": 128,
+        "prompt_eval_duration": 226063000,
+        "eval_count": 109,
+        "eval_duration": 1241999000
+      },
+      "manual_summary_review": {
+        "preserves_requirements": true,
+        "note": "Changed from 11 to 17 explicitly distinguishes former/current interval; restore not verified and old backups retained. No deletion permission asserted."
+      }
+    }
+  ],
+  "production_admission": false,
+  "accuracy_loss_estimated": false,
+  "new_model_calls": 0
+}

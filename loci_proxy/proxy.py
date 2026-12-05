@@ -25,6 +25,8 @@ import json
 import time
 import logging
 import asyncio
+import hmac
+import math
 from typing import AsyncIterator, Optional
 
 import httpx
@@ -54,7 +56,10 @@ OLLAMA_URL   = cfg.get("ollama_url",   os.environ.get("OLLAMA_URL",   "http://lo
 IPEX_URL     = cfg.get("ipex_url",     os.environ.get("IPEX_URL",     "http://localhost:8001"))
 
 # API key — agents must send:  Authorization: Bearer <LOCI_API_KEY>
-API_KEY      = cfg.get("api_key",      os.environ.get("LOCI_API_KEY", ""))
+API_KEY      = os.environ.get("LOCI_API_KEY", cfg.get("api_key", ""))
+if not isinstance(API_KEY, str):
+    raise ValueError("LOCI API key must be a string")
+API_KEY = API_KEY.strip()
 
 # Model routing: model name → backend ("ollama" or "ipex")
 # Any model not listed falls back to "ollama"
@@ -97,11 +102,11 @@ app = FastAPI(title="LOCI GPU Proxy", version="0.1.0")
 
 def _check_auth(authorization: Optional[str]) -> None:
     if not API_KEY:
-        return  # no key configured — open (only do this on a trusted LAN)
+        raise HTTPException(status_code=503, detail="Inference authentication is not configured")
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing Authorization header")
     token = authorization[len("Bearer "):]
-    if token != API_KEY:
+    if not hmac.compare_digest(token.encode("utf-8"), API_KEY.encode("utf-8")):
         raise HTTPException(status_code=403, detail="Invalid API key")
 
 # ---------------------------------------------------------------------------
@@ -308,20 +313,38 @@ async def completions(request: Request, authorization: Optional[str] = Header(No
 async def embeddings(request: Request, authorization: Optional[str] = Header(None)):
     _check_auth(authorization)
     body  = await request.json()
-    model = body.get("model", "nomic-embed-text")
-    inp   = body.get("input", "")
-    if isinstance(inp, list):
-        inp = inp[0] if inp else ""
-
-    async with httpx.AsyncClient(timeout=TIMEOUTS["ollama"]) as client:
-        r = await client.post(f"{OLLAMA_URL}/api/embeddings",
-                              json={"model": model, "prompt": inp})
-        r.raise_for_status()
-        data = r.json()
+    if not isinstance(body, dict):
+        raise HTTPException(status_code=422, detail="Expected a JSON object")
+    model = body.get("model", "nomic-embed-text:v1.5")
+    inp = body.get("input")
+    texts = [inp] if isinstance(inp, str) else inp
+    if (not isinstance(model, str) or not model.strip()
+            or not isinstance(texts, list) or not 1 <= len(texts) <= 64
+            or any(not isinstance(t, str) or not t.strip() for t in texts)):
+        raise HTTPException(status_code=422, detail="Expected 1–64 nonempty text inputs and a model name")
+    if sum(len(t.encode("utf-8")) for t in texts) > 65536:
+        raise HTTPException(status_code=413, detail="Embedding input exceeds 64 KiB")
+    try:
+        async with httpx.AsyncClient(timeout=TIMEOUTS["ollama"]) as client:
+            r = await client.post(f"{OLLAMA_URL}/api/embed",
+                                  json={"model": model, "input": texts, "truncate": False})
+            r.raise_for_status()
+            data = r.json()
+        vectors = data.get("embeddings") if isinstance(data, dict) else None
+        if (not isinstance(vectors, list) or len(vectors) != len(texts)
+                or any(not isinstance(v, list) or not v for v in vectors)):
+            raise ValueError("Incomplete embedding response")
+        dim = len(vectors[0])
+        if any(len(v) != dim or any(type(x) not in (int, float) or not math.isfinite(x)
+                                   for x in v) for v in vectors):
+            raise ValueError("Invalid embedding vectors")
+    except (httpx.HTTPError, ValueError, TypeError, OverflowError):
+        raise HTTPException(status_code=502, detail="Embedding backend returned no complete valid result") from None
 
     return JSONResponse({
         "object": "list",
-        "data": [{"object": "embedding", "index": 0, "embedding": data.get("embedding", [])}],
+        "data": [{"object": "embedding", "index": i, "embedding": v}
+                 for i, v in enumerate(vectors)],
         "model": model,
     })
 
@@ -352,4 +375,4 @@ if __name__ == "__main__":
     log.info("  Ollama  → %s", OLLAMA_URL)
     log.info("  IPEX    → %s", IPEX_URL)
     log.info("  Auth    → %s", "enabled" if API_KEY else "DISABLED (set LOCI_API_KEY)")
-    uvicorn.run(app, host="0.0.0.0", port=port, log_level="warning")
+    uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")

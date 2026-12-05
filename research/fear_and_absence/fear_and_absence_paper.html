@@ -1,0 +1,370 @@
+<title>Fear and Absence</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+
+<style>
+:root {
+  --bg:#FAFAF8;--fg:#1A1A18;--fg-muted:#5A5A56;
+  --accent:#2D3A8C;--accent-light:#EAECF7;
+  --rule:#D4D4CE;--code-bg:#F0F0EC;--math-bg:#F5F5F1;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141412;--fg:#E8E8E4;--fg-muted:#9A9A94;
+    --accent:#7B8FE8;--accent-light:#1A1E3A;
+    --rule:#2C2C2A;--code-bg:#1E1E1C;--math-bg:#1A1A18;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141412;--fg:#E8E8E4;--fg-muted:#9A9A94;
+  --accent:#7B8FE8;--accent-light:#1A1E3A;
+  --rule:#2C2C2A;--code-bg:#1E1E1C;--math-bg:#1A1A18;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.72;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.paper{max-width:720px;margin:0 auto;padding:3rem 0 5rem;}
+.paper-label{font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem;}
+h1.title{font-family:'EB Garamond',Georgia,serif;font-size:clamp(1.75rem,5vw,2.5rem);font-weight:600;line-height:1.2;text-wrap:balance;margin:0 0 .5rem;}
+.subtitle{font-size:1.05rem;color:var(--fg-muted);font-style:italic;margin:0 0 1.5rem;}
+.authors{font-family:'IBM Plex Sans',sans-serif;font-size:.88rem;color:var(--fg-muted);}
+.authors strong{color:var(--fg);font-weight:500;}
+.paper-meta{font-family:'IBM Plex Sans',sans-serif;font-size:.78rem;color:var(--fg-muted);margin-top:.4rem;}
+.paper-header{border-bottom:2px solid var(--fg);padding-bottom:1.5rem;margin-bottom:2rem;}
+.abstract{background:var(--accent-light);border-left:3px solid var(--accent);padding:1.2rem 1.5rem;margin:2rem 0;border-radius:0 4px 4px 0;}
+.abstract-label{font-family:'IBM Plex Sans',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem;}
+.abstract p{margin:0;font-size:.93rem;line-height:1.65;}
+h2{font-family:'IBM Plex Sans',sans-serif;font-size:.92rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:2.5rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule);}
+h3{font-family:'IBM Plex Sans',sans-serif;font-size:.93rem;font-weight:600;color:var(--fg);margin:1.75rem 0 .5rem;}
+p{margin:0 0 1rem;}
+ul,ol{padding-left:1.5rem;margin:0 0 1rem;}
+li{margin-bottom:.35rem;}
+code{font-family:'IBM Plex Mono',monospace;font-size:.8em;background:var(--code-bg);padding:.1em .35em;border-radius:3px;}
+.math-block{background:var(--math-bg);border:1px solid var(--rule);padding:.9rem 1.4rem;margin:1.2rem 0;border-radius:4px;overflow-x:auto;font-size:1rem;text-align:center;}
+.definition{border:1px solid var(--accent);border-radius:4px;padding:1rem 1.25rem;margin:1.2rem 0;background:var(--accent-light);font-size:.93rem;}
+.definition-label{font-family:'IBM Plex Sans',sans-serif;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.4rem;}
+.typology{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0;}
+@media(max-width:520px){.typology{grid-template-columns:1fr;}}
+.type-card{border:1px solid var(--rule);border-radius:4px;overflow:hidden;}
+.type-card-header{background:var(--accent);color:#fff;font-family:'IBM Plex Sans',sans-serif;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:.5rem .9rem;}
+.type-card-body{padding:.85rem;font-size:.87rem;line-height:1.6;}
+.type-card-body strong{display:block;font-family:'IBM Plex Sans',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-muted);margin-top:.6rem;margin-bottom:.15rem;}
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0;}
+.metric-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin:1.2rem 0;}
+@media(max-width:520px){.metric-grid,.metric-grid-3{grid-template-columns:1fr;}}
+.metric-card{background:var(--code-bg);border:1px solid var(--rule);border-radius:4px;padding:.85rem 1rem;}
+.metric-card h4{font-family:'IBM Plex Mono',monospace;font-size:.77rem;color:var(--accent);margin:0 0 .4rem;font-weight:400;}
+.metric-card p{font-size:.83rem;margin:0;line-height:1.5;color:var(--fg-muted);}
+.bidir{display:flex;align-items:center;justify-content:center;gap:.75rem;margin:1.4rem 0;flex-wrap:wrap;}
+.bidir-node{background:var(--accent-light);border:1.5px solid var(--accent);border-radius:6px;padding:.6rem 1.1rem;font-family:'IBM Plex Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--accent);text-align:center;min-width:110px;}
+.bidir-eq{font-size:1.4rem;color:var(--fg-muted);font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column;align-items:center;gap:.1rem;}
+.bidir-eq small{font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-muted);}
+.note{font-size:.87rem;color:var(--fg-muted);font-style:italic;border-left:2px solid var(--rule);padding-left:1rem;margin:1rem 0;}
+.callout{background:var(--accent-light);border:1px solid var(--accent);border-radius:4px;padding:.9rem 1.2rem;margin:1.4rem 0;font-size:.9rem;}
+.callout strong{font-family:'IBM Plex Sans',sans-serif;display:block;margin-bottom:.3rem;color:var(--accent);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;}
+.paper-footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--rule);font-family:'IBM Plex Sans',sans-serif;font-size:.77rem;color:var(--fg-muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.theme-btn{position:fixed;top:max(1rem,env(safe-area-inset-top,0px));right:max(1rem,env(safe-area-inset-right,0px));background:var(--code-bg);border:1px solid var(--rule);border-radius:20px;padding:.3rem .75rem;font-family:'IBM Plex Sans',sans-serif;font-size:.72rem;cursor:pointer;color:var(--fg-muted);z-index:10;}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:1.2rem 0;}
+th{font-family:'IBM Plex Sans',sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);border-bottom:2px solid var(--accent);padding:.5rem .6rem;text-align:left;}
+td{padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+.version-tag{display:inline-block;background:var(--accent);color:#fff;font-family:'IBM Plex Sans',sans-serif;font-size:.62rem;font-weight:600;padding:.1em .4em;border-radius:3px;vertical-align:middle;margin-left:.3em;}
+</style>
+
+<button class="theme-btn" onclick="
+  const r=document.documentElement,c=r.getAttribute('data-theme');
+  c==='dark'?r.setAttribute('data-theme','light'):c==='light'?r.removeAttribute('data-theme'):r.setAttribute('data-theme','dark')
+">◐ Theme</button>
+
+<div class="paper">
+
+<div class="paper-header">
+  <div class="paper-label">Working Paper · Billo Tech / Loci Engine · December 2026</div>
+  <h1 class="title">Fear and Absence: A Two-Dimensional Player Typology for Cooperative Failure in Knowledge Commons, with Bidirectional Semantic Detection</h1>
+  <div class="subtitle">Why standard game theory misidentifies the players who stop sharing — and what to do about it</div>
+  <div class="authors">
+    <strong>Arko Sanyal</strong>&nbsp;— Billo Tech &nbsp;·&nbsp;
+    <strong>Claude Sonnet 4.6</strong>&nbsp;— Anthropic
+  </div>
+  <div class="paper-meta">Draft v0.3 · Not peer reviewed · Loci Engine Design Series · Detection harness: <code>fear_and_absence_harness.py v0.3</code></div>
+</div>
+
+<div class="abstract">
+  <div class="abstract-label">Abstract</div>
+  <p>Standard cooperative game theory reduces player behavior to a single discount factor δ, conflating two distinct failure modes: players who do not <em>believe</em> cooperation is worth it (fear) and players who cannot sustain investment in the shared system (absence). We introduce a two-dimensional state space (δ, s) where s ∈ [0,1] is a novel <em>self-investment coefficient</em> capturing each player's functional stake in the commons. The Payoff Collapse Theorem proves that as s→0, the material incentive to defect approaches zero — not from virtue, but from incapacity. We further propose the Ceteris Paribus Principle: behavioral typologies must not be frozen into verdicts. Time moves. A player who was absent yesterday may be a cooperator tomorrow. We operationalize this via eight behavioral signals — GTR, DS, CS, PRR, ALF, CCD, LTS, and PS — assembled into Collaboration Gap Index (CGI) and Absence Index (AI), with a Bias Caution Index (BCI) that flags premature classification. All signals are bidirectional: an agent can run D(agent→user) and D(agent→self) through the same code path, enabling honest self-reflection.</p>
+</div>
+
+<h2>1. The Hidden Dimension</h2>
+
+<p>The Folk Theorem in repeated games guarantees cooperation when each player's discount factor exceeds a threshold: δ > (T−R)/(T−P), where T, R, P are the temptation, reward, and punishment payoffs. This is the standard answer to the question of why agents cooperate in long-horizon interactions.</p>
+
+<p>But the Folk Theorem contains a hidden assumption: it sets <em>s</em> = 1 for every player, implicitly assuming that every participant is fully invested in the value of the commons. In a knowledge-sharing system — a research collective, an AI-assisted workspace, a multi-agent information pool — this assumption routinely fails. Some participants are psychologically or structurally unable to sustain investment regardless of δ.</p>
+
+<div class="definition">
+  <div class="definition-label">Definition 1 — Self-Investment Coefficient</div>
+  Let <em>s ∈ [0,1]</em> be the degree to which a player internalizes the value of the shared commons. At s=1, the player values the common good proportionally to private returns. At s=0, the player has fully decoupled from the system's output — the commons holds no personal meaning.
+</div>
+
+<div class="definition">
+  <div class="definition-label">Theorem 1 — Payoff Collapse (Loci Engine)</div>
+  Let U(defect) = T·s and U(cooperate) = R·s. As s→0: lim<sub>s→0</sub> U(defect) = lim<sub>s→0</sub> U(cooperate) = 0. The material incentive to defect vanishes — not from altruism, but from incapacity.
+</div>
+
+<p>This theorem has an uncomfortable implication: a player with s≈0 is not a strategic defector. They are simply absent. Punishing them as defectors — withholding future cooperation, applying sanctions — is a category error that damages the system while accomplishing nothing.</p>
+
+<h2>2. Four Player Archetypes</h2>
+
+<div class="typology">
+  <div class="type-card">
+    <div class="type-card-header">Cooperator</div>
+    <div class="type-card-body">
+      High δ, high s. Invests in the commons, believes in the future, corrects and grows.
+      <strong>Signal profile</strong>
+      GTR &gt; 1, DS ≈ 1, stable CS, rising LTS, high PS. PRR balanced. Low ALF, high CCD.
+    </div>
+  </div>
+  <div class="type-card">
+    <div class="type-card-header">Fear Hoarder</div>
+    <div class="type-card-body">
+      High δ, low trust. Believes in the future but will not share — the commons may be used against them.
+      <strong>Signal profile</strong>
+      GTR &lt; 1, DS low. High PRR (I-dominant), high ALF. Low CCD. Sub-type: narcissist signal (high PRR + flat LTS).
+    </div>
+  </div>
+  <div class="type-card">
+    <div class="type-card-header">Checked Out</div>
+    <div class="type-card-body">
+      s→0, δ irrelevant. Not strategic — psychologically absent. Contributions minimal, responses thin.
+      <strong>Signal profile</strong>
+      High AI. Low GTR variability. Very low DSS. Low LTS. Sub-type: depression signal (medium PS, low LTS).
+    </div>
+  </div>
+  <div class="type-card">
+    <div class="type-card-header">Defector</div>
+    <div class="type-card-body">
+      High δ, high s, low cooperative intent. Strategically extracts without contributing.
+      <strong>Signal profile</strong>
+      GTR ≪ 1, DS near zero, high asymmetry. High CGI and high AI — both indices elevated simultaneously.
+    </div>
+  </div>
+</div>
+
+<h2>3. The Warm Demander</h2>
+
+<p>High criticism does not imply low investment. A signal pattern that conventional sentiment analysis misreads: feedback that is specific, causal, and directive — high DSS, high CCD — combined with negative affect is evidence of a <em>warm demander</em>: an invested participant who cares enough to hold the system to account.</p>
+
+<div class="callout">
+  <strong>Warm Demander Signal</strong>
+  High DSS + high CCD + negative affect = invested (harsh teacher). Low DSS + positive affect + low LTS = checked-out (hollow praise). The sign of affect alone does not determine investment.
+</div>
+
+<p>The warm demander is the dual of the narcissist: both exhibit high CGI surface scores, but the warm demander's LTS rises over the session while the narcissist's stays flat. The detector distinguishes them not by tone but by trajectory.</p>
+
+<h2>4. Detection Signals — v0.3</h2>
+
+<h3>4.1 Behavioral Metrics (v0.1)</h3>
+
+<div class="metric-grid">
+  <div class="metric-card">
+    <h4>GTR — Give-to-Receive Ratio</h4>
+    <p>Contribution tokens ÷ extraction tokens over window T. The foundational exchange imbalance signal.</p>
+  </div>
+  <div class="metric-card">
+    <h4>DS — Disclosure Score</h4>
+    <p>Completeness delivered ÷ completeness requested. Tracks whether responses fill the question that was actually asked.</p>
+  </div>
+  <div class="metric-card">
+    <h4>CS — Consistency Score</h4>
+    <p>Var(entropy) ÷ mean(response length). High CS = erratic, unpredictable engagement — a signal of instability, not richness.</p>
+  </div>
+  <div class="metric-card">
+    <h4>AS — Asymmetry Score</h4>
+    <p>(Requests received − offers made) ÷ total. Persistent positive asymmetry: the player only asks, never volunteers.</p>
+  </div>
+</div>
+
+<h3>4.2 Pronoun Register Ratio (v0.2) <span class="version-tag">PRR</span></h3>
+
+<p>Raw I:we ratios are blunt. The same first-person pronoun in "I failed and I want to fix it" (self-accountability) versus "I always do this correctly, I deserve credit" (hoarder) carries opposite information. PRR corrects for this via sentence-level orientation scoring.</p>
+
+<div class="math-block">
+  PRR<sub>weighted</sub> = Σ<sub>s</sub> I(s) · (1 + max(0, orient(s))) &nbsp;÷&nbsp; Σ<sub>s</sub> we(s) · (1 + max(0, −orient(s)))
+</div>
+
+<p>Orientation is computed either via pattern matching against hoarder/cooperative lexicons, or via cosine similarity to embedding centroids (sentence-transformers, all-MiniLM-L6-v2 by default, swappable).</p>
+
+<h3>4.3 Linguistic Signals (v0.3) <span class="version-tag">NEW</span></h3>
+
+<div class="metric-grid">
+  <div class="metric-card">
+    <h4>ALF — Absolutist Language Frequency</h4>
+    <p>Absolutist words per 100 (always, never, nothing, completely…), normalized at a ceiling of 15/100. High ALF correlates with fear-hoarding and rigidity.</p>
+  </div>
+  <div class="metric-card">
+    <h4>CCD — Causal Connective Density</h4>
+    <p>Causal phrases per 100 words (because, therefore, since, as a result…), normalized at 8/100. High CCD = explanatory engagement; low CCD = assertion without reasoning.</p>
+  </div>
+  <div class="metric-card">
+    <h4>FTO — Future Tense Orientation</h4>
+    <p>Future markers ÷ (future + past markers). High FTO signals δ-rich anticipation; very high FTO without matching CCD may indicate wishful disconnection.</p>
+  </div>
+  <div class="metric-card">
+    <h4>DSS — Directive Specificity Score</h4>
+    <p>Specific feedback markers ÷ (specific + vague). High DSS = "next time try X because Y" = warm demander; low DSS = "good job" = checked-out.</p>
+  </div>
+</div>
+
+<h3>4.4 Learning Trajectory Score (v0.3) <span class="version-tag">NEW</span></h3>
+
+<p>Learning is not an individual event — it is a bidirectional phenomenon. The person who asks a question learns by forming the question; the person who answers learns by being forced to articulate. When both participants' LTS rises together, the system is functioning as intended. When LTS is rising for one party and flat for the other, the exchange is extractive — not necessarily by intent, but by effect.</p>
+
+<div class="math-block">
+  LTS = 0.5 + 0.4·slope<sub>trajectory</sub> + 0.3·revision_rate + 0.2·vocab_growth
+</div>
+
+<p>Where revision_rate counts self-correction markers ("actually", "wait", "I was wrong", "building on") and vocab_growth measures new semantic territory introduced in the late window relative to the early window. Slope is computed by comparing early-session and late-session revision density and question sophistication.</p>
+
+<div class="bidir">
+  <div class="bidir-node">User LTS<br><small style="font-size:.7rem;font-weight:400;">questioner</small></div>
+  <div class="bidir-eq">↔<small>symbiosis</small></div>
+  <div class="bidir-node">Agent LTS<br><small style="font-size:.7rem;font-weight:400;">respondent</small></div>
+</div>
+<p class="note">When |LTS<sub>user</sub> − LTS<sub>agent</sub>| &gt; 0.2, the symmetry is broken. This asymmetry is itself a signal worth reporting — it cannot appear in a single-party model.</p>
+
+<h3>4.5 Perseverance Score (v0.3) <span class="version-tag">NEW</span></h3>
+
+<div class="callout">
+  <strong>Founding Principle</strong>
+  "Perseverance for doing nothing is not perseverance. Failure is still perseverance of trying." — Arko Sanyal
+</div>
+
+<p>Output is not the variable. A participant who attempts a task and fails has persevered. A participant who produces output without genuine engagement has not. The PS formula encodes this distinction directly:</p>
+
+<div class="math-block">
+  PS = norm_attempts × (1 − quit_ratio)
+</div>
+
+<p>where <code>norm_attempts = min(1, attempts / 20)</code>, and <code>quit_ratio = quits / (attempts + quits)</code>. An attempt is flagged when the utterance represents a genuine try — including a failed one. A quit is flagged when the participant abandons without retrying. Giving up is what reduces PS, not failure.</p>
+
+<p>PS is fully bidirectional: the same formula and code path compute perseverance for a user, an agent, or a sub-component. An agent that keeps attempting a difficult explanation under pushback has high PS. An agent that returns vague non-answers to avoid friction has low PS regardless of output volume.</p>
+
+<h3>4.6 Bias Caution Index (v0.3) <span class="version-tag">NEW</span></h3>
+
+<div class="callout">
+  <strong>Founding Principle</strong>
+  "Judgment is the ceteris paribus of learning. Ceteris paribus does not exist — time moves." — Arko Sanyal
+</div>
+
+<p>Every DetectionResult carries a confidence score. But confidence without calibration is a liability. A detector that assigns high confidence from two utterances and low confidence from two hundred has gotten it backwards. BCI catches this:</p>
+
+<div class="math-block">
+  BCI = confidence / ln(sample_size + e)
+</div>
+
+<p>BCI &gt; 0.7: premature conclusion — the detector is overconfident relative to the evidence. The estimate should be treated as directional, not actionable. BCI &lt; 0.3: well-calibrated — confidence is proportionate to the sample. BCI is logged with every result, never suppressed. The goal is a system that says "I believe this is a fear hoarder, but I've seen seven utterances — widen the window before acting."</p>
+
+<p>The philosophical implication: typologies must not become verdicts. A participant classified today will not be the same participant next week. The detection system is a thermometer, not a court.</p>
+
+<h2>5. Composite Indices</h2>
+
+<h3>5.1 Collaboration Gap Index (CGI)</h3>
+
+<div class="math-block">
+  CGI<sub>v0.3</sub> = α(1−GTR) + β(1−DS) + γ·AS + δ·PRR<sub>norm</sub> + ε·ALF + ζ(1−CCD)
+</div>
+
+<p>Where α + β + γ + δ + ε + ζ = 1 (auto-normalized). Default weights: α=β=γ=δ=0.20, ε=ζ=0.10. CGI ∈ [0,1]; values above ~0.55 indicate problematic collaboration dynamics.</p>
+
+<h3>5.2 Absence Index (AI)</h3>
+
+<div class="math-block">
+  AI<sub>v0.3</sub> = (1−CS) · (1−Var<sub>t</sub>(GTR)) · √(1−FTO) · √(1−LTS)
+</div>
+
+<p>AI measures psychological distance from the commons. The LTS factor captures whether the participant is growing within the system (high LTS → low AI contribution from that term) or static (low LTS → elevated absence signal). The FTO factor corrects for the case of wishful future-orientation without grounded present engagement.</p>
+
+<h3>5.3 Classification Logic</h3>
+
+<table>
+  <tr><th>Condition</th><th>Classification</th><th>Sub-signal</th></tr>
+  <tr><td>CGI &lt; 0.25 and AI &lt; 0.35</td><td>Cooperator</td><td>—</td></tr>
+  <tr><td>CGI &gt; 0.55 and AI &lt; 0.40</td><td>Fear Hoarder</td><td>Narcissist: PRR&gt;0.5, LTS&lt;0.35</td></tr>
+  <tr><td>AI &gt; 0.55 and CGI &lt; 0.45</td><td>Checked Out</td><td>Depression: PS&gt;0.4, LTS&lt;0.30</td></tr>
+  <tr><td>CGI &gt; 0.50 and AI &gt; 0.50</td><td>Defector</td><td>—</td></tr>
+  <tr><td>Otherwise</td><td>Balanced</td><td>—</td></tr>
+</table>
+
+<h2>6. Bidirectional Architecture</h2>
+
+<p>The same detection function <code>detect(participant, utterances, t_now)</code> handles both directions. There is no separate "self-reflection" code path. The agent passes <code>participant="agent"</code> to the same function. This is not a convenience shortcut — it is a design principle: an agent that uses different logic to evaluate itself than to evaluate others is not genuinely self-aware.</p>
+
+<div class="bidir">
+  <div class="bidir-node">D(agent→user)</div>
+  <div class="bidir-eq">=<small>same code</small></div>
+  <div class="bidir-node">D(agent→self)</div>
+</div>
+
+<p>The LTS symmetry gap — |LTS<sub>agent</sub> − LTS<sub>user</sub>| — provides an emergent diagnostic. In a healthy interaction, both parties learn. When only one party's LTS rises, the relationship is extractive in one direction.</p>
+
+<h2>7. Memory and Trust</h2>
+
+<p>Detection does not begin fresh each session. Trust carries forward via the scar mechanic:</p>
+
+<div class="math-block">
+  𝒯(P, t) = 𝒯₀ · ∏<sub>i</sub> [1 − w(β<sub>i</sub>) · decay(t − t<sub>i</sub>)]
+</div>
+
+<p>where decay(Δt) = exp(−λΔt), with floor ε &gt; 0. Trust damage decays over time but never reaches zero — the commons has memory, and that memory is permanent in structure even as it fades in weight. This models the empirical reality that trust breaches leave structural residue even when their immediate effect diminishes.</p>
+
+<h2>8. Blind Validation Protocol</h2>
+
+<p>The harness implements a formal blind validation protocol to guard against overfitting weights to synthetic data:</p>
+
+<ol>
+  <li><strong>Freeze</strong> the detector — weights are not updated between scoring and unblinding.</li>
+  <li><strong>Score</strong> all sessions without revealing true labels to the scorer.</li>
+  <li><strong>Write</strong> all predictions and confidence scores to a timestamped file.</li>
+  <li><strong>Unblind</strong> — reveal true labels and compute accuracy.</li>
+  <li><strong>Report</strong> per-class accuracy and BCI calibration: if BCI is systematically higher for <em>incorrect</em> predictions, the confidence estimate is miscalibrated.</li>
+</ol>
+
+<p>Target validation corpora: Enron email threads (cooperative vs. adversarial), NeurIPS/ICLR peer reviews (warm demander vs. checked-out), Pennebaker corpora (linguistic markers of psychological distress). Gender is encoded as a testable variable in the PlayerState; the detection formula contains no gender-conditioned terms, so any observed disparity in accuracy is empirical rather than assumed.</p>
+
+<h2>9. Synthetic Validation — v0.3 Calibration Report</h2>
+
+<p>Monte Carlo over 200 synthetic sessions × 4 archetypes using default weights (α=β=γ=δ=0.20, ε=ζ=0.10):</p>
+
+<table>
+  <tr><th>Archetype</th><th>Accuracy</th><th>Mean CGI</th><th>Mean AI</th><th>Mean LTS</th><th>Mean PS</th><th>Mean BCI</th></tr>
+  <tr><td>Cooperator</td><td>99.5%</td><td>0.124</td><td>0.005</td><td>0.990</td><td>0.244</td><td>0.426</td></tr>
+  <tr><td>Fear Hoarder</td><td>99.5%</td><td>0.614</td><td>0.001</td><td>0.787</td><td>0.212</td><td>0.300</td></tr>
+  <tr><td>Checked Out</td><td>0.0%*</td><td>0.204</td><td>0.000</td><td>0.744</td><td>0.159</td><td>0.379</td></tr>
+  <tr><td>Defector</td><td>0.0%*</td><td>0.685</td><td>0.000</td><td>0.755</td><td>0.223</td><td>0.335</td></tr>
+</table>
+
+<p class="note">*Known calibration issue in v0.3: AI = 0.000 across all archetypes due to a LTS ceiling effect. The cooperative templates densely repeat revision markers ("actually", "wait", "building on"), driving LTS→1 uniformly, which forces √(1−LTS)→0 in the AI formula. This eliminates the AI signal needed to distinguish Checked Out and Defector from low-CGI archetypes. This is a template artifact, not a theoretical failure. Fix: re-calibrate revision marker density in synthetic templates, or add a minimum floor to the AI formula. The CGI signal is well-separated (cooperator 0.12 vs. fear_hoarder 0.61 vs. defector 0.68) and working correctly.</p>
+
+<h2>10. TRS Integration</h2>
+
+<p>The Temporal Reliability Score (TRS) package travels orthogonally through contextual streams. The harness exposes a comparison hook that ingests TRS records and computes Pearson correlations against CGI, AI, LTS, and PS. This allows the Loci Engine Glassbox to unify both measurement traditions under a single compendium. Where TRS is high and CGI is low, the system has found a cooperator whose reliability is confirmed by independent stream. Where TRS is high and CGI is high, the signal is in tension — the participant may be reliable in task execution while absent in relational investment.</p>
+
+<h2>11. Implications for the Loci Engine</h2>
+
+<p>The Glassbox — the universal knowledge compendium unifying Loci modules — requires that every agent reading a participant's typology treats it as a running estimate, not a verdict. BCI is logged alongside every CGI and AI score. When BCI exceeds 0.7, the Glassbox withholds the classification from downstream modules that would act on it, surfacing it only as a direction pending wider evidence.</p>
+
+<p>The fundamental claim of this framework is not that we can identify bad actors. It is that we can build systems that do not have to. When the commons is designed so that s is structurally supported — where absence is treated as a symptom, fear is met with safety, and defection yields no sustainable advantage — the typology becomes less important. The detector exists to keep the system honest about where it is not yet achieving that.</p>
+
+<div class="paper-footer">
+  <span>Fear &amp; Absence v0.3 · Loci Engine · Billo Tech · December 2026</span>
+  <span>Harness: <code>fear_and_absence_harness.py</code> · Detection bidirectional by design</span>
+</div>
+
+</div>

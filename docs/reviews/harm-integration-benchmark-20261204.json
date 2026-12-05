@@ -1,0 +1,13 @@
+{
+  "report_exact_match": true,
+  "curve_exact_match": true,
+  "grid_size": 605,
+  "held_out": {
+    "mrr": 0.7777777777777778,
+    "recall": 0.7222222222222222,
+    "all_hit": 0.6666666666666666,
+    "adversarial_abstain": 1.0,
+    "utility": 0.7951111111111111
+  },
+  "scope": "CPU deterministic reproduction of already exposed synthetic cases, not new heldout evidence or production embedding validation"
+}

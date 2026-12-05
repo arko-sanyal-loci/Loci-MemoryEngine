@@ -4,17 +4,22 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import math
 import re
 import secrets
 import sqlite3
 import time
+import threading
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from contextlib import contextmanager
+from functools import wraps
 from pathlib import PurePosixPath
-from typing import Any, Mapping, Protocol
+from typing import Any, Callable, Mapping, Protocol
 
-SCHEMA = "loci.task.v1"
+SCHEMA = "loci.task.v2"
 MAX_PAYLOAD = 16_384
+TARGET_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$", re.ASCII)
 PROJECT_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 SHA_RE = re.compile(r"^[0-9a-f]{40}(?:[0-9a-f]{24})?$")
 EVENTS = frozenset({"task.created", "task.claimed", "task.heartbeat", "task.completed",
@@ -52,8 +57,68 @@ class ReviewGateError(CoordinationError):
     pass
 
 
+class CommittedDeliveryError(CoordinationError):
+    """SQLite committed; external sink outcome is unknown. Reconcile, never replay blindly."""
+    def __init__(self, event: EventEnvelope, target_id: str | None = None):
+        self.committed = True
+        self.delivery_unknown = True
+        self.event_id = event.event_id
+        self.task_id = event.task_id
+        self.project_id = event.project_id
+        self.target_id = target_id
+        super().__init__(f"committed but delivery unknown: event_id={event.event_id} "
+                         f"task_id={event.task_id} project_id={event.project_id} "
+                         f"target_id={target_id}; reconcile before retry")
+
+
+def _atomic(fn):
+    @wraps(fn)
+    def wrapped(self, *args, **kwargs):
+        bus = getattr(self, "bus", self)
+        with bus._transaction():
+            return fn(self, *args, **kwargs)
+    return wrapped
+
+
+def _serialized(fn):
+    @wraps(fn)
+    def wrapped(self, *args, **kwargs):
+        bus = getattr(self, "bus", self)
+        with bus._lock:
+            if not bus._transaction_depth and bus.db.in_transaction:
+                raise CoordinationError("unmanaged SQLite transaction; caller must resolve it")
+            return fn(self, *args, **kwargs)
+    return wrapped
+
+
 def _canonical(value: Mapping[str, Any]) -> bytes:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
+    try:
+        return json.dumps(value, sort_keys=True, separators=(",", ":"),
+                          ensure_ascii=True, allow_nan=False).encode()
+    except (ValueError, TypeError, OverflowError, RecursionError) as exc:
+        raise ProtocolError("finite JSON envelope required") from exc
+
+
+def _strict_json(text: str) -> Any:
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate JSON field")
+            result[key] = value
+        return result
+
+    def finite_float(value):
+        parsed = float(value)
+        if not math.isfinite(parsed):
+            raise ValueError("nonfinite JSON number")
+        return parsed
+
+    def invalid_constant(value):
+        raise ValueError("nonfinite JSON constant")
+
+    return json.loads(text, object_pairs_hook=unique, parse_float=finite_float,
+                      parse_constant=invalid_constant)
 
 
 def _uuid(value: str, name: str) -> None:
@@ -114,6 +179,7 @@ class EventEnvelope:
         return {
             "schema": self.schema, "event_id": self.event_id,
             "correlation_id": self.correlation_id, "project_id": self.project_id,
+            "task_id": self.task_id,
             "sender_agent": self.sender_agent, "recipient_agent": self.recipient_agent,
             "event_type": self.event_type, "operation": self.operation,
             "base_commit": self.base_commit, "allowed_paths": list(self.allowed_paths),
@@ -158,7 +224,17 @@ class MemorySink(Protocol):
 
 
 class SecureEventBus:
-    def __init__(self, db_path: str = ":memory:", *, memory_sink: MemorySink | None = None):
+    def __init__(self, db_path: str = ":memory:", *, memory_sink: MemorySink | None = None,
+                 delivery_target: str | None = None):
+        if delivery_target is not None:
+            self._validate_target(delivery_target)
+            if not callable(getattr(memory_sink, "record_event", None)):
+                raise CoordinationError("tracked delivery requires callable memory_sink.record_event")
+        self.delivery_target = delivery_target
+        self._lock = threading.RLock()
+        self._transaction_depth = 0
+        self._rollback_only = False
+        self._pending_sinks: list[tuple[Callable, EventEnvelope, str | None]] = []
         self.db = sqlite3.connect(db_path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys=ON")
@@ -168,7 +244,8 @@ class SecureEventBus:
         self.secrets: dict[str, str] = {}
         self.policies: dict[str, AgentPolicy] = {}
         self.memory_sink = memory_sink
-        self.db.executescript("""
+        with self._transaction():
+            for statement in """
             CREATE TABLE IF NOT EXISTS events (
                 event_id TEXT PRIMARY KEY, schema TEXT NOT NULL, correlation_id TEXT NOT NULL,
                 project_id TEXT NOT NULL, task_id TEXT, sender_agent TEXT NOT NULL,
@@ -179,11 +256,121 @@ class SecureEventBus:
                 UNIQUE(project_id, sender_agent, sequence)
             );
             CREATE INDEX IF NOT EXISTS events_project_sequence ON events(project_id, sequence);
-        """)
+            CREATE TABLE IF NOT EXISTS coordination_outbox (
+                event_id TEXT PRIMARY KEY REFERENCES events(event_id),
+                target_id TEXT NOT NULL,
+                status TEXT NOT NULL CHECK(status IN ('pending','attempting','callback_returned','unknown')),
+                created_at REAL NOT NULL, attempted_at REAL, finished_at REAL,
+                updated_at REAL NOT NULL
+            );
+        """.split(";"):
+                if statement.strip():
+                    self.db.execute(statement)
 
+    @contextmanager
+    def _transaction(self):
+        """Compose public writes; only the outer operation commits and delivers sinks."""
+        callbacks = ()
+        with self._lock:
+            outer = self._transaction_depth == 0
+            if outer:
+                if self.db.in_transaction:
+                    raise CoordinationError("unmanaged SQLite transaction; caller must resolve it")
+                self.db.execute("BEGIN IMMEDIATE")
+                self._rollback_only = False
+                self._pending_sinks = []
+            self._transaction_depth += 1
+            try:
+                yield
+            except BaseException:
+                self._rollback_only = True
+                if outer:
+                    self.db.rollback()
+                raise
+            else:
+                if outer:
+                    if self._rollback_only:
+                        self.db.rollback()
+                        raise CoordinationError("nested operation failed; transaction rolled back")
+                    try:
+                        self.db.commit()
+                    except BaseException:
+                        self.db.rollback()
+                        raise
+                    callbacks = tuple(self._pending_sinks)
+            finally:
+                self._transaction_depth -= 1
+                if outer:
+                    self._pending_sinks = []
+                    self._rollback_only = False
+        # No SQL transaction or instance lock is held across external callbacks.
+        for callback, event, target in callbacks:
+            self._deliver_callback(callback, event, target)
+
+    @staticmethod
+    def _validate_target(target_id):
+        if type(target_id) is not str or not TARGET_RE.fullmatch(target_id):
+            raise CoordinationError("delivery target requires an ASCII stable ID of 1..128 characters")
+
+    @staticmethod
+    def _delivery_time():
+        now = time.time()
+        if type(now) not in (int, float) or not math.isfinite(now):
+            raise CoordinationError("finite delivery timestamp required")
+        return now
+
+    def _delivery_transition(self, event_id, target_id, previous, status):
+        with self._transaction():
+            now = self._delivery_time()
+            timestamp = "attempted_at" if status == "attempting" else "finished_at"
+            updated = self.db.execute(
+                f"UPDATE coordination_outbox SET status=?, {timestamp}=?, updated_at=? "
+                "WHERE event_id=? AND target_id=? AND status=?",
+                (status, now, now, event_id, target_id, previous)).rowcount
+            if updated != 1:
+                raise CoordinationError("delivery state transition not admitted; reconcile")
+
+    def _deliver_callback(self, callback, event, target_id):
+        """No dispatcher/retry: a crash marker or uncertainty requires external reconciliation."""
+        if target_id is not None:
+            try:
+                self._delivery_transition(event.event_id, target_id, "pending", "attempting")
+            except Exception as exc:
+                # The event already committed. Never invoke without a committed attempt marker.
+                raise CommittedDeliveryError(event, target_id) from exc
+        try:
+            callback(event)
+        except Exception as exc:
+            if target_id is not None:
+                try:
+                    self._delivery_transition(event.event_id, target_id, "attempting", "unknown")
+                except Exception as tracking_exc:
+                    raise CommittedDeliveryError(event, target_id) from tracking_exc
+            raise CommittedDeliveryError(event, target_id) from exc
+        if target_id is not None:
+            try:
+                self._delivery_transition(event.event_id, target_id, "attempting", "callback_returned")
+            except Exception as exc:
+                raise CommittedDeliveryError(event, target_id) from exc
+
+    @_serialized
+    def delivery_record(self, event_id: str, *, target_id: str) -> dict[str, Any] | None:
+        """Exact-target tracking metadata only, not receipt truth, reader auth or retry permission."""
+        if type(event_id) is not str or not 1 <= len(event_id) <= 128:
+            raise ProtocolError("invalid event_id")
+        _uuid(event_id, "event_id")
+        self._validate_target(target_id)
+        row = self.db.execute(
+            "SELECT event_id,target_id,status,created_at,attempted_at,finished_at,updated_at "
+            "FROM coordination_outbox WHERE event_id=? AND target_id=?",
+            (event_id, target_id)).fetchone()
+        return dict(row) if row is not None else None
+
+    @_serialized
     def close(self) -> None:
         self.db.close()
 
+    @_serialized
     def register_agent(self, agent_id: str, secret: str, *, projects: set[str],
                        operations: set[str], reviewer: bool = False) -> None:
         if not agent_id.strip() or len(secret) < 32:
@@ -199,16 +386,20 @@ class SecureEventBus:
     def new_secret() -> str:
         return secrets.token_urlsafe(32)
 
+    @_serialized
     def authorize(self, agent: str, project: str, operation: str) -> None:
         policy = self.policies.get(agent)
         if policy is None or not policy.allows(project, operation):
             raise AuthorizationError("agent is not authorized for project/operation")
 
+    @_atomic
     def publish(self, *, sender_agent: str, project_id: str, event_type: str,
                 operation: str, payload: Mapping[str, Any], task_id: str | None = None,
                 recipient_agent: str | None = None, base_commit: str | None = None,
                 allowed_paths: tuple[str, ...] = (), expires_in: int = 900) -> EventEnvelope:
         self.authorize(sender_agent, project_id, operation)
+        payload = _strict_json(_canonical(payload).decode())
+        allowed_paths = tuple(allowed_paths)
         if not 1 <= expires_in <= 86_400:
             raise ProtocolError("expires_in out of range")
         latest = self.db.execute(
@@ -226,7 +417,12 @@ class SecureEventBus:
         self.accept(event)
         return event
 
+    @_atomic
     def accept(self, event: EventEnvelope) -> bool:
+        # Detach nested caller-owned data once, before checking/signing bytes,
+        # persisting them or scheduling external delivery of this accepted event.
+        event = replace(event, payload=_strict_json(_canonical(event.payload).decode()),
+                        allowed_paths=tuple(event.allowed_paths))
         event.validate()
         secret = self.secrets.get(event.sender_agent)
         if secret is None or not hmac.compare_digest(
@@ -256,12 +452,21 @@ class SecureEventBus:
              event.base_commit, json.dumps(list(event.allowed_paths)),
              json.dumps(dict(event.payload), sort_keys=True), event.issued_at, event.expires_at,
              event.sequence, event.idempotency_key, event.signature))
-        self.db.commit()
-        if self.memory_sink and event.event_type in {"task.completed", "review.approved",
-                                                       "conflict.resolved", "memory.summary"}:
-            self.memory_sink.record_event(event)
+        if (self.memory_sink or self.delivery_target is not None) and event.event_type in {
+                "task.completed", "review.approved", "conflict.resolved", "memory.summary"}:
+            callback, target = getattr(self.memory_sink, "record_event", None), self.delivery_target
+            if target is not None:
+                self._validate_target(target)
+                if not callable(callback):
+                    raise CoordinationError("tracked delivery requires callable sink")
+                now = self._delivery_time()
+                self.db.execute(
+                    "INSERT INTO coordination_outbox VALUES (?, ?, 'pending', ?, NULL, NULL, ?)",
+                    (event.event_id, target, now, now))
+            self._pending_sinks.append((callback, event, target))
         return True
 
+    @_serialized
     def events(self, project_id: str, after_sequence: int = 0) -> list[EventEnvelope]:
         rows = self.db.execute(
             "SELECT * FROM events WHERE project_id=? AND sequence>? ORDER BY sequence",
@@ -277,6 +482,7 @@ class SecureEventBus:
             idempotency_key=row["idempotency_key"], signature=row["signature"])
             for row in rows]
 
+    @_serialized
     def verified_events(self, project_id: str, *, recipient_agent: str | None = None,
                         after_rowid: int = 0) -> list[tuple[int, EventEnvelope]]:
         """Read events back with the same schema/HMAC verification `accept()` applies at write
@@ -305,34 +511,86 @@ class SecureEventBus:
         rows = self.db.execute(query, params).fetchall()
         verified: list[tuple[int, EventEnvelope]] = []
         for row in rows:
+            event = self._verified_row(row)
+            if event is not None:
+                verified.append((row["rowid"], event))
+        return verified
+
+    def _verified_row(self, row: sqlite3.Row) -> EventEnvelope | None:
+        """Historical schema/HMAC integrity only; no current authority or expiry grant."""
+        try:
+            text_fields = ("event_id", "schema", "correlation_id", "project_id",
+                           "sender_agent", "event_type", "operation", "idempotency_key",
+                           "signature", "allowed_paths", "payload")
+            if any(type(row[key]) is not str for key in text_fields):
+                return None
+            if any(row[key] is not None and type(row[key]) is not str
+                   for key in ("task_id", "recipient_agent", "base_commit")):
+                return None
+            if type(row["sequence"]) is not int:
+                return None
+            if any(type(row[key]) not in (int, float) or not math.isfinite(row[key])
+                   for key in ("issued_at", "expires_at")):
+                return None
+            paths = _strict_json(row["allowed_paths"])
+            payload = _strict_json(row["payload"])
+            if type(paths) is not list or any(type(path) is not str for path in paths):
+                return None
             event = EventEnvelope(
                 event_id=row["event_id"], schema=row["schema"], correlation_id=row["correlation_id"],
                 project_id=row["project_id"], task_id=row["task_id"], sender_agent=row["sender_agent"],
                 recipient_agent=row["recipient_agent"], event_type=row["event_type"],
                 operation=row["operation"], base_commit=row["base_commit"],
-                allowed_paths=tuple(json.loads(row["allowed_paths"])),
-                payload=json.loads(row["payload"]), issued_at=row["issued_at"],
+                allowed_paths=tuple(paths), payload=payload, issued_at=row["issued_at"],
                 expires_at=row["expires_at"], sequence=row["sequence"],
                 idempotency_key=row["idempotency_key"], signature=row["signature"])
-            try:
-                event.validate(now=event.issued_at)
-            except ProtocolError:
-                continue
+            # Archived validity is evaluated at issuance, never as permission to act now.
+            event.validate(now=event.issued_at)
             secret = self.secrets.get(event.sender_agent)
             if secret is None:
-                continue
+                return None
             expected = hmac.new(secret.encode(), _canonical(event.unsigned()), hashlib.sha256).hexdigest()
             if not hmac.compare_digest(event.signature, expected):
-                continue
-            verified.append((row["rowid"], event))
-        return verified
+                return None
+            return event
+        except (ProtocolError, ValueError, TypeError, AttributeError, OverflowError, RecursionError):
+            return None
+
+    @_serialized
+    def verified_event_page(self, project_id: str, *, after_rowid: int = 0,
+                            limit: int = 100) -> dict[str, Any]:
+        """Bounded raw-row scan with progress across invalid archived envelopes.
+
+        The cursor is the last scanned row, not the last valid/visible event.
+        HMAC/schema verification proves historical integrity only: callers must
+        separately enforce current reader authorization and execution consent.
+        """
+        if type(project_id) is not str or not PROJECT_RE.fullmatch(project_id):
+            raise ProtocolError("invalid project_id")
+        if type(after_rowid) is not int or not 0 <= after_rowid <= 2**63 - 1:
+            raise ProtocolError("invalid rowid cursor")
+        if type(limit) is not int or not 1 <= limit <= 500:
+            raise ProtocolError("invalid page limit")
+        rows = self.db.execute(
+            "SELECT rowid, * FROM events WHERE project_id=? AND rowid>? ORDER BY rowid LIMIT ?",
+            (project_id, after_rowid, limit + 1)).fetchall()
+        scanned = rows[:limit]
+        events: list[tuple[int, EventEnvelope]] = []
+        for row in scanned:
+            event = self._verified_row(row)
+            if event is not None:
+                events.append((row["rowid"], event))
+        return {"events": events,
+                "next_after_rowid": scanned[-1]["rowid"] if scanned else after_rowid,
+                "has_more": len(rows) > limit}
 
 
 class TaskBoard:
     def __init__(self, bus: SecureEventBus):
         self.bus = bus
         self.db = bus.db
-        self.db.executescript("""
+        with self.bus._transaction():
+            for statement in """
             CREATE TABLE IF NOT EXISTS tasks (
                 task_id TEXT PRIMARY KEY, project_id TEXT NOT NULL, title TEXT NOT NULL,
                 state TEXT NOT NULL, owner TEXT, lease_until REAL, base_commit TEXT NOT NULL,
@@ -344,8 +602,11 @@ class TaskBoard:
                 conflict_id TEXT PRIMARY KEY, task_id TEXT NOT NULL, project_id TEXT NOT NULL,
                 state TEXT NOT NULL, details TEXT NOT NULL, resolution TEXT, updated_at REAL NOT NULL
             );
-        """)
+        """.split(";"):
+                if statement.strip():
+                    self.db.execute(statement)
 
+    @_atomic
     def create(self, *, agent: str, project: str, title: str, base_commit: str,
                allowed_paths: tuple[str, ...], task_id: str | None = None) -> str:
         self.bus.authorize(agent, project, "create_task")
@@ -357,18 +618,19 @@ class TaskBoard:
         self.db.execute(
             "INSERT INTO tasks VALUES (?, ?, ?, 'ready', NULL, NULL, ?, ?, 'none', 0, NULL, ?)",
             (task_id, project, title, base_commit, json.dumps(list(allowed_paths)), time.time()))
-        self.db.commit()
         self.bus.publish(sender_agent=agent, project_id=project, event_type="task.created",
                          operation="create_task", task_id=task_id, base_commit=base_commit,
                          allowed_paths=allowed_paths, payload={"title": title})
         return task_id
 
+    @_serialized
     def _task(self, task_id: str) -> sqlite3.Row:
         row = self.db.execute("SELECT * FROM tasks WHERE task_id=?", (task_id,)).fetchone()
         if not row:
             raise CoordinationError("task not found")
         return row
 
+    @_atomic
     def claim(self, *, agent: str, task_id: str, lease_seconds: int = 900) -> None:
         task = self._task(task_id)
         self.bus.authorize(agent, task["project_id"], "claim_task")
@@ -382,13 +644,13 @@ class TaskBoard:
         until = now + lease_seconds
         self.db.execute("UPDATE tasks SET state='claimed', owner=?, lease_until=?, updated_at=? WHERE task_id=?",
                         (agent, until, now, task_id))
-        self.db.commit()
         self.bus.publish(sender_agent=agent, project_id=task["project_id"],
                          event_type="task.claimed", operation="claim_task", task_id=task_id,
                          base_commit=task["base_commit"],
                          allowed_paths=tuple(json.loads(task["allowed_paths"])),
                          payload={"lease_until": until})
 
+    @_atomic
     def heartbeat(self, *, agent: str, task_id: str, lease_seconds: int = 900) -> None:
         task = self._owned(agent, task_id, "heartbeat")
         if not 1 <= lease_seconds <= 86_400:
@@ -396,13 +658,13 @@ class TaskBoard:
         until = time.time() + lease_seconds
         self.db.execute("UPDATE tasks SET lease_until=?, updated_at=? WHERE task_id=?",
                         (until, time.time(), task_id))
-        self.db.commit()
         self.bus.publish(sender_agent=agent, project_id=task["project_id"],
                          event_type="task.heartbeat", operation="heartbeat", task_id=task_id,
                          base_commit=task["base_commit"],
                          allowed_paths=tuple(json.loads(task["allowed_paths"])),
                          expires_in=lease_seconds, payload={"lease_until": until})
 
+    @_atomic
     def complete(self, *, agent: str, task_id: str, commit_sha: str,
                  tests_passed: bool, artifact_sha256: str | None = None) -> None:
         task = self._owned(agent, task_id, "complete_task")
@@ -412,11 +674,11 @@ class TaskBoard:
             raise ProtocolError("invalid artifact checksum")
         self.db.execute("UPDATE tasks SET state='completed', lease_until=NULL, tests_passed=1, artifact_sha256=?, updated_at=? WHERE task_id=?",
                         (artifact_sha256, time.time(), task_id))
-        self.db.commit()
         self.bus.publish(sender_agent=agent, project_id=task["project_id"],
                          event_type="task.completed", operation="complete_task", task_id=task_id,
                          base_commit=commit_sha, payload={"tests_passed": True, "artifact_sha256": artifact_sha256})
 
+    @_atomic
     def request_review(self, *, agent: str, task_id: str) -> None:
         task = self._task(task_id)
         self.bus.authorize(agent, task["project_id"], "request_review")
@@ -426,11 +688,11 @@ class TaskBoard:
             raise ReviewGateError("only tested tasks can enter review")
         self.db.execute("UPDATE tasks SET state='review', review_status='pending', updated_at=? WHERE task_id=?",
                         (time.time(), task_id))
-        self.db.commit()
         self.bus.publish(sender_agent=agent, project_id=task["project_id"],
                          event_type="review.requested", operation="request_review", task_id=task_id,
                          base_commit=task["base_commit"], payload={})
 
+    @_atomic
     def approve(self, *, reviewer: str, task_id: str) -> None:
         task = self._task(task_id)
         policy = self.bus.policies.get(reviewer)
@@ -441,11 +703,11 @@ class TaskBoard:
             raise ReviewGateError("task is not awaiting review")
         self.db.execute("UPDATE tasks SET state='approved', review_status='approved', updated_at=? WHERE task_id=?",
                         (time.time(), task_id))
-        self.db.commit()
         self.bus.publish(sender_agent=reviewer, project_id=task["project_id"],
                          event_type="review.approved", operation="approve_review", task_id=task_id,
                          base_commit=task["base_commit"], payload={})
 
+    @_atomic
     def open_conflict(self, *, agent: str, task_id: str, details: Mapping[str, Any]) -> str:
         task = self._owned(agent, task_id, "open_conflict")
         _payload(details)
@@ -454,7 +716,6 @@ class TaskBoard:
                         (conflict_id, task_id, task["project_id"], json.dumps(dict(details)), time.time()))
         self.db.execute("UPDATE tasks SET state='blocked', updated_at=? WHERE task_id=?",
                         (time.time(), task_id))
-        self.db.commit()
         self.bus.publish(sender_agent=agent, project_id=task["project_id"],
                          event_type="conflict.opened", operation="open_conflict", task_id=task_id,
                          base_commit=task["base_commit"], payload={"conflict_id": conflict_id, "details": dict(details)})

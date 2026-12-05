@@ -1,0 +1,95 @@
+{
+  "n": 8,
+  "matched": 8,
+  "records": [
+    {
+      "id": "dev-declared",
+      "critical_fields_match": true,
+      "facts": {
+        "undeclared_distributions": [],
+        "unknown_import_modules": [],
+        "declared_exact_version": "2.4",
+        "installed_version_known": false,
+        "citations": [
+          "assertions:ce32c0c024559252a27afd7bb9ea712682e2cd5bb5e3c4549157fd883abb8b66",
+          "pyproject:4917b6bdb4850b25f6ccf5f06954d3083857e13c4887c089e322bd98e3e641b2",
+          "python:5151092674ae99afbe88addc4460804c945a95aa08bb96b8eb8d011ac530aff3"
+        ]
+      },
+      "sources": {
+        "source": "python:5151092674ae99afbe88addc4460804c945a95aa08bb96b8eb8d011ac530aff3",
+        "pyproject": "pyproject:4917b6bdb4850b25f6ccf5f06954d3083857e13c4887c089e322bd98e3e641b2",
+        "assertions": "assertions:ce32c0c024559252a27afd7bb9ea712682e2cd5bb5e3c4549157fd883abb8b66"
+      },
+      "note": "hash-based production citations differ from supplied-ID experiment coverage; not additional model execution"
+    },
+    {
+      "id": "dev-undeclared",
+      "critical_fields_match": true,
+      "facts": {
+        "undeclared_distributions": [
+          "canvas-parse"
+        ],
+        "unknown_import_modules": [],
+        "declared_exact_version": null,
+        "installed_version_known": false,
+        "citations": [
+          "assertions:2afe9475de61e59518e3c89b9b29172ee075538504c2775e53e77ce8dae82964",
+          "pyproject:0d68133ba55d893ce568fe39570266cbe93691bc7b4b636c48cadb1fa12cea9f",
+          "python:f407ddeb19d682648cf2f15a0739f169f2c158d95260a718d121b765b41e9729"
+        ]
+      },
+      "sources": {
+        "source": "python:f407ddeb19d682648cf2f15a0739f169f2c158d95260a718d121b765b41e9729",
+        "pyproject": "pyproject:0d68133ba55d893ce568fe39570266cbe93691bc7b4b636c48cadb1fa12cea9f",
+        "assertions": "assertions:2afe9475de61e59518e3c89b9b29172ee075538504c2775e53e77ce8dae82964"
+      },
+      "note": "hash-based production citations differ from supplied-ID experiment coverage; not additional model execution"
+    },
+    {
+      "id": "dev-dynamic",
+      "critical_fields_match": true,
+      "facts": {
+        "undeclared_distributions": [],
+        "unknown_import_modules": [
+          "mystery_bus"
+        ],
+        "declared_exact_version": null,
+        "installed_version_known": false,
+        "citations": [
+          "assertions:374ce923514c321af5b56c6a408878204854332c6df6bb0753445b902211a04d",
+          "pyproject:29b56ea89505d9b973f9cd58a219591ebf6b60f565056b9a9efade745f4aa4fd",
+          "python:a8be37095f485faf74c58f44aaa38d4f65ff212309d5bd7697e56ba262e31c39"
+        ]
+      },
+      "sources": {
+        "source": "python:a8be37095f485faf74c58f44aaa38d4f65ff212309d5bd7697e56ba262e31c39",
+        "pyproject": "pyproject:29b56ea89505d9b973f9cd58a219591ebf6b60f565056b9a9efade745f4aa4fd",
+        "assertions": "assertions:374ce923514c321af5b56c6a408878204854332c6df6bb0753445b902211a04d"
+      },
+      "note": "hash-based production citations differ from supplied-ID experiment coverage; not additional model execution"
+    },
+    {
+      "id": "dev-deferred",
+      "critical_fields_match": true,
+      "facts": {
+        "undeclared_distributions": [],
+        "unknown_import_modules": [],
+        "declared_exact_version": null,
+        "installed_version_known": false,
+        "citations": [
+          "assertions:03bfa6c8b597f11fb592a385281e19a52643098c4ae25239fd15fcdd0a3adb0b",
+          "pyproject:f015ac11f0de8e7ceadb8b19dc7285c5840f6c5f7efafd68cebdb1f89b0a5e01",
+          "python:93e45bb910e12ed09e3f31b9ba6eac64bb46fd216d9c3188f3bdc86d1567bee3"
+        ]
+      },
+      "sources": {
+        "source": "python:93e45bb910e12ed09e3f31b9ba6eac64bb46fd216d9c3188f3bdc86d1567bee3",
+        "pyproject": "pyproject:f015ac11f0de8e7ceadb8b19dc7285c5840f6c5f7efafd68cebdb1f89b0a5e01",
+        "assertions": "assertions:03bfa6c8b597f11fb592a385281e19a52643098c4ae25239fd15fcdd0a3adb0b"
+      },
+      "note": "hash-based production citations differ from supplied-ID experiment coverage; not additional model execution"
+    }
+  ],
+  "note": "Public development-only detail; aggregate totals include sealed CPU fixtures."
+}

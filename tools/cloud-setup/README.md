@@ -1,19 +1,111 @@
-# Public work-repository Cloud setup
+# Preserving repository dependency setup
 
-A reusable dependency setup helper for an explicit allowlist of public work repositories owned by `arko-sanyal-loci`. Twelve entries were confirmed public through unauthenticated GitHub repository metadata on 2026-12-04. Anything outside the allowlist is refused, including `--only` overrides. Generic private/personal/backup name guards prevent accidental expansion into protected categories. Public visibility can change; this historical verification is not a perpetual visibility guarantee.
+This installer stages dependencies from reviewed committed source into a new
+private snapshot/environment per repository. It preserves checkout HEAD, branches,
+uncommitted files, active environments, databases and services. It never pulls,
+resets, merges, pushes, migrates memory, downloads model weights, installs GPU
+drivers or starts applications. Source readiness/dependency installation is not
+a complete build, test run or production deployment.
 
-Run from a shell terminal, using your downloaded script location:
+The public example accounts for eleven work repositories whose canonical names
+and public visibility were verified on5December2026. The owner's full17-entry
+Cloud inventory is supplied privately; it is not published here. Protected
+private/personal/backup categories are preserved without Git access, snapshotting
+or hooks. Operational private-code repositories require their own authorized
+checkout and reviewed recipe. A preserved/source-only entry is accounted for,
+not falsely described as a running service.
 
 ```bash
-bash install-cloud-repos.sh                 # plan only
-bash install-cloud-repos.sh --apply         # install dependencies in isolated snapshots
-bash install-cloud-repos.sh --apply --only loci-coordination-bus
+bash tools/cloud-setup/install-cloud-repos.sh --plan
+bash tools/cloud-setup/install-cloud-repos.sh --apply
+python3 tools/cloud-setup/repo_installer.py --manifest /private/reviewed-repos.json --apply
 ```
 
-For a Cloud setup-script field, paste the entire `cloud-environment-setup.sh`; this variant applies by default. Review the plan and allowlist first. Requirements: Python3.12+, Git and uv; Node projects also need npm. The script can install a run-local Node26/npm11 toolchain when required. Use `--root` for the checkout parent and `--state` for a private run-storage directory. It does not create or publish a saved Cloud environment.
+Python3.12+, Git and uv are prerequisites. Node recipes additionally use npm.
+Node26.14.0/npm11.21.3 are checked exactly; absent versions are installed in the
+new run only. Application npmci disables lifecycle scripts and browser downloads,
+so it is dependency staging, not a claim every native addon/application is built.
+Only the pinned Node toolchain's necessary install hook runs. Python recipes use
+explicit extras or frozen uv inputs; no automatic all-extras or arbitrary root
+setup shell script is invoked. Unlocked Python inputs can resolve differently;
+resolved versions and hashes are retained. This is not a production lock.
 
-Existing branches, uncommitted edits, environments, databases and services are preserved. Missing allowed repositories are cloned; committed HEAD is archived into a new owner-private snapshot. Dependency installation happens there, never in the original checkout. The script does not pull/reset/merge/push, migrate memory, download model weights, enable services or deploy applications. Run reports, dependency resolutions and logs are retained under the configured state directory. Successful setups may be reused for unchanged commit/installer/Python selection. Failed setups remain inspectable; a subsequent explicit run can retry them. Root projects without supported manifests are marked source-ready, not fully built.
+## Setup fields and workstation use
 
-Frozen uv/npm locks are used where present; otherwise dependency resolution can change. Build hooks execute normally and may access the network: a snapshot is not an operating-system sandbox. Existing environment variables and configured Git authentication remain available to child processes; review the base environment and repository build code accordingly. Do not place secrets in logs or publish private run reports. The script's paths and file checks do not provide protection from a malicious process with the same OS account.
+Do not paste a checkout-relative wrapper into a fresh setup field. Generate one
+self-contained shell script that embeds the generic code and reviewed manifest:
 
-Validation of this public variant: both Bash scripts pass syntax checks; disposable local Git fixtures pass dirty-work/database/environment preservation, committed-source isolation, continuation after a failed repository, unknown/protected-name refusal, symlink refusal, and owner-only artifacts. These tests perform no real dependency installations or model calls. They do not establish that every allowed repository currently builds or runs. No historical private inventory, machine-specific reports or installation receipts are included.
+```bash
+python3 tools/cloud-setup/make-standalone.py --manifest /private/reviewed-repos.json --output /private/ARC-CLOUD-INSTALL.sh --mode cloud
+python3 tools/cloud-setup/make-standalone.py --manifest /private/reviewed-repos.json --output /private/ARC-WORKSTATION-INSTALL.sh --mode workstation
+```
+
+Cloud mode applies by default; `--plan` overrides that for inspection. Workstation
+mode refuses any host other thanarko-loci-workstation, uses
+`~/LOCI-Workspace/repos` and private `~/LOCI-Archive/development-setup`, and allows
+cloning missing authorized source. It does not repair display/driver settings or
+create credentials. The generated full-inventory scripts remain private. Saving
+a file does not configure the Codex client's Install Script/Start Skill fields;
+those fields must receive the reviewed script/instructions through the client.
+
+## Revisions and failures
+
+Audited aliases accept renamed canonical origins without rewriting existing
+remotes. Optional commit/tree pairs pin exact reviewed source independently of
+checkout HEAD; both are reported. When a pin is already present, it is archived
+read-only. `--fetch-pins` explicitly permits fetching a missing exact pin into a
+new private bare repository; it does not fetch into or update the original.
+Missing source clones require separate `--clone-missing`. Git authentication is
+host-specific: connector access does not establish command-line Git credentials.
+A missing/unavailable pin fails instead of silently installing older source.
+
+An explicit `provide_wheel` recipe can build one wheel with the hashed static
+project name/version. A later requirements recipe may declare an exact
+`wheel_dependencies` provider mount/name/commit/tree from the same run. Before
+dependency installation, the installer checks the original hashed direct VCS
+requirement, audited repository name, provider identity, owner-only artifact and
+SHA256, then supplies a private uv override. It never rewrites requirements or
+reuses an arbitrary earlier wheel. Missing or changed provenance fails. This
+allows the identical pinned engine source to supply Arc without transferring
+connector credentials into command-line Git.
+
+`--source mount=/existing/verified/checkout` selects a trusted alternate checkout
+without changing it. This supports a connector-verified shallow source export
+when direct Git transport is unavailable; its original commit/tree and shallow
+boundary must be verified and reported separately. Never substitute an unrelated
+local commit or claim a shallow export contains full history.
+
+Each repository's explicit manifest hashes are checked before build commands.
+Reports, original failures, private logs, source hashes and resolved dependencies
+remain in unique owner-only run directories. Commands are sequential with bounded
+process-group cleanup; one failure does not discard other work. No automatic
+retry or environment reuse occurs. Retry only after a concrete correction or
+source/recipe change, selecting affected repositories, and retain prior receipts.
+
+## Credentials and filesystem limits
+
+Build children get a minimal environment. SSH/API variables and arbitrary
+NODE_OPTIONS/TLS-disable flags are excluded; inherited proxy/CA/package-index
+settings, including NODE_EXTRA_CA_CERTS, are preserved without logging their
+values. Local Git metadata also disables hooks/fsmonitor and optional locks.
+Network clone/fetch can use existing Git authentication. TLS verification is not
+disabled to fix certificate failures.
+
+This is not an OS sandbox. HOME remains the user's HOME; same-UID hooks can still
+read files accessible to that account. Trusted repository/build code and necessary
+package registry configuration remain prerequisites. Never publish private run
+logs, full inventory, credentials or user databases.
+
+## Validation
+
+```bash
+python3 tools/cloud-setup/verify-preservation.py
+```
+
+Thirty-five synthetic tests cover dirty-source/live-DB/environment preservation,
+committed snapshots, aliases, private exclusions, historical pins, isolated local
+fetch fixtures, wrong-tree refusal before hooks, failure continuation, traversal/
+symlink rejection, owner-only modes, credential/CA filtering and seven same-run
+wheel provenance success/failure cases, plus faithful uv build-output metadata checks. They perform no
+real package/network/model operations. Real install outcomes belong in separate
+private receipts; fixture success does not prove every repository builds.

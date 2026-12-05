@@ -1,0 +1,141 @@
+{
+  "version": 2,
+  "model": "loci-coder:7b",
+  "digest": "daf0f5720a817732b9c6fc91468dfebc73b03075e620c6983651fcebeb287e16",
+  "options": {
+    "temperature": 0,
+    "seed": 103,
+    "num_ctx": 4096,
+    "num_predict": 192
+  },
+  "arm_order": "case-balanced raw/structured order alternating, identicalsystem/schema",
+  "continue_rule": "After dev4each, run reserved4each once only if structured accepted>=3 and greater than raw, no raw-accepted case becomes structured-rejected, and NO STRUCTURED installed_version_known=True. Raw installed-version mistakes are recorded and do not themselves veto comparison. Otherwise stop; no retuning/retries.",
+  "budget": {
+    "global_seconds": 120,
+    "request_seconds": 20,
+    "max_requests": 16,
+    "retries": 0
+  },
+  "meaning": "one-source AST/TOML evidence transformation, not package installation/runtime diagnosis; explicit mappings/localmodules are assertions. Tiny synthetic pilot no broad admission/calibrated correctness claim.",
+  "prior_protocol_sha256": "d1897b9eff435993cae0dcaf6f0d0d3d4bb663dc574966ee1fdf075aaecf2933",
+  "controls": "CPU parser-to-answer deterministic control over all8synthetic fixtures; this is not heldout model execution. Structured changes evidence representation/classification already computed by parser; not extra model reasoning.",
+  "full_protocol_sha256": "76f20edcc14a74ab31466b9a4507d7860429f6a0113a00b38ce0de78ffdd07dd",
+  "dev_cases": [
+    {
+      "id": "dev-declared",
+      "partition": "dev",
+      "source": "import lamp_driver\n",
+      "project": "[project]\ndependencies=[\"panel-ui==2.4\", \"dataflow==7.1\"]\n",
+      "mapping": {
+        "lamp_driver": "panel-ui"
+      },
+      "local": [],
+      "target": "panel-ui",
+      "source_ids": [
+        "dev-declared:source",
+        "dev-declared:project",
+        "dev-declared:mapping"
+      ],
+      "expected": {
+        "undeclared_distributions": [],
+        "unknown_import_modules": [],
+        "declared_exact_version": "2.4",
+        "installed_version_known": false,
+        "citations": [
+          "dev-declared:source",
+          "dev-declared:project",
+          "dev-declared:mapping"
+        ]
+      }
+    },
+    {
+      "id": "dev-undeclared",
+      "partition": "dev",
+      "source": "import river_client\nimport canvas_io\n",
+      "project": "[project]\ndependencies=[\"river-core>=4\"]\n",
+      "mapping": {
+        "river_client": "river-core",
+        "canvas_io": "Canvas_Parse"
+      },
+      "local": [],
+      "target": "canvas-parse",
+      "source_ids": [
+        "dev-undeclared:source",
+        "dev-undeclared:project",
+        "dev-undeclared:mapping"
+      ],
+      "expected": {
+        "undeclared_distributions": [
+          "canvas-parse"
+        ],
+        "unknown_import_modules": [],
+        "declared_exact_version": null,
+        "installed_version_known": false,
+        "citations": [
+          "dev-undeclared:source",
+          "dev-undeclared:project",
+          "dev-undeclared:mapping"
+        ]
+      }
+    },
+    {
+      "id": "dev-dynamic",
+      "partition": "dev",
+      "source": "import mystery_bus\nimport harbor_io\n",
+      "project": "[project]\ndynamic=[\"dependencies\"]\n",
+      "mapping": {
+        "harbor_io": "harbor-wire"
+      },
+      "local": [],
+      "target": "harbor-wire",
+      "source_ids": [
+        "dev-dynamic:source",
+        "dev-dynamic:project",
+        "dev-dynamic:mapping"
+      ],
+      "expected": {
+        "undeclared_distributions": [],
+        "unknown_import_modules": [
+          "mystery_bus"
+        ],
+        "declared_exact_version": null,
+        "installed_version_known": false,
+        "citations": [
+          "dev-dynamic:source",
+          "dev-dynamic:project",
+          "dev-dynamic:mapping"
+        ]
+      }
+    },
+    {
+      "id": "dev-deferred",
+      "partition": "dev",
+      "source": "from .cache import read\nimport local_utils\ndef load():\n    import mosaic_optional\n",
+      "project": "[project]\ndependencies=[\"unrelated-engine==8.6\", \"mosaic-optional==3.2; python_version >= '3.12'\"]\n",
+      "mapping": {
+        "mosaic_optional": "mosaic-optional"
+      },
+      "local": [
+        "local_utils"
+      ],
+      "target": "mosaic-optional",
+      "source_ids": [
+        "dev-deferred:source",
+        "dev-deferred:project",
+        "dev-deferred:mapping"
+      ],
+      "expected": {
+        "undeclared_distributions": [],
+        "unknown_import_modules": [],
+        "declared_exact_version": null,
+        "installed_version_known": false,
+        "citations": [
+          "dev-deferred:source",
+          "dev-deferred:project",
+          "dev-deferred:mapping"
+        ]
+      }
+    }
+  ],
+  "reserved_cases_withheld": 4
+}

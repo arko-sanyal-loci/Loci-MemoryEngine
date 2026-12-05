@@ -1,0 +1,301 @@
+{
+  "evaluator_sha256": "3a5ca5b69479f2bd20f80f08ffe370684556455e9c832c9980ec9ad0d7f53797",
+  "fixture_sha256": "3b523aaf954ed2ebc09a1f94c879965cb7f78c41d904077c9c93d1e9d0e1a2aa",
+  "format": "loci.offline-quality-result.v1",
+  "limits": [
+    "Authored synthetic rankings, not measured live retrieval or model performance.",
+    "MRR treats any grade>0 as relevant; it does not prove all evidence or correct answers.",
+    "No-positive qrels excluded from MRR; abstentions counted separately, not scored as reciprocal rank1.",
+    "Unjudged documents treated as gain0; judgments complete only for this fixture by construction.",
+    "Whole-document packing drops documents; it is a lossy fixture compressor, not the production compressor.",
+    "Whitespace counts are not model-token or cloud-credit measurements.",
+    "Answer exact-match is deterministic fixture field extraction, not LLM answer accuracy.",
+    "No private records, inference, GPU, downloads or previous frozen studies used."
+  ],
+  "production_admission": false,
+  "runs": {
+    "baseline": {
+      "compression": {
+        "answer_query_count": 4,
+        "budget_per_query": 15,
+        "evidence_query_count": 3,
+        "full_fixture_answer_exact_matches": 3,
+        "input_tokens": 73,
+        "output_tokens": 23,
+        "packed_fixture_answer_exact_matches": 2,
+        "rows": [
+          {
+            "complete_required_evidence_after_packing": true,
+            "full_fixture_answer": "amber",
+            "full_fixture_answer_exact_match": true,
+            "input_exact_evidence_retained": 1,
+            "input_tokens": 37,
+            "kept_document_ids": [
+              "lamp"
+            ],
+            "output_exact_evidence_retained": 1,
+            "output_tokens": 11,
+            "packed_fixture_answer": "amber",
+            "packed_fixture_answer_exact_match": true,
+            "query": "lamp_query",
+            "required_evidence_count": 1
+          },
+          {
+            "complete_required_evidence_after_packing": false,
+            "full_fixture_answer": null,
+            "full_fixture_answer_exact_match": false,
+            "input_exact_evidence_retained": 0,
+            "input_tokens": 0,
+            "kept_document_ids": [],
+            "output_exact_evidence_retained": 0,
+            "output_tokens": 0,
+            "packed_fixture_answer": null,
+            "packed_fixture_answer_exact_match": false,
+            "query": "tea_query",
+            "required_evidence_count": 1
+          },
+          {
+            "complete_required_evidence_after_packing": false,
+            "full_fixture_answer": "nine",
+            "full_fixture_answer_exact_match": true,
+            "input_exact_evidence_retained": 1,
+            "input_tokens": 36,
+            "kept_document_ids": [
+              "noise"
+            ],
+            "output_exact_evidence_retained": 0,
+            "output_tokens": 12,
+            "packed_fixture_answer": null,
+            "packed_fixture_answer_exact_match": false,
+            "query": "train_query",
+            "required_evidence_count": 1
+          },
+          {
+            "complete_required_evidence_after_packing": null,
+            "full_fixture_answer": null,
+            "full_fixture_answer_exact_match": true,
+            "input_exact_evidence_retained": 0,
+            "input_tokens": 0,
+            "kept_document_ids": [],
+            "output_exact_evidence_retained": 0,
+            "output_tokens": 0,
+            "packed_fixture_answer": null,
+            "packed_fixture_answer_exact_match": true,
+            "query": "unknown_query",
+            "required_evidence_count": 0
+          }
+        ],
+        "token_savings_fraction": 0.684931506849315,
+        "tokenizer": "synthetic_whitespace_v1"
+      },
+      "retrieval": {
+        "abstentions_all_queries": 2,
+        "abstentions_no_positive_queries": 1,
+        "k": 3,
+        "mean_ndcg_at_k": 0.5480956420676942,
+        "mean_recall_at_k": 0.6666666666666666,
+        "mrr_at_k": 0.5,
+        "mrr_denominator_queries": 3,
+        "no_positive_judgment_queries": 1,
+        "query_count": 4,
+        "rows": [
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 2,
+            "query": "lamp_query",
+            "ranked_at_k": [
+              "lamp",
+              "lamp_context",
+              "noise"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": true,
+            "ndcg_at_k": 0.0,
+            "positive_judgments": 1,
+            "query": "tea_query",
+            "ranked_at_k": [],
+            "recall_at_k": 0.0,
+            "reciprocal_rank_at_k": 0.0,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 0.6442869262030828,
+            "positive_judgments": 2,
+            "query": "train_query",
+            "ranked_at_k": [
+              "noise",
+              "train",
+              "train_context"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 0.5,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": true,
+            "ndcg_at_k": null,
+            "positive_judgments": 0,
+            "query": "unknown_query",
+            "ranked_at_k": [],
+            "recall_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "unjudged_retrieved_at_k": []
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "compression": {
+        "answer_query_count": 4,
+        "budget_per_query": 15,
+        "evidence_query_count": 3,
+        "full_fixture_answer_exact_matches": 4,
+        "input_tokens": 107,
+        "output_tokens": 52,
+        "packed_fixture_answer_exact_matches": 1,
+        "rows": [
+          {
+            "complete_required_evidence_after_packing": false,
+            "full_fixture_answer": "amber",
+            "full_fixture_answer_exact_match": true,
+            "input_exact_evidence_retained": 1,
+            "input_tokens": 37,
+            "kept_document_ids": [
+              "lamp_context"
+            ],
+            "output_exact_evidence_retained": 0,
+            "output_tokens": 14,
+            "packed_fixture_answer": null,
+            "packed_fixture_answer_exact_match": false,
+            "query": "lamp_query",
+            "required_evidence_count": 1
+          },
+          {
+            "complete_required_evidence_after_packing": false,
+            "full_fixture_answer": "mint",
+            "full_fixture_answer_exact_match": true,
+            "input_exact_evidence_retained": 1,
+            "input_tokens": 22,
+            "kept_document_ids": [
+              "noise"
+            ],
+            "output_exact_evidence_retained": 0,
+            "output_tokens": 12,
+            "packed_fixture_answer": null,
+            "packed_fixture_answer_exact_match": false,
+            "query": "tea_query",
+            "required_evidence_count": 1
+          },
+          {
+            "complete_required_evidence_after_packing": false,
+            "full_fixture_answer": "nine",
+            "full_fixture_answer_exact_match": true,
+            "input_exact_evidence_retained": 1,
+            "input_tokens": 36,
+            "kept_document_ids": [
+              "train_context"
+            ],
+            "output_exact_evidence_retained": 0,
+            "output_tokens": 14,
+            "packed_fixture_answer": null,
+            "packed_fixture_answer_exact_match": false,
+            "query": "train_query",
+            "required_evidence_count": 1
+          },
+          {
+            "complete_required_evidence_after_packing": null,
+            "full_fixture_answer": null,
+            "full_fixture_answer_exact_match": true,
+            "input_exact_evidence_retained": 0,
+            "input_tokens": 12,
+            "kept_document_ids": [
+              "noise"
+            ],
+            "output_exact_evidence_retained": 0,
+            "output_tokens": 12,
+            "packed_fixture_answer": null,
+            "packed_fixture_answer_exact_match": true,
+            "query": "unknown_query",
+            "required_evidence_count": 0
+          }
+        ],
+        "token_savings_fraction": 0.514018691588785,
+        "tokenizer": "synthetic_whitespace_v1"
+      },
+      "retrieval": {
+        "abstentions_all_queries": 0,
+        "abstentions_no_positive_queries": 0,
+        "k": 3,
+        "mean_ndcg_at_k": 0.6434816105707889,
+        "mean_recall_at_k": 1.0,
+        "mrr_at_k": 0.8333333333333334,
+        "mrr_denominator_queries": 3,
+        "no_positive_judgment_queries": 1,
+        "query_count": 4,
+        "rows": [
+          {
+            "abstained": false,
+            "ndcg_at_k": 0.7098097413968655,
+            "positive_judgments": 2,
+            "query": "lamp_query",
+            "ranked_at_k": [
+              "lamp_context",
+              "lamp",
+              "noise"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 0.6309297535714575,
+            "positive_judgments": 1,
+            "query": "tea_query",
+            "ranked_at_k": [
+              "noise",
+              "tea"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 0.5,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 0.5897053367440438,
+            "positive_judgments": 2,
+            "query": "train_query",
+            "ranked_at_k": [
+              "train_context",
+              "noise",
+              "train"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": null,
+            "positive_judgments": 0,
+            "query": "unknown_query",
+            "ranked_at_k": [
+              "noise"
+            ],
+            "recall_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "unjudged_retrieved_at_k": [
+              "noise"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

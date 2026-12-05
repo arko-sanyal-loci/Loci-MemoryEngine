@@ -1,0 +1,140 @@
+{
+  "retrieved_date": "2026-12-05",
+  "scope": "13 primary-source records; three papers selectively read in full-text sections, others at stated abstract/metadata/excerpt level. No experiments reproduced.",
+  "sources": [
+    {
+      "id": "M",
+      "authors": "George A. Miller",
+      "publication_date_or_year": "1956",
+      "title": "The magical number seven, plus or minus two",
+      "url": "https://doi.org/10.1037/h0043158",
+      "read_level": "Selective full-text PDF pp12\u201314, printed pp92\u201394, immediate-memory/recoding discussion",
+      "claim_limit": "Immediate memory/chunking and absolute judgments; not a fixed visual or LLM limit.",
+      "download_url": "https://web.stanford.edu/~knutson/jdm/miller56.pdf",
+      "pdf_sha256": "74082cc71bc7ed45900f7e54d550706f891b5ca173659a4f548bd95a52c44e74",
+      "pdf_bytes": 1244409,
+      "private_pdf_retained_not_republished": true
+    },
+    {
+      "id": "C",
+      "authors": "Nelson Cowan",
+      "publication_date_or_year": "2001",
+      "title": "The magical number 4 in short-term memory",
+      "url": "https://doi.org/10.1017/S0140525X01003922",
+      "read_level": "Prior bounded pass: Crossref metadata/abstract",
+      "claim_limit": "About four chunks under stated methodological conditions; no LLM optimum."
+    },
+    {
+      "id": "T",
+      "authors": "Endel Tulving",
+      "publication_date_or_year": "2002",
+      "title": "Episodic memory: from mind to brain",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11752477/",
+      "read_level": "Primary-paper indexed abstract/search excerpt",
+      "claim_limit": "Episodic remembered experience; what/where/when database fields do not confer autonoetic experience; original1972 chapter not read."
+    },
+    {
+      "id": "D",
+      "authors": "Lila Davachi",
+      "publication_date_or_year": "2006",
+      "title": "Item, context and relational episodic encoding in humans",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17097284/",
+      "read_level": "Primary-author review indexed abstract/search excerpt",
+      "claim_limit": "Relational binding/medial temporal roles; not a complete storage schema or direct machine implementation."
+    },
+    {
+      "id": "Z",
+      "authors": "Rolf A. Zwaan; Mark C. Langston; Arthur C. Graesser",
+      "publication_date_or_year": "1995-09",
+      "title": "The Construction of Situation Models in Narrative Comprehension: An Event-Indexing Model",
+      "url": "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.1995.tb00513.x/",
+      "read_level": "Publisher abstract/search excerpt",
+      "claim_limit": "Five narrative dimensions time/space/protagonist/causality/intentionality; not exhaustive general memory law."
+    },
+    {
+      "id": "S",
+      "authors": "Jeffrey M. Zacks; Nicole K. Speer; Khena M. Swallow; Todd S. Braver; Jeremy R. Reynolds",
+      "publication_date_or_year": "2007-03",
+      "title": "Event Perception: A Mind-Brain Perspective",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2852534/",
+      "read_level": "Primary-author manuscript/indexed excerpts only",
+      "claim_limit": "Event segmentation framework motivates boundary testing; full theory not reviewed here."
+    },
+    {
+      "id": "E",
+      "authors": "Elizabeth A. Kensinger",
+      "publication_date_or_year": "2004",
+      "title": "Remembering emotional experiences: the contribution of valence and arousal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15526549/",
+      "read_level": "Indexed metadata/search excerpt; no full review read",
+      "claim_limit": "Emotion dimensions relevant; no claim emotion always improves accuracy. Related source-monitoring study https://pubmed.ncbi.nlm.nih.gov/15989934/ abstract excerpt."
+    },
+    {
+      "id": "R",
+      "authors": "Daniel L. Schacter",
+      "publication_date_or_year": "2012",
+      "title": "Adaptive constructive processes and the future of memory",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23163437/",
+      "read_level": "Indexed abstract/search excerpt",
+      "claim_limit": "Constructive processes can yield memory errors; not evidence every recollection is false."
+    },
+    {
+      "id": "SC",
+      "authors": "Yucheng Li; Bo Dong; Frank Guerin; Chenghua Lin",
+      "publication_date_or_year": "2023",
+      "title": "Compressing Context to Enhance Inference Efficiency of Large Language Models",
+      "url": "https://aclanthology.org/2023.emnlp-main.391/",
+      "read_level": "Selective full-text \u00a7\u00a73.2,4.2\u20134.3,5,7; PDF pp3\u20135 and9",
+      "claim_limit": "Selective Context redundancy pruning; results not independently reproduced.",
+      "download_url": "https://aclanthology.org/2023.emnlp-main.391.pdf",
+      "pdf_sha256": "ae2221f1769cf78d81c587b21a8dd6a51a0561ddd05283a88baa7852e79f963f",
+      "pdf_bytes": 429663,
+      "private_pdf_retained_not_republished": true
+    },
+    {
+      "id": "LL",
+      "authors": "Jiang et al.",
+      "publication_date_or_year": "2023",
+      "title": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+      "url": "https://aclanthology.org/2023.emnlp-main.825/",
+      "read_level": "Official anthology abstract/search excerpt",
+      "claim_limit": "Coarse-to-fine budget and token compression; not lossless or authority-preserving guarantee."
+    },
+    {
+      "id": "LONG",
+      "authors": "Huiqiang Jiang; Qianhui Wu; Xufang Luo; Dongsheng Li; Chin-Yew Lin; Yuqing Yang; Lili Qiu",
+      "publication_date_or_year": "2024",
+      "title": "LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression",
+      "url": "https://aclanthology.org/2024.acl-long.91/",
+      "read_level": "Selective full-text \u00a7\u00a74.1\u20134.4 and experiment table context; PDF pp3\u20136",
+      "claim_limit": "Question-aware compression; no performance guarantee on local models.",
+      "download_url": "https://aclanthology.org/2024.acl-long.91.pdf",
+      "pdf_sha256": "baddd67ba8fb10b68ab1251de9961cc1e4868ead89b97bf99a5838ea80fb4c1c",
+      "pdf_bytes": 2389071,
+      "private_pdf_retained_not_republished": true
+    },
+    {
+      "id": "MMR",
+      "authors": "Jaime Carbonell; Jade Goldstein",
+      "publication_date_or_year": "1998",
+      "title": "The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries",
+      "url": "https://doi.org/10.1145/290941.291025",
+      "read_level": "Publisher metadata and original-author CMU paper search excerpt",
+      "claim_limit": "Relevance/diversity reranking is established prior art; original PDF https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf"
+    },
+    {
+      "id": "SUB",
+      "authors": "Hui Lin; Jeff Bilmes",
+      "publication_date_or_year": "2011-06",
+      "title": "A Class of Submodular Functions for Document Summarization",
+      "url": "https://aclanthology.org/P11-1052/",
+      "read_level": "Opened anthology metadata; original paper search excerpt",
+      "claim_limit": "Coverage/diversity summarization prior art; no guarantee for arbitrary proposed score."
+    }
+  ],
+  "failed_fulltext_fetch": {
+    "id": "S",
+    "url": "https://cpb-us-w2.wpmucdn.com/sites.wustl.edu/dist/e/952/files/2017/09/zackspsychbull07-sbm4za.pdf",
+    "outcome": "HTTPError; reading level unchanged"
+  }
+}

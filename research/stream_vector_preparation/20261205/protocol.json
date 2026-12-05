@@ -1,0 +1,16 @@
+{
+  "baseline_local_commit": "5dd1063b20c559d843ac5052fcded9078acb9f9e",
+  "baseline_remote_commit": "402b808b35ad1d86a8c73784e3ae1ba056027329",
+  "before_measurement": true,
+  "repetitions": 7,
+  "queries_per_batch": 12,
+  "exact_output_checks": 24,
+  "model_calls": 0,
+  "source_sha256": {
+    "loci_engine/stream_relevance.py": "d40e35d5f067534685ee462555fc589a408cf7066bb2e388377c95aec755da30",
+    "loci_engine/semantic_relevance.py": "b5dabdc88b5ecaac4317d0d618e257da225fc16d927e66e6cdd21c47974ad626",
+    "research/stream_vector_preparation/20261205/baseline_stream.py": "57b0df5c9e714e72c9fd907facbabb1b6e9b7fcc944c1cdc1ed2d346cd5296f4",
+    "research/stream_vector_preparation/20261205/baseline_semantic.py": "57cf3d3cba23d29e216f7660846cadad8945a9e956121b3ea751829b2f7a5d4d",
+    "research/stream_vector_preparation/20261205/benchmark.py": "59d820d1402e50110aed4debcd9bf01bf0979e21e49e80cf7ee0f686f04d8b6f"
+  }
+}

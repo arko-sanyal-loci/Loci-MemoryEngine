@@ -1,0 +1,14 @@
+{
+  "before_model_dispatch": true,
+  "files": {
+    "loci_engine/stream_relevance.py": "57b0df5c9e714e72c9fd907facbabb1b6e9b7fcc944c1cdc1ed2d346cd5296f4",
+    "loci_engine/cal_staging.py": "3ef485ec667e0718d25dcb7f9a81dc4b749584052b42a76d6b8435341d99e6c0",
+    "research/stream_relevance/20261205/fixture.json": "a4d85a443d4647c4e05a6bfb724c6cfff06af1136e3dd7d8746daacbca6d7af8",
+    "research/stream_relevance/20261205/embedding-inputs.json": "b3c5a348ccec4a289df58ec5f506406c6c176b057b36c3534c400e9d10ac8d1e",
+    "research/stream_relevance/20261205/evaluate.py": "b1b68c7911a63fc6f1cf9c9516d9856a667ca8b47dd9bd2c93ad8ad69c91c523"
+  },
+  "no_tuning": true,
+  "no_private_data": true,
+  "embedding_requests_max": 1,
+  "generation_requests_max": 2
+}

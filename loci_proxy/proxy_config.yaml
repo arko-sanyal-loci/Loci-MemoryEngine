@@ -10,7 +10,8 @@ ipex_url: "http://localhost:8001"
 
 # ── Authentication ───────────────────────────────────────────────────────────
 # All agents must send:  Authorization: Bearer <api_key>
-# Leave empty to disable auth (LAN only — never expose to internet without a key).
+# Set LOCI_API_KEY in the process environment (takes precedence over this file).
+# An empty key fails closed: inference endpoints return 503, including on LAN.
 api_key: "CHANGE_ME_BEFORE_RUNNING"
 
 # ── Model routing ────────────────────────────────────────────────────────────

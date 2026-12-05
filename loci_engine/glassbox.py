@@ -2,12 +2,15 @@
 """
 LOCI Glassbox — Shared Learning Ledger
 
-A public, append-only, hash-chained ledger where every agent's learnings
-are transparent to all others. Immutable by construction — not even root
-can destroy or modify entries. Versioned via supersedes chains.
+Legacy hash-chained learning ledger with supersedes references. Hash checks
+can detect inconsistent stored evidence; the ledger is not immutable against
+the service OS user or root, who can rewrite or remove files and whole chains.
+There is no external authenticated anchor or human user/consent boundary here.
 
-Guided by ethics and principles, not by sandbox restrictions.
-Trust through transparency, not through walls.
+Do not publish private memories or treat this shared legacy file as canonical
+per-user storage. Trusted callers must enforce identity, scope and current
+consent independently; use protected backups for recoverability. Ethics and
+transparency do not replace authorization or operating-system boundaries.
 """
 
 import hashlib

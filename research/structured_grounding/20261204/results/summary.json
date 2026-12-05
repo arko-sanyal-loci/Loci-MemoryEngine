@@ -1,0 +1,35 @@
+{
+  "cpu_control_correct": 8,
+  "cpu_control_n": 8,
+  "cpu_control_seconds": 0.0008472990011796355,
+  "completed": 8,
+  "dev_accepted": {
+    "raw": 1,
+    "structured": 2
+  },
+  "dev_regressions": [],
+  "dev_structured_installed_claim": false,
+  "reserved_executed": false,
+  "runtime_valid": true,
+  "seconds": 9.225829322000209,
+  "arms": {
+    "dev:raw": {
+      "n": 4,
+      "accepted": 1,
+      "prompt_tokens": 1116,
+      "output_tokens": 269,
+      "median_seconds": 0.8505373424995923,
+      "unsupported_versions": 0,
+      "installed_claims": 0
+    },
+    "dev:structured": {
+      "n": 4,
+      "accepted": 2,
+      "prompt_tokens": 2030,
+      "output_tokens": 275,
+      "median_seconds": 0.902622137000435,
+      "unsupported_versions": 0,
+      "installed_claims": 0
+    }
+  }
+}

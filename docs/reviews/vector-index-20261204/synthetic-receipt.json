@@ -1,0 +1,43 @@
+{
+  "fixture_only": true,
+  "real_model_or_private_data_used": false,
+  "verification": {
+    "valid": true,
+    "complete": true,
+    "bound": true,
+    "counts": {
+      "metadata": 2,
+      "dense": 2,
+      "sparse": 2
+    },
+    "errors": {
+      "duplicate_dense_mapping": 0,
+      "missing_dense": 0,
+      "orphan_dense": 0,
+      "missing_sparse": 0,
+      "orphan_sparse": 0,
+      "duplicate_sparse": 0,
+      "sparse_text_mismatch": 0,
+      "invalid_metadata": 0,
+      "invalid_vectors": 0,
+      "invalid_rows": 0,
+      "count_mismatch": 0
+    },
+    "content_sha256": "c568a5b28a64d1f3b574bc5150eaaa8eb81283c55d4a4b5677c7bc8a576cb598",
+    "manifest_sha256": "918248435ce4dd4b78bd0564b28e37f1af5faa2328915261d55ad246738b3218"
+  },
+  "invalid_batch_rejected": true,
+  "mismatches_rejected": {
+    "foreign_owner": true,
+    "wrong_scheme": true,
+    "legacy_without_manifest": true
+  },
+  "source_sha256": {
+    "vector_manifest.py": "e13af02811bd4b0dcbad7d94569be405c5232ccc89cff03abab8c24c10ad83c5",
+    "vectors.py": "9ec049ce3395d05eeb432eb5f55cb357f6110659ad3e962de1de55001b4d4c45",
+    "db.py": "da71148a1fe0f88d557be4bc9fa70ac708c2100e8c230243badb3d43fcb7536c",
+    "tenant_storage.py": "eaca2b34034c0ab7599b6304a2015b1df08a202e8256eb739dae10aff719ff38",
+    "heat.py": "f5036d8f81a58ccadba2260aa2c9ce29bb537af2d61c77494100fd692db567a7"
+  },
+  "limits": "Consistency only, not identity/consent proof or a live migration. Exact representation hash is not logical equality across a rebuild."
+}

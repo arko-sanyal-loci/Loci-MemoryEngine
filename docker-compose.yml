@@ -5,7 +5,8 @@ version: "3.9"
 # Deploy user: loci  |  Path: /home/loci/loci-memory-engine
 #
 # Usage:
-#   docker compose up -d
+#   docker compose --profile unqualified-example config
+#   No live rollout is admitted by this example; see docs/reviews/main-consolidation-20261205.md
 #   docker compose logs -f loci-proxy
 #   docker compose down
 
@@ -29,6 +30,7 @@ services:
       context: .
       dockerfile: loci_proxy/Dockerfile
     image: billo-tech/loci-proxy:0.3.1
+    profiles: ["unqualified-example"]
     container_name: loci-proxy
     restart: unless-stopped
     networks:
@@ -48,7 +50,7 @@ services:
       - LOCI_DB_PATH=/app/data/db/loci.db
       - PORT=9443
       # Secrets injected at runtime via .env or Hostinger env panel
-      - LOCI_SECRET_KEY=${LOCI_SECRET_KEY:?LOCI_SECRET_KEY not set}
+      - LOCI_API_KEY=${LOCI_API_KEY:?LOCI_API_KEY not set}
       - LOCI_ALLOWED_NODES=${LOCI_ALLOWED_NODES:-workstation,laptop}
     env_file:
       - .env
@@ -69,8 +71,9 @@ services:
   # ── MCP daemon (read-only VPS replica) ──────────────────────────────────────
   loci-mcp:
     image: billo-tech/loci-proxy:0.3.1
+    profiles: ["blocked-legacy-mcp"]
     container_name: loci-mcp
-    restart: unless-stopped
+    restart: "no"
     networks:
       - loci-net
     volumes:
@@ -85,7 +88,7 @@ services:
       - PYTHONPATH=/app
     env_file:
       - .env
-    command: ["python3", "-m", "loci_engine.mcp_server", "--vps"]
+    command: ["python3", "-c", "raise SystemExit('Legacy shared-store MCP transport is not admitted')"]
     depends_on:
       loci-proxy:
         condition: service_healthy
@@ -98,13 +101,14 @@ services:
   # ── nginx (TLS termination) ──────────────────────────────────────────────────
   nginx:
     image: nginx:1.27-alpine
+    profiles: ["unqualified-example"]
     container_name: loci-nginx
     restart: unless-stopped
     networks:
       - loci-net
     ports:
-      - "443:443"
-      - "80:80"
+      - "127.0.0.1:8443:443"
+      - "127.0.0.1:8088:80"
     volumes:
       - ./config/nginx/loci.conf:/etc/nginx/conf.d/loci.conf:ro
       # Certbot manages these on the host; bind-mount into container

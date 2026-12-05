@@ -6,8 +6,7 @@ Wants=nvidia-persistenced.service
 
 [Service]
 Type=simple
-User=%i
-Group=%i
+# User unit: runs as the invoking user; not a templated system unit.
 
 # RTX 5060 Ti (Blackwell sm_120) — CUDA-only, Arc B70 excluded
 Environment=OLLAMA_HOST=127.0.0.1:11434

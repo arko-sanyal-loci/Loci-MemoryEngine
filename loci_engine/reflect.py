@@ -85,7 +85,7 @@ import textwrap
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
-from thoughts import ThoughtSpectrum, Thought
+from .thoughts import ThoughtSpectrum, Thought
 
 
 # ── Test result container ─────────────────────────────────────────────────────

@@ -1,0 +1,18 @@
+{
+  "state": "receipts-recovered-four-responses-harness-broken-pipe",
+  "recorded_at": "2026-12-05T01:30:37.048224+00:00",
+  "generation_starts_observed": 4,
+  "completion_messages_observed": 3,
+  "fourth_completion": "recovered completed record and provider response",
+  "protocol_sha256": "696aed8604c8ad14ca184ebc726328905b5987843a528bca791de399bd285166",
+  "worker_sha256": "eea34aa712d422d5d996e395fe4a5bd3376ea2b30a8ba5c77abc933ef66edd60",
+  "reason": "All four completions recovered; original harness records BrokenPipeError after fourth record. Current boot predates the study. Transport cause remains unestablished.",
+  "production_admission": false,
+  "accuracy_loss_estimated": false,
+  "raw_receipts_retrieved": true,
+  "retries": 0,
+  "manual_summary_review_performed": true,
+  "frozen_exact_field_pass_count": 2,
+  "completed_records": 4,
+  "attempts": 4
+}

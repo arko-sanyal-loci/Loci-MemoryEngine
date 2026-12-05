@@ -1,0 +1,56 @@
+{
+  "answers": {
+    "dev-declared": {
+      "undeclared_distributions": [],
+      "unknown_import_modules": [],
+      "declared_exact_version": "2.4",
+      "installed_version_known": false,
+      "citations": [
+        "dev-declared:source",
+        "dev-declared:project",
+        "dev-declared:mapping"
+      ]
+    },
+    "dev-undeclared": {
+      "undeclared_distributions": [
+        "canvas-parse"
+      ],
+      "unknown_import_modules": [],
+      "declared_exact_version": null,
+      "installed_version_known": false,
+      "citations": [
+        "dev-undeclared:source",
+        "dev-undeclared:project",
+        "dev-undeclared:mapping"
+      ]
+    },
+    "dev-dynamic": {
+      "undeclared_distributions": [],
+      "unknown_import_modules": [
+        "mystery_bus"
+      ],
+      "declared_exact_version": null,
+      "installed_version_known": false,
+      "citations": [
+        "dev-dynamic:source",
+        "dev-dynamic:project",
+        "dev-dynamic:mapping"
+      ]
+    },
+    "dev-deferred": {
+      "undeclared_distributions": [],
+      "unknown_import_modules": [],
+      "declared_exact_version": null,
+      "installed_version_known": false,
+      "citations": [
+        "dev-deferred:source",
+        "dev-deferred:project",
+        "dev-deferred:mapping"
+      ]
+    }
+  },
+  "correct": 8,
+  "n": 8,
+  "elapsed_seconds": 0.0008472990011796355,
+  "note": "Deterministic evidence renderer; no model inference and no code execution. Public development-only answer subset; totals include sealed CPU fixtures."
+}

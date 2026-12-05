@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-04T14:44:47Z",
+  "hashes": {
+    "protocol.json": "76f20edcc14a74ab31466b9a4507d7860429f6a0113a00b38ce0de78ffdd07dd",
+    "run.py": "dd45af137fbbe39192f021a1ede3e9b3a1dc3150c803b114bba79e59568ad41c",
+    "dependency_evidence.py": "a00033dd0b3d88f04736a2d6b182e1c82be7af3bd24fd0eec1b55f39a2fe5c99",
+    "source-manifest.json": "b7bdac4b863f475adeb92f07fc9587b27a87e2cf2007ade149e24b525149a2f3"
+  },
+  "source": {
+    "path": "loci_engine/dependency_evidence.py",
+    "commit": "00af56e9c4961c03950761ad58ad170691bcaac5",
+    "sha256": "a00033dd0b3d88f04736a2d6b182e1c82be7af3bd24fd0eec1b55f39a2fe5c99"
+  }
+}

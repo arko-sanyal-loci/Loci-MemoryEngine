@@ -1,0 +1,137 @@
+{
+  "retrieved_date": "2026-12-05",
+  "scope": "Bounded10source official/primary review; no exhaustive coverage/fulltext claim",
+  "sources": [
+    {
+      "id": "ILO-hours",
+      "title": "Working Time and Work-Life Balance Around the World",
+      "publication_date": "2022",
+      "url": "https://www.ilo.org/publications/working-time-and-work-life-balance-around-world",
+      "reading_depth": "Official landing plus selected report/statistical/mismatch sections and methods annex PDF pages174–175; not entire report read",
+      "population_year": "Workers aged15+; actual main-job hours; benchmark2019;160countries covering95.3% of2019world employment; national survey inputs2005–2020,68%2018/19",
+      "metric_definition": "Weekly long hours >48; short hours <35",
+      "uncertainty_limits": "2019 denominator-weighted national proportions using latest available surveys; not current2026 or an individual schedule/legal limit; no personal uncertainty estimate",
+      "verified_long_hours_share": {
+        "value_pct": 35.4,
+        "threshold": "strictly more than48actualhours/week",
+        "reference_year": 2019,
+        "source_pdf_page": 30
+      },
+      "method_reference": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@ed_protect/@protrav/@travail/documents/publication/wcms_864222.pdf",
+      "verified_numerics": [
+        {
+          "metric": "report global mean actual main-job working hours per week",
+          "value": 43.9,
+          "unit": "hours/week",
+          "benchmark": "2019 or latest available national survey",
+          "pdf_page": 27
+        },
+        {
+          "metric": "share actual weekly main-job hours greater than48",
+          "value": 35.4,
+          "unit": "percent",
+          "benchmark": "2019",
+          "pdf_page": 30
+        },
+        {
+          "metric": "share actual weekly main-job hours less than35",
+          "value": 20.3,
+          "unit": "percent",
+          "benchmark": "2019",
+          "pdf_page": 38
+        }
+      ]
+    },
+    {
+      "id": "ILOSTAT",
+      "title": "Wages and Working Time Statistics (COND)",
+      "publication_date": "not displayed",
+      "url": "https://ilostat.ilo.org/databases/cond/description/",
+      "reading_depth": "Official definition/search excerpts",
+      "population_year": "Employees/jobs or employed persons depending survey",
+      "metric_definition": "Actual weekly hours divided by employee-held jobs for establishments or persons for household surveys",
+      "uncertainty_limits": "Actual/usual/paid/normal distinct; survey denominator and exclusions must be checked"
+    },
+    {
+      "id": "OECD",
+      "title": "Hours worked",
+      "publication_date": "undated live metadata",
+      "url": "https://www.oecd.org/en/data/indicators/hours-worked.html",
+      "reading_depth": "Definition section read",
+      "population_year": "Employees and self-employed; annual national series",
+      "metric_definition": "Total actual annual hours / average employed persons; hours per worker-year",
+      "uncertainty_limits": "No same-year country-level ranking; source/method differences; no numeric series retrieved"
+    },
+    {
+      "id": "ILO-care",
+      "title": "Unpaid care work prevents708million women from participating",
+      "publication_date": "2024-10-29",
+      "url": "https://www.ilo.org/resource/news/unpaid-care-work-prevents-708-million-women-participating-labour-market",
+      "reading_depth": "Official news selected complete substantive estimate paragraphs",
+      "population_year": "Global2023 people age15+ outside labour force due to care",
+      "metric_definition": "748million total;708million women;40million men",
+      "uncertainty_limits": "Official estimates; interval not supplied in reviewed paragraphs; not all carers or causal individual effect"
+    },
+    {
+      "id": "UN-time",
+      "title": "SDG5.4.1 metadata",
+      "publication_date": "2026-03-27",
+      "url": "https://unstats.un.org/sdgs/metadata/files/Metadata-05-04-01.pdf",
+      "reading_depth": "Official metadata excerpts pp2,6",
+      "population_year": "Relevant population by sex/age/location including nonparticipants",
+      "metric_definition": "Population-average unpaid domestic/care daily hours /24 *100",
+      "uncertainty_limits": "No country value retrieved; secondary activities/survey differences require attention"
+    },
+    {
+      "id": "BLS",
+      "title": "American Time Use Survey2024 Results",
+      "publication_date": "2025-06-26",
+      "url": "https://www.bls.gov/news.release/archives/atus_06262025.htm",
+      "reading_depth": "Release/table4 and selected technical-note definitions",
+      "population_year": "US civilian noninstitutional age15+; full-time employed subgroup,2024",
+      "metric_definition": "8.4hours weekdays worked;5.6weekend days worked;8.1all days worked",
+      "uncertainty_limits": "Conditional on working that day; fulltime usual35+hours/week; sampling/recall error; intervals not extracted"
+    },
+    {
+      "id": "ILO-law",
+      "title": "Hours of Work (Industry) Convention No1",
+      "publication_date": "1919-11-28",
+      "url": "https://www.ilo.org/dyn/normlex/en/f?p=1000%3A12100%3A0%3A%3ANO%3A%3AP12100_ILO_CODE%3AC001",
+      "reading_depth": "Official instrument title/date/scope excerpts",
+      "population_year": "Industrial undertakings under instrument scope and applicable implementation",
+      "metric_definition": "8/day48/week framework subject to exceptions",
+      "uncertainty_limits": "Not universal current national law, observed hours or desired schedule; no legal advice"
+    },
+    {
+      "id": "Fischer-Schwartz",
+      "title": "Whence Differences in Value Priorities?",
+      "publication_date": "online2010-09-09; issue2011",
+      "url": "https://journals.sagepub.com/doi/10.1177/0022022110381429",
+      "reading_depth": "Publisher abstract/metadata",
+      "population_year": "SVS students/teachers67countries N41968;PVQ representative19European countries N42359;WVS representative62countries N84887",
+      "metric_definition": "Variation in value priorities within/between sampled countries/instruments",
+      "uncertainty_limits": "No pooled individual score; not all samples population representative; no variance percentage promoted"
+    },
+    {
+      "id": "Taras",
+      "title": "Does Country Equate with Culture?",
+      "publication_date": "2016-05-12",
+      "url": "https://doi.org/10.1007/s11575-016-0283-x",
+      "reading_depth": "Crossref metadata; institutional author-copy search abstract, PDF fetch failed",
+      "population_year": "Study-specific cultural-value datasets; exact sample not verified",
+      "metric_definition": "Within-versus-between-country variation",
+      "uncertainty_limits": "Approx80% headline not promoted to validated numeric fact; cannot infer individual culture"
+    },
+    {
+      "id": "Gelfand",
+      "title": "Differences Between Tight and Loose Cultures: A33-Nation Study",
+      "publication_date": "2011-05-27",
+      "url": "https://doi.org/10.1126/science.1197754",
+      "reading_depth": "Crossref title/date/pages verified; primary abstract/search excerpt",
+      "population_year": "33nation study; exact sampling not inspected",
+      "metric_definition": "Strength of norms/tolerance of deviation",
+      "uncertainty_limits": "No individual obedience/hierarchy inference; no means/rankings used; unrelated DOI1207050 search record excluded"
+    }
+  ],
+  "design_parameters_validated": false
+}

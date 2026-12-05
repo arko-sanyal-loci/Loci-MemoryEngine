@@ -1,3 +1,10 @@
+> **Unqualified deployment reference.** Source consolidation does not authorize
+> running the commands below, changing drivers/firmware/fstab, downloading models,
+> restarting services or publishing a shared-store endpoint. Hardware/model and
+> performance recommendations in this document are proposals, not measured
+> readiness certificates. The deployment entrypoint provides a non-mutating plan
+> only; see `docs/reviews/main-consolidation-20261205.md`.
+
 # LOCI Memory Engine — System Requirements
 
 > **v0.3.1 · Billo Tech · Dec 2026**

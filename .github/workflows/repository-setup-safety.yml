@@ -1,0 +1,23 @@
+name: Repository setup safety
+on:
+  push:
+    paths:
+      - 'tools/cloud-setup/**'
+      - '.github/workflows/repository-setup-safety.yml'
+  pull_request:
+    paths:
+      - 'tools/cloud-setup/**'
+      - '.github/workflows/repository-setup-safety.yml'
+permissions:
+  contents: read
+jobs:
+  preserving-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Disposable repositories and fake package tools only
+        run: python tools/cloud-setup/verify-preservation.py

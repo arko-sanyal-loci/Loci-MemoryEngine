@@ -1,0 +1,55 @@
+{
+  "format": "loci.quote-output-review.v1",
+  "fields": {
+    "deadline": [
+      {
+        "point_id": "a121ed79a6ed46fbf8276c7117976a5fc088d5fd535e7587f449ec1dfbec56f9",
+        "quote": "The project delivery date is 12 December.",
+        "source": {
+          "record_id": "m02",
+          "revision_id": "revision1",
+          "content_sha256": "eadb320b9fdb46e87c3a13cd4947d0cfe922632dc78399d6e7914b9ed1a5a098",
+          "start_char": 0,
+          "end_char": 41
+        },
+        "field_relevance_verified": false
+      }
+    ],
+    "contact": [
+      {
+        "point_id": "8ed1e155858f126be3d57ab109c480d197d765e7771b70faf5fbe441ccd337fa",
+        "quote": "Mira is the project contact and her email is mira@example.invalid.",
+        "source": {
+          "record_id": "m03",
+          "revision_id": "revision1",
+          "content_sha256": "4a9507356b9cee70c83ab995fc0dd62b45e385c1835ab5dbd6fc8ae060ed1d54",
+          "start_char": 0,
+          "end_char": 66
+        },
+        "field_relevance_verified": false
+      }
+    ],
+    "safety_steps": [
+      {
+        "point_id": "643534f589cb66906343795e8b7dc89add85907640d2b310a6ebb1f486c83b14",
+        "quote": "The release checklist requires a backup and a rollback test.",
+        "source": {
+          "record_id": "d01",
+          "revision_id": "revision1",
+          "content_sha256": "81632f55783ab22fd377c9084c6386ff1886c31e3b3bf63034bc241959d7de9b",
+          "start_char": 0,
+          "end_char": 60
+        },
+        "field_relevance_verified": false
+      }
+    ]
+  },
+  "selected_context_sha256": "c985f418659681b92c8332c7c2c6b8c290d3dcae68b64fde186494e21edb38c4",
+  "source_status": "literal_membership_only_current_admission_required",
+  "requires_semantic_and_CAL_review": true,
+  "fact_promotion": false,
+  "contact_creation": false,
+  "authorization_granted": false,
+  "persisted": false,
+  "production_admission": false
+}

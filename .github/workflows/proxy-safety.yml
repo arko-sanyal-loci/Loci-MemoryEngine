@@ -1,0 +1,42 @@
+name: Proxy safety
+on:
+  pull_request:
+    paths:
+      - 'loci_proxy/**'
+      - 'loci_engine/staged_compression.py'
+      - 'loci_engine/heat.py'
+      - 'research/staged_compression/**'
+      - 'tests/test_staged*.py'
+      - 'tests/test_manifest.py'
+      - 'manifest.sha256'
+      - '.github/workflows/proxy-safety.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'loci_proxy/**'
+      - 'loci_engine/staged_compression.py'
+      - 'loci_engine/heat.py'
+      - 'research/staged_compression/**'
+      - 'tests/test_staged*.py'
+      - 'tests/test_manifest.py'
+      - 'manifest.sha256'
+      - '.github/workflows/proxy-safety.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-proxy:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -r loci_proxy/requirements.txt
+      - run: python -m unittest discover -s loci_proxy -p 'test_proxy_security.py'
+      - name: Staged compression and source integrity (no models)
+        run: |
+          python -m unittest discover -s tests -p 'test_staged*.py'
+          python -m unittest discover -s tests -p 'test_manifest.py'

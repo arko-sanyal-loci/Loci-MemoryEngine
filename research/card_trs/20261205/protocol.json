@@ -1,0 +1,40 @@
+{
+  "base_commit": "0d5f829d7b4b96735925697987db82bd6c431511",
+  "categories": "Actual CARD query archetypes from each authored query clause; adaptive=max(actual config depth), clipped to sharedk. This is depth-only adapter, not full execute_card_retrieval. Document category metadata is synthetic evidence archetype annotation.",
+  "confidence": "Provisional selective gate, not calibrated probability; full requested field coverage/current conflict absence mandatory before semantic margin/stream margin rules.",
+  "document_prefix": "search_document: ",
+  "epsilon": 0.005,
+  "external_vectors": "loci.card-trs-vectors.v1 exact document/query IDs, fixture hash, model metadata(tag,digest,dimensions,query_prefix,document_prefix), allfinite nonzero vectors; no inference in runner.",
+  "fixture_sha256": "7d9d53939b61298774e185397d2aa3487695166dcba0240915e1a45606d1283a",
+  "flat_depth": 2,
+  "format": "loci.card-trs-protocol.v1",
+  "generation_case_ids": [
+    "multi",
+    "equilibrium",
+    "contradiction",
+    "noanswer"
+  ],
+  "generation_comparison": "card_adaptive_trs_off versus card_adaptive_trs_on; max8 calls, one per case/arm; root owns external producer, no calls in offline runner",
+  "grid_freeze_timing": "Added after embedding producer completion notification but before this reviewer loaded vectors or evaluated any actual-vector rankings/outcomes; values specified by root before vector-result inspection.",
+  "k": 5,
+  "limits": [
+    "Authored exposed synthetic fixture, no empirical model quality claims.",
+    "Synthetic authority flags are negative test inputs, not live authentication or consent.",
+    "No calibrated abstention or production admission.",
+    "No oldstudies, MonteCarlo/stress, models, downloads, services or private corpus."
+  ],
+  "margin_grid_role": "Predeclared diagnostic grid; fixed .02 controls context export. Never pick best threshold from these exposed outcomes. Semantic gap must exceed epsilon even at0; unresolved ties need separate frozenTRS .1 gate.",
+  "margin_threshold_grid": [
+    0,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "query_prefix": "search_query: ",
+  "selective_margin_min": 0.02,
+  "semantic_min": 0.2,
+  "stages": "eligibility validation\u2192cosine scoring\u2192depth/tiebreak\u2192field/evidence selection audit. CPUperf only, excludes external embeddings/generation.",
+  "tie_rule": "Anchor-span groups with top_score-score<=epsilon. TRS descending within group only; identicalroundedstreamscores keepdocumentID order. Never promote acrossgroups.",
+  "trs_stream_margin_min": 0.1
+}
