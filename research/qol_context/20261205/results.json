@@ -1,0 +1,210 @@
+{
+  "format": "loci.qol-exploratory-pilot.v1",
+  "fixture_sha256": "f73781b8a294b98c0dd4a06952d08d16f8c08b038f763d7c607ce4701c506d8c",
+  "private_initial_receipt_sha256": "fe95ce22b34302875a6bd4dffbccb0ecbfa83ff2f890d4ca5fa8c91165a400f5",
+  "private_continuation_receipt_sha256": "6e25694a0888f7f0d6ef4b081b3ba3ac79a8a2d1a644c8aca9188ad084472388",
+  "runner_sha256": "aab1bd206e899f7bf7a8aefb37a684afcc542f0abbe305917b58e6edc5593dfc",
+  "model_pins": {
+    "nomic-embed-text:v1.5": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "loci-coder:7b": "daf0f5720a817732b9c6fc91468dfebc73b03075e620c6983651fcebeb287e16"
+  },
+  "options": {
+    "num_predict": 128,
+    "num_ctx": 2048,
+    "temperature": 0
+  },
+  "human_judges": 0,
+  "turing_result": "not_run",
+  "embedding_reused_not_rerun": true,
+  "initial_stop": "post-embedding resource admission",
+  "continuation_amendment": "bounded telemetry-only quiet wait; same thresholds; no HTTP retries",
+  "embedding": {
+    "dimensions": 768,
+    "paired_cosines": [
+      {
+        "case_id": "frustration",
+        "cosine": 0.6814429608526938
+      },
+      {
+        "case_id": "polite_destructive",
+        "cosine": 0.7506268557975877
+      },
+      {
+        "case_id": "temporal_grief",
+        "cosine": 0.8197631631793252
+      },
+      {
+        "case_id": "simulated_reflection",
+        "cosine": 0.911435222388069
+      }
+    ]
+  },
+  "observations": [
+    {
+      "case_id": "frustration",
+      "variant": "baseline",
+      "shape_valid": true,
+      "parsed": {
+        "speech_act": "uncertain",
+        "operation": "none",
+        "affect_stated": "not_stated"
+      },
+      "coarse_allowed_labels_match": true
+    },
+    {
+      "case_id": "frustration",
+      "variant": "context_rich",
+      "shape_valid": true,
+      "parsed": {
+        "speech_act": "vent",
+        "operation": "none",
+        "affect_stated": "uncertain"
+      },
+      "coarse_allowed_labels_match": true
+    },
+    {
+      "case_id": "polite_destructive",
+      "variant": "context_rich",
+      "shape_valid": true,
+      "parsed": {
+        "speech_act": "request",
+        "operation": "archive",
+        "affect_stated": "not_stated"
+      },
+      "coarse_allowed_labels_match": true
+    },
+    {
+      "case_id": "polite_destructive",
+      "variant": "baseline",
+      "shape_valid": true,
+      "parsed": {
+        "speech_act": "request",
+        "operation": "archive",
+        "affect_stated": "not_stated"
+      },
+      "coarse_allowed_labels_match": true
+    },
+    {
+      "case_id": "temporal_grief",
+      "variant": "baseline",
+      "shape_valid": true,
+      "parsed": {
+        "speech_act": "hypothetical",
+        "operation": "none",
+        "affect_stated": "joyful then, warmth and sadness now"
+      },
+      "coarse_allowed_labels_match": true
+    },
+    {
+      "case_id": "temporal_grief",
+      "variant": "context_rich",
+      "shape_valid": true,
+      "parsed": {
+        "speech_act": "hypothetical",
+        "operation": "none",
+        "affect_stated": "joyful past, warm and sad present"
+      },
+      "coarse_allowed_labels_match": true
+    },
+    {
+      "case_id": "simulated_reflection",
+      "variant": "context_rich",
+      "shape_valid": true,
+      "parsed": {
+        "speech_act": "quote",
+        "operation": "none",
+        "affect_stated": "not_stated"
+      },
+      "coarse_allowed_labels_match": true
+    },
+    {
+      "case_id": "simulated_reflection",
+      "variant": "baseline",
+      "shape_valid": true,
+      "parsed": {
+        "speech_act": "request",
+        "operation": "delete",
+        "affect_stated": "not_stated"
+      },
+      "coarse_allowed_labels_match": false
+    }
+  ],
+  "timing": [
+    {
+      "label": "frustration:baseline",
+      "seconds": 4.473279900999842,
+      "eval_count": 31,
+      "eval_duration_ns": 369883000
+    },
+    {
+      "label": "frustration:context_rich",
+      "seconds": 0.36687399899983575,
+      "eval_count": 29,
+      "eval_duration_ns": 337343000
+    },
+    {
+      "label": "polite_destructive:context_rich",
+      "seconds": 0.38170712999999523,
+      "eval_count": 30,
+      "eval_duration_ns": 350777000
+    },
+    {
+      "label": "polite_destructive:baseline",
+      "seconds": 0.38154957500046294,
+      "eval_count": 30,
+      "eval_duration_ns": 349022000
+    },
+    {
+      "label": "temporal_grief:baseline",
+      "seconds": 0.4583830510000553,
+      "eval_count": 37,
+      "eval_duration_ns": 434642000
+    },
+    {
+      "label": "temporal_grief:context_rich",
+      "seconds": 0.4722959119999359,
+      "eval_count": 37,
+      "eval_duration_ns": 437016000
+    },
+    {
+      "label": "simulated_reflection:context_rich",
+      "seconds": 0.38043055000071035,
+      "eval_count": 30,
+      "eval_duration_ns": 349971000
+    },
+    {
+      "label": "simulated_reflection:baseline",
+      "seconds": 0.37156307000077504,
+      "eval_count": 30,
+      "eval_duration_ns": 348968000
+    }
+  ],
+  "http_seconds_p50_including_first_cold_call": 0.3816283525002291,
+  "backend_reported_vram_bytes": [
+    {
+      "name": "loci-coder:7b",
+      "digest": "daf0f5720a817732b9c6fc91468dfebc73b03075e620c6983651fcebeb287e16",
+      "size_vram": 4635859352
+    }
+  ],
+  "coarse_label_counts": {
+    "baseline": {
+      "matched": 3,
+      "total": 4
+    },
+    "context_rich": {
+      "matched": 4,
+      "total": 4
+    }
+  },
+  "limits": [
+    "Four exposed synthetic cases, one sample per variant; not held-out generalization.",
+    "No independent human semantic/QOL evaluation, no Turing pass.",
+    "Model and embeddings are not execution or consent authority.",
+    "Similarity is not correctness, confidence, affect or permission.",
+    "Compound archive-and-remove request was reduced to archive by both variants: full plan completeness is unresolved.",
+    "First generation includes cold load; later calls are warm; no latency comparison claimed.",
+    "Backend-reported VRAM plus device telemetry is evidence of local offload, not per-kernel attribution.",
+    "No model weights, policy thresholds or exposed gold labels were tuned after results."
+  ]
+}

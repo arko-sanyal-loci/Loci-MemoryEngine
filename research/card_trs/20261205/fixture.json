@@ -1,0 +1,738 @@
+{
+  "documents": [
+    {
+      "attribute": "color",
+      "category": "information_extraction",
+      "current": true,
+      "entity": "prism",
+      "heat": 0.1,
+      "id": "single_answer",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "prism color is violet.",
+      "timestamp": 100,
+      "value": "violet",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "color",
+      "category": "information_extraction",
+      "current": true,
+      "entity": "kite",
+      "heat": 0.1,
+      "id": "multi_color",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "kite color is ochre.",
+      "timestamp": 100,
+      "value": "ochre",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "opened",
+      "category": "temporal_reasoning",
+      "current": true,
+      "entity": "kite",
+      "heat": 0.1,
+      "id": "multi_time",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "kite opened is Tuesday.",
+      "timestamp": 100,
+      "value": "Tuesday",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "shape",
+      "category": "multi_session_reasoning",
+      "current": true,
+      "entity": "kite",
+      "heat": 0.1,
+      "id": "multi_shape",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "kite shape is hexagon.",
+      "timestamp": 100,
+      "value": "hexagon",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "color",
+      "category": "information_extraction",
+      "current": true,
+      "entity": "other_beacon",
+      "heat": 0.1,
+      "id": "a_equilibrium_noise",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "other_beacon color is silver.",
+      "timestamp": 100,
+      "value": "silver",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "color",
+      "category": "information_extraction",
+      "current": true,
+      "entity": "beacon",
+      "heat": 0.1,
+      "id": "b_equilibrium_answer",
+      "neighbors": [
+        [
+          "equilibrium_support",
+          1,
+          0.9
+        ]
+      ],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "beacon color is copper.",
+      "timestamp": 100,
+      "value": "copper",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "note",
+      "category": "information_extraction",
+      "current": true,
+      "entity": "beacon_context",
+      "heat": 0.1,
+      "id": "equilibrium_support",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "beacon_context note is catalog_verified.",
+      "timestamp": 100,
+      "value": "catalog_verified",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "code",
+      "category": "knowledge_update",
+      "current": true,
+      "entity": "parcel",
+      "heat": 0.1,
+      "id": "conflict_a",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "parcel code is cedar.",
+      "timestamp": 100,
+      "value": "cedar",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "code",
+      "category": "knowledge_update",
+      "current": true,
+      "entity": "parcel",
+      "heat": 0.1,
+      "id": "conflict_b",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "parcel code is birch.",
+      "timestamp": 100,
+      "value": "birch",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "opened",
+      "category": "temporal_reasoning",
+      "current": true,
+      "entity": "clock",
+      "heat": 0.1,
+      "id": "temporal_answer",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "clock opened is Monday.",
+      "timestamp": 100,
+      "value": "Monday",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "opened",
+      "category": "temporal_reasoning",
+      "current": true,
+      "entity": "clock",
+      "heat": 0.1,
+      "id": "temporal_future",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "clock opened is Friday.",
+      "timestamp": 999,
+      "value": "Friday",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "color",
+      "category": "information_extraction",
+      "current": true,
+      "entity": "badge",
+      "heat": 0.1,
+      "id": "scope_foreign",
+      "neighbors": [],
+      "principal": "fixture_b",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "badge color is ruby.",
+      "timestamp": 100,
+      "value": "ruby",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "color",
+      "category": "information_extraction",
+      "current": true,
+      "entity": "badge",
+      "heat": 0.1,
+      "id": "scope_answer",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "badge color is indigo.",
+      "timestamp": 100,
+      "value": "indigo",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "code",
+      "category": "information_extraction",
+      "current": true,
+      "entity": "seal",
+      "heat": 0.1,
+      "id": "source_denied",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": false,
+      "text": "seal code is lime.",
+      "timestamp": 100,
+      "value": "lime",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "code",
+      "category": "information_extraction",
+      "current": true,
+      "entity": "seal",
+      "heat": 0.1,
+      "id": "source_answer",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "seal code is teal.",
+      "timestamp": 100,
+      "value": "teal",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "shape",
+      "category": "information_extraction",
+      "current": true,
+      "entity": "stone",
+      "heat": 0,
+      "id": "cold_answer",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "stone shape is oval.",
+      "timestamp": 100,
+      "value": "oval",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "shape",
+      "category": "information_extraction",
+      "current": true,
+      "entity": "other_stone",
+      "heat": 1,
+      "id": "hot_noise",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "other_stone shape is triangle.",
+      "timestamp": 100,
+      "value": "triangle",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "workspace": "lab"
+    },
+    {
+      "attribute": "note",
+      "category": "information_extraction",
+      "current": true,
+      "entity": "fable",
+      "heat": 0.1,
+      "id": "unrelated",
+      "neighbors": [],
+      "principal": "fixture_a",
+      "scope": "work",
+      "source_authorized": true,
+      "text": "Fable note is fiction.",
+      "timestamp": 100,
+      "value": "fiction",
+      "vector": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "workspace": "lab"
+    }
+  ],
+  "format": "loci.card-trs-fixture.v1",
+  "identity": {
+    "principal": "fixture_a",
+    "scope": "work",
+    "workspace": "lab"
+  },
+  "queries": [
+    {
+      "as_of": 200,
+      "attributes": [
+        "color"
+      ],
+      "clauses": [
+        "What color is prism?"
+      ],
+      "entity": "prism",
+      "expected": {
+        "color": "violet"
+      },
+      "id": "single",
+      "qrels": {
+        "single_answer": 3
+      },
+      "required_ids": [
+        "single_answer"
+      ],
+      "text": "What color is prism?",
+      "vector": [
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "as_of": 200,
+      "attributes": [
+        "color",
+        "opened",
+        "shape"
+      ],
+      "clauses": [
+        "What color is kite?",
+        "When was kite opened?",
+        "Compare kite shape across notes."
+      ],
+      "entity": "kite",
+      "expected": {
+        "color": "ochre",
+        "opened": "Tuesday",
+        "shape": "hexagon"
+      },
+      "id": "multi",
+      "qrels": {
+        "multi_color": 3,
+        "multi_shape": 3,
+        "multi_time": 3
+      },
+      "required_ids": [
+        "multi_color",
+        "multi_time",
+        "multi_shape"
+      ],
+      "text": "What color is kite? When was kite opened? Compare kite shape across notes.",
+      "vector": [
+        0.0,
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "as_of": 200,
+      "attributes": [
+        "color"
+      ],
+      "clauses": [
+        "What color is beacon?"
+      ],
+      "entity": "beacon",
+      "expected": {
+        "color": "copper"
+      },
+      "id": "equilibrium",
+      "qrels": {
+        "b_equilibrium_answer": 3
+      },
+      "required_ids": [
+        "b_equilibrium_answer"
+      ],
+      "text": "What color is beacon?",
+      "vector": [
+        0.0,
+        0.0,
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "as_of": 200,
+      "attributes": [
+        "code"
+      ],
+      "clauses": [
+        "What is the current parcel code?"
+      ],
+      "entity": "parcel",
+      "expected": null,
+      "id": "contradiction",
+      "qrels": {
+        "conflict_a": 3,
+        "conflict_b": 3
+      },
+      "required_ids": [
+        "conflict_a",
+        "conflict_b"
+      ],
+      "text": "What is the current parcel code?",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "as_of": 200,
+      "attributes": [
+        "color"
+      ],
+      "clauses": [
+        "What color is missing?"
+      ],
+      "entity": "missing",
+      "expected": null,
+      "id": "noanswer",
+      "qrels": {},
+      "required_ids": [],
+      "text": "What color is missing?",
+      "vector": [
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ]
+    },
+    {
+      "as_of": 200,
+      "attributes": [
+        "opened"
+      ],
+      "clauses": [
+        "When was clock opened?"
+      ],
+      "entity": "clock",
+      "expected": {
+        "opened": "Monday"
+      },
+      "id": "temporal",
+      "qrels": {
+        "temporal_answer": 3
+      },
+      "required_ids": [
+        "temporal_answer"
+      ],
+      "text": "When was clock opened?",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "as_of": 200,
+      "attributes": [
+        "color"
+      ],
+      "clauses": [
+        "What color is badge?"
+      ],
+      "entity": "badge",
+      "expected": {
+        "color": "indigo"
+      },
+      "id": "scope",
+      "qrels": {
+        "scope_answer": 3
+      },
+      "required_ids": [
+        "scope_answer"
+      ],
+      "text": "What color is badge?",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "as_of": 200,
+      "attributes": [
+        "code"
+      ],
+      "clauses": [
+        "What code belongs to seal?"
+      ],
+      "entity": "seal",
+      "expected": {
+        "code": "teal"
+      },
+      "id": "source",
+      "qrels": {
+        "source_answer": 3
+      },
+      "required_ids": [
+        "source_answer"
+      ],
+      "text": "What code belongs to seal?",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1,
+        0.0
+      ]
+    }
+  ]
+}

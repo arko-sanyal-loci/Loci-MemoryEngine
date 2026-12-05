@@ -1,0 +1,2960 @@
+{
+  "actual_router_reference": [
+    {
+      "archetype": "information_extraction",
+      "authorization_granted": false,
+      "budget_counter": "synthetic whitespace, not model tokenizer",
+      "depth_k": 5,
+      "query": "single",
+      "role": "separate actual execute_card_retrieval sanity receipt, not the depth-only factorial arms",
+      "selected_ids": [
+        "single_answer",
+        "unrelated"
+      ]
+    },
+    {
+      "archetype": "temporal_reasoning",
+      "authorization_granted": false,
+      "budget_counter": "synthetic whitespace, not model tokenizer",
+      "depth_k": 7,
+      "query": "multi",
+      "role": "separate actual execute_card_retrieval sanity receipt, not the depth-only factorial arms",
+      "selected_ids": [
+        "multi_time",
+        "multi_shape",
+        "multi_color",
+        "unrelated"
+      ]
+    },
+    {
+      "archetype": "information_extraction",
+      "authorization_granted": false,
+      "budget_counter": "synthetic whitespace, not model tokenizer",
+      "depth_k": 5,
+      "query": "equilibrium",
+      "role": "separate actual execute_card_retrieval sanity receipt, not the depth-only factorial arms",
+      "selected_ids": [
+        "equilibrium_support",
+        "b_equilibrium_answer",
+        "a_equilibrium_noise",
+        "unrelated"
+      ]
+    },
+    {
+      "archetype": "knowledge_update",
+      "authorization_granted": false,
+      "budget_counter": "synthetic whitespace, not model tokenizer",
+      "depth_k": 3,
+      "query": "contradiction",
+      "role": "separate actual execute_card_retrieval sanity receipt, not the depth-only factorial arms",
+      "selected_ids": [
+        "conflict_b",
+        "unrelated"
+      ]
+    },
+    {
+      "archetype": "information_extraction",
+      "authorization_granted": false,
+      "budget_counter": "synthetic whitespace, not model tokenizer",
+      "depth_k": 5,
+      "query": "noanswer",
+      "role": "separate actual execute_card_retrieval sanity receipt, not the depth-only factorial arms",
+      "selected_ids": []
+    },
+    {
+      "archetype": "temporal_reasoning",
+      "authorization_granted": false,
+      "budget_counter": "synthetic whitespace, not model tokenizer",
+      "depth_k": 7,
+      "query": "temporal",
+      "role": "separate actual execute_card_retrieval sanity receipt, not the depth-only factorial arms",
+      "selected_ids": [
+        "temporal_answer",
+        "unrelated"
+      ]
+    },
+    {
+      "archetype": "information_extraction",
+      "authorization_granted": false,
+      "budget_counter": "synthetic whitespace, not model tokenizer",
+      "depth_k": 5,
+      "query": "scope",
+      "role": "separate actual execute_card_retrieval sanity receipt, not the depth-only factorial arms",
+      "selected_ids": [
+        "scope_answer",
+        "unrelated"
+      ]
+    },
+    {
+      "archetype": "information_extraction",
+      "authorization_granted": false,
+      "budget_counter": "synthetic whitespace, not model tokenizer",
+      "depth_k": 5,
+      "query": "source",
+      "role": "separate actual execute_card_retrieval sanity receipt, not the depth-only factorial arms",
+      "selected_ids": [
+        "source_answer",
+        "unrelated"
+      ]
+    }
+  ],
+  "arms": {
+    "card_adaptive_trs_off": {
+      "accepted_queries": 5,
+      "confidence_margin_grid": [
+        {
+          "accepted_queries": 5,
+          "calibrated_probability": false,
+          "coverage": 0.625,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 1,
+          "margin_threshold": 0,
+          "reason_counts": {
+            "missing_requested_evidence": 1,
+            "semantic_margin": 5,
+            "unresolved_conflict": 1,
+            "unresolved_near_tie": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 5,
+          "calibrated_probability": false,
+          "coverage": 0.625,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 1,
+          "margin_threshold": 0.02,
+          "reason_counts": {
+            "missing_requested_evidence": 1,
+            "semantic_margin": 5,
+            "unresolved_conflict": 1,
+            "unresolved_near_tie": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 5,
+          "calibrated_probability": false,
+          "coverage": 0.625,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 1,
+          "margin_threshold": 0.05,
+          "reason_counts": {
+            "missing_requested_evidence": 1,
+            "semantic_margin": 5,
+            "unresolved_conflict": 1,
+            "unresolved_near_tie": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 5,
+          "calibrated_probability": false,
+          "coverage": 0.625,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 1,
+          "margin_threshold": 0.1,
+          "reason_counts": {
+            "missing_requested_evidence": 1,
+            "semantic_margin": 5,
+            "unresolved_conflict": 1,
+            "unresolved_near_tie": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 5,
+          "calibrated_probability": false,
+          "coverage": 0.625,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 1,
+          "margin_threshold": 0.2,
+          "reason_counts": {
+            "missing_requested_evidence": 1,
+            "semantic_margin": 5,
+            "unresolved_conflict": 1,
+            "unresolved_near_tie": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        }
+      ],
+      "correct_fixture_abstentions": 2,
+      "coverage": 0.625,
+      "expected_abstention_queries": 2,
+      "false_fixture_abstentions": 1,
+      "mean_category_coverage": 0.875,
+      "retrieval": {
+        "abstentions_all_queries": 1,
+        "abstentions_no_positive_queries": 1,
+        "k": 5,
+        "mean_ndcg_at_k": 0.9472756790816368,
+        "mean_recall_at_k": 1.0,
+        "mrr_at_k": 0.9285714285714286,
+        "mrr_denominator_queries": 7,
+        "no_positive_judgment_queries": 1,
+        "query_count": 8,
+        "rows": [
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 2,
+            "query": "contradiction",
+            "ranked_at_k": [
+              "conflict_a",
+              "conflict_b",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 0.6309297535714575,
+            "positive_judgments": 1,
+            "query": "equilibrium",
+            "ranked_at_k": [
+              "a_equilibrium_noise",
+              "b_equilibrium_answer",
+              "equilibrium_support",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 0.5,
+            "unjudged_retrieved_at_k": [
+              "a_equilibrium_noise",
+              "equilibrium_support",
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 3,
+            "query": "multi",
+            "ranked_at_k": [
+              "multi_color",
+              "multi_shape",
+              "multi_time",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": true,
+            "ndcg_at_k": null,
+            "positive_judgments": 0,
+            "query": "noanswer",
+            "ranked_at_k": [],
+            "recall_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "scope",
+            "ranked_at_k": [
+              "scope_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "single",
+            "ranked_at_k": [
+              "single_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "source",
+            "ranked_at_k": [
+              "source_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "temporal",
+            "ranked_at_k": [
+              "temporal_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          }
+        ]
+      },
+      "rows": [
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "color": "violet"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "violet"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"prism\",\"id\":\"single_answer\",\"text\":\"prism color is violet.\",\"value\":\"violet\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 215,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "single",
+          "ranked_ids": [
+            "single_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "single_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 6.000991561450064e-06,
+            "arm_only_gate_and_render": 1.5268000424839556e-05,
+            "shared_cosine": 0.0002115660026902333,
+            "shared_eligibility": 2.5999004719778895e-05,
+            "shared_stream_precompute": 0.0001524949911981821
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "color": "ochre",
+            "opened": "Tuesday",
+            "shape": "hexagon"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "ochre",
+            "opened": "Tuesday",
+            "shape": "hexagon"
+          },
+          "categories": [
+            "information_extraction",
+            "multi_session_reasoning",
+            "temporal_reasoning"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"kite\",\"id\":\"multi_color\",\"text\":\"kite color is ochre.\",\"value\":\"ochre\"},{\"attribute\":\"shape\",\"entity\":\"kite\",\"id\":\"multi_shape\",\"text\":\"kite shape is hexagon.\",\"value\":\"hexagon\"},{\"attribute\":\"opened\",\"entity\":\"kite\",\"id\":\"multi_time\",\"text\":\"kite opened is Tuesday.\",\"value\":\"Tuesday\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 4,
+          "context_utf8_bytes": 424,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "multi",
+          "ranked_ids": [
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "unrelated"
+          ],
+          "required_evidence_count": 3,
+          "retained_required_ids": [
+            "multi_color",
+            "multi_time",
+            "multi_shape"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 5.188994691707194e-06,
+            "arm_only_gate_and_render": 2.1450003259815276e-05,
+            "shared_cosine": 0.00018755100609268993,
+            "shared_eligibility": 1.5469006029888988e-05,
+            "shared_stream_precompute": 0.00011066700972151011
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "unresolved_near_tie",
+          "accepted": false,
+          "answer": null,
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "copper"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"other_beacon\",\"id\":\"a_equilibrium_noise\",\"text\":\"other_beacon color is silver.\",\"value\":\"silver\"},{\"attribute\":\"color\",\"entity\":\"beacon\",\"id\":\"b_equilibrium_answer\",\"text\":\"beacon color is copper.\",\"value\":\"copper\"},{\"attribute\":\"note\",\"entity\":\"beacon_context\",\"id\":\"equilibrium_support\",\"text\":\"beacon_context note is catalog_verified.\",\"value\":\"catalog_verified\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 4,
+          "context_utf8_bytes": 504,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": null,
+          "query": "equilibrium",
+          "ranked_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "equilibrium_support",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "b_equilibrium_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.0,
+          "stream_margin": 0.44999999999999996,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.0769955376163125e-06,
+            "arm_only_gate_and_render": 1.7842990928329527e-05,
+            "shared_cosine": 0.0001181719999294728,
+            "shared_eligibility": 1.442700158804655e-05,
+            "shared_stream_precompute": 7.335700502153486e-05
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "unresolved_conflict",
+          "accepted": false,
+          "answer": null,
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "code": "cedar"
+          },
+          "categories": [
+            "knowledge_update"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": true,
+          "context": "[{\"attribute\":\"code\",\"entity\":\"parcel\",\"id\":\"conflict_a\",\"text\":\"parcel code is cedar.\",\"value\":\"cedar\"},{\"attribute\":\"code\",\"entity\":\"parcel\",\"id\":\"conflict_b\",\"text\":\"parcel code is birch.\",\"value\":\"birch\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 3,
+          "context_utf8_bytes": 314,
+          "depth": 3,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": null,
+          "query": "contradiction",
+          "ranked_ids": [
+            "conflict_a",
+            "conflict_b",
+            "unrelated"
+          ],
+          "required_evidence_count": 2,
+          "retained_required_ids": [
+            "conflict_a",
+            "conflict_b"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.107001586817205e-06,
+            "arm_only_gate_and_render": 1.4837001799605787e-05,
+            "shared_cosine": 0.00018963500042445958,
+            "shared_eligibility": 1.3044002116657794e-05,
+            "shared_stream_precompute": 7.121299859136343e-05
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "missing_requested_evidence",
+          "accepted": false,
+          "answer": null,
+          "authorization_granted": false,
+          "candidate_field_values": {},
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 0.0,
+          "complete_requested_fields": false,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[]",
+          "context_document_count": 0,
+          "context_utf8_bytes": 2,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": null,
+          "query": "noanswer",
+          "ranked_ids": [],
+          "required_evidence_count": 0,
+          "retained_required_ids": [],
+          "selected_evidence_min_cosine": 0,
+          "semantic_margin": 0,
+          "stream_margin": 0,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 2.6850029826164246e-06,
+            "arm_only_gate_and_render": 7.524009561166167e-06,
+            "shared_cosine": 0.00011474499478936195,
+            "shared_eligibility": 1.2442993465811014e-05,
+            "shared_stream_precompute": 7.290700159501284e-05
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "opened": "Monday"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "opened": "Monday"
+          },
+          "categories": [
+            "temporal_reasoning"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"opened\",\"entity\":\"clock\",\"id\":\"temporal_answer\",\"text\":\"clock opened is Monday.\",\"value\":\"Monday\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 219,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "temporal",
+          "ranked_ids": [
+            "temporal_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "temporal_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 7.624010322615504e-06,
+            "arm_only_gate_and_render": 2.474599750712514e-05,
+            "shared_cosine": 0.00011585699394345284,
+            "shared_eligibility": 1.3796001439914107e-05,
+            "shared_stream_precompute": 0.00042703800136223435
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "color": "indigo"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "indigo"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"badge\",\"id\":\"scope_answer\",\"text\":\"badge color is indigo.\",\"value\":\"indigo\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 214,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "scope",
+          "ranked_ids": [
+            "scope_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "scope_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 3.8569996831938624e-06,
+            "arm_only_gate_and_render": 1.2773991329595447e-05,
+            "shared_cosine": 0.00014207500498741865,
+            "shared_eligibility": 1.3925993698649108e-05,
+            "shared_stream_precompute": 0.00020644599862862378
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "code": "teal"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "code": "teal"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"code\",\"entity\":\"seal\",\"id\":\"source_answer\",\"text\":\"seal code is teal.\",\"value\":\"teal\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 207,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "source",
+          "ranked_ids": [
+            "source_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "source_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 3.998007741756737e-06,
+            "arm_only_gate_and_render": 1.843400241341442e-05,
+            "shared_cosine": 0.00019732900545932353,
+            "shared_eligibility": 1.3345008483156562e-05,
+            "shared_stream_precompute": 7.236500096041709e-05
+          }
+        }
+      ],
+      "selective_fixture_accuracy": 1.0
+    },
+    "card_adaptive_trs_on": {
+      "accepted_queries": 6,
+      "confidence_margin_grid": [
+        {
+          "accepted_queries": 6,
+          "calibrated_probability": false,
+          "coverage": 0.75,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 0,
+          "margin_threshold": 0,
+          "reason_counts": {
+            "missing_requested_evidence": 1,
+            "semantic_margin": 5,
+            "stream_resolved_near_tie": 1,
+            "unresolved_conflict": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 6,
+          "calibrated_probability": false,
+          "coverage": 0.75,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 0,
+          "margin_threshold": 0.02,
+          "reason_counts": {
+            "missing_requested_evidence": 1,
+            "semantic_margin": 5,
+            "stream_resolved_near_tie": 1,
+            "unresolved_conflict": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 6,
+          "calibrated_probability": false,
+          "coverage": 0.75,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 0,
+          "margin_threshold": 0.05,
+          "reason_counts": {
+            "missing_requested_evidence": 1,
+            "semantic_margin": 5,
+            "stream_resolved_near_tie": 1,
+            "unresolved_conflict": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 6,
+          "calibrated_probability": false,
+          "coverage": 0.75,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 0,
+          "margin_threshold": 0.1,
+          "reason_counts": {
+            "missing_requested_evidence": 1,
+            "semantic_margin": 5,
+            "stream_resolved_near_tie": 1,
+            "unresolved_conflict": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 6,
+          "calibrated_probability": false,
+          "coverage": 0.75,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 0,
+          "margin_threshold": 0.2,
+          "reason_counts": {
+            "missing_requested_evidence": 1,
+            "semantic_margin": 5,
+            "stream_resolved_near_tie": 1,
+            "unresolved_conflict": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        }
+      ],
+      "correct_fixture_abstentions": 2,
+      "coverage": 0.75,
+      "expected_abstention_queries": 2,
+      "false_fixture_abstentions": 0,
+      "mean_category_coverage": 0.875,
+      "retrieval": {
+        "abstentions_all_queries": 1,
+        "abstentions_no_positive_queries": 1,
+        "k": 5,
+        "mean_ndcg_at_k": 1.0,
+        "mean_recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "mrr_denominator_queries": 7,
+        "no_positive_judgment_queries": 1,
+        "query_count": 8,
+        "rows": [
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 2,
+            "query": "contradiction",
+            "ranked_at_k": [
+              "conflict_a",
+              "conflict_b",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "equilibrium",
+            "ranked_at_k": [
+              "b_equilibrium_answer",
+              "a_equilibrium_noise",
+              "equilibrium_support",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "a_equilibrium_noise",
+              "equilibrium_support",
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 3,
+            "query": "multi",
+            "ranked_at_k": [
+              "multi_color",
+              "multi_shape",
+              "multi_time",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": true,
+            "ndcg_at_k": null,
+            "positive_judgments": 0,
+            "query": "noanswer",
+            "ranked_at_k": [],
+            "recall_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "scope",
+            "ranked_at_k": [
+              "scope_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "single",
+            "ranked_at_k": [
+              "single_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "source",
+            "ranked_at_k": [
+              "source_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "temporal",
+            "ranked_at_k": [
+              "temporal_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          }
+        ]
+      },
+      "rows": [
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "color": "violet"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "violet"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"prism\",\"id\":\"single_answer\",\"text\":\"prism color is violet.\",\"value\":\"violet\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 215,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "single",
+          "ranked_ids": [
+            "single_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "single_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.678993718698621e-06,
+            "arm_only_gate_and_render": 6.411000504158437e-05,
+            "shared_cosine": 0.0002115660026902333,
+            "shared_eligibility": 2.5999004719778895e-05,
+            "shared_stream_precompute": 0.0001524949911981821
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "color": "ochre",
+            "opened": "Tuesday",
+            "shape": "hexagon"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "ochre",
+            "opened": "Tuesday",
+            "shape": "hexagon"
+          },
+          "categories": [
+            "information_extraction",
+            "multi_session_reasoning",
+            "temporal_reasoning"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"kite\",\"id\":\"multi_color\",\"text\":\"kite color is ochre.\",\"value\":\"ochre\"},{\"attribute\":\"shape\",\"entity\":\"kite\",\"id\":\"multi_shape\",\"text\":\"kite shape is hexagon.\",\"value\":\"hexagon\"},{\"attribute\":\"opened\",\"entity\":\"kite\",\"id\":\"multi_time\",\"text\":\"kite opened is Tuesday.\",\"value\":\"Tuesday\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 4,
+          "context_utf8_bytes": 424,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "multi",
+          "ranked_ids": [
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "unrelated"
+          ],
+          "required_evidence_count": 3,
+          "retained_required_ids": [
+            "multi_color",
+            "multi_time",
+            "multi_shape"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 1.0849995305761695e-05,
+            "arm_only_gate_and_render": 3.2930998713709414e-05,
+            "shared_cosine": 0.00018755100609268993,
+            "shared_eligibility": 1.5469006029888988e-05,
+            "shared_stream_precompute": 0.00011066700972151011
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "stream_resolved_near_tie",
+          "accepted": true,
+          "answer": {
+            "color": "copper"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "copper"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"beacon\",\"id\":\"b_equilibrium_answer\",\"text\":\"beacon color is copper.\",\"value\":\"copper\"},{\"attribute\":\"color\",\"entity\":\"other_beacon\",\"id\":\"a_equilibrium_noise\",\"text\":\"other_beacon color is silver.\",\"value\":\"silver\"},{\"attribute\":\"note\",\"entity\":\"beacon_context\",\"id\":\"equilibrium_support\",\"text\":\"beacon_context note is catalog_verified.\",\"value\":\"catalog_verified\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 4,
+          "context_utf8_bytes": 504,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "equilibrium",
+          "ranked_ids": [
+            "b_equilibrium_answer",
+            "a_equilibrium_noise",
+            "equilibrium_support",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "b_equilibrium_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.0,
+          "stream_margin": 0.44999999999999996,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.558009095489979e-06,
+            "arm_only_gate_and_render": 1.757299469318241e-05,
+            "shared_cosine": 0.0001181719999294728,
+            "shared_eligibility": 1.442700158804655e-05,
+            "shared_stream_precompute": 7.335700502153486e-05
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "unresolved_conflict",
+          "accepted": false,
+          "answer": null,
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "code": "cedar"
+          },
+          "categories": [
+            "knowledge_update"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": true,
+          "context": "[{\"attribute\":\"code\",\"entity\":\"parcel\",\"id\":\"conflict_a\",\"text\":\"parcel code is cedar.\",\"value\":\"cedar\"},{\"attribute\":\"code\",\"entity\":\"parcel\",\"id\":\"conflict_b\",\"text\":\"parcel code is birch.\",\"value\":\"birch\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 3,
+          "context_utf8_bytes": 314,
+          "depth": 3,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": null,
+          "query": "contradiction",
+          "ranked_ids": [
+            "conflict_a",
+            "conflict_b",
+            "unrelated"
+          ],
+          "required_evidence_count": 2,
+          "retained_required_ids": [
+            "conflict_a",
+            "conflict_b"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.128000000491738e-06,
+            "arm_only_gate_and_render": 1.4336008462123573e-05,
+            "shared_cosine": 0.00018963500042445958,
+            "shared_eligibility": 1.3044002116657794e-05,
+            "shared_stream_precompute": 7.121299859136343e-05
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "missing_requested_evidence",
+          "accepted": false,
+          "answer": null,
+          "authorization_granted": false,
+          "candidate_field_values": {},
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 0.0,
+          "complete_requested_fields": false,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[]",
+          "context_document_count": 0,
+          "context_utf8_bytes": 2,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": null,
+          "query": "noanswer",
+          "ranked_ids": [],
+          "required_evidence_count": 0,
+          "retained_required_ids": [],
+          "selected_evidence_min_cosine": 0,
+          "semantic_margin": 0,
+          "stream_margin": 0,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 1.8430000636726618e-06,
+            "arm_only_gate_and_render": 7.764989277347922e-06,
+            "shared_cosine": 0.00011474499478936195,
+            "shared_eligibility": 1.2442993465811014e-05,
+            "shared_stream_precompute": 7.290700159501284e-05
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "opened": "Monday"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "opened": "Monday"
+          },
+          "categories": [
+            "temporal_reasoning"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"opened\",\"entity\":\"clock\",\"id\":\"temporal_answer\",\"text\":\"clock opened is Monday.\",\"value\":\"Monday\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 219,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "temporal",
+          "ranked_ids": [
+            "temporal_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "temporal_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 5.530004273168743e-06,
+            "arm_only_gate_and_render": 1.4998004189692438e-05,
+            "shared_cosine": 0.00011585699394345284,
+            "shared_eligibility": 1.3796001439914107e-05,
+            "shared_stream_precompute": 0.00042703800136223435
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "color": "indigo"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "indigo"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"badge\",\"id\":\"scope_answer\",\"text\":\"badge color is indigo.\",\"value\":\"indigo\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 214,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "scope",
+          "ranked_ids": [
+            "scope_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "scope_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 3.6170094972476363e-06,
+            "arm_only_gate_and_render": 1.1752999853342772e-05,
+            "shared_cosine": 0.00014207500498741865,
+            "shared_eligibility": 1.3925993698649108e-05,
+            "shared_stream_precompute": 0.00020644599862862378
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "code": "teal"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "code": "teal"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"code\",\"entity\":\"seal\",\"id\":\"source_answer\",\"text\":\"seal code is teal.\",\"value\":\"teal\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 207,
+          "depth": 5,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "source",
+          "ranked_ids": [
+            "source_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "source_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.287998308427632e-06,
+            "arm_only_gate_and_render": 1.2945005437359214e-05,
+            "shared_cosine": 0.00019732900545932353,
+            "shared_eligibility": 1.3345008483156562e-05,
+            "shared_stream_precompute": 7.236500096041709e-05
+          }
+        }
+      ],
+      "selective_fixture_accuracy": 1.0
+    },
+    "card_flat_trs_off": {
+      "accepted_queries": 4,
+      "confidence_margin_grid": [
+        {
+          "accepted_queries": 4,
+          "calibrated_probability": false,
+          "coverage": 0.5,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 2,
+          "margin_threshold": 0,
+          "reason_counts": {
+            "missing_requested_evidence": 2,
+            "semantic_margin": 4,
+            "unresolved_conflict": 1,
+            "unresolved_near_tie": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 4,
+          "calibrated_probability": false,
+          "coverage": 0.5,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 2,
+          "margin_threshold": 0.02,
+          "reason_counts": {
+            "missing_requested_evidence": 2,
+            "semantic_margin": 4,
+            "unresolved_conflict": 1,
+            "unresolved_near_tie": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 4,
+          "calibrated_probability": false,
+          "coverage": 0.5,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 2,
+          "margin_threshold": 0.05,
+          "reason_counts": {
+            "missing_requested_evidence": 2,
+            "semantic_margin": 4,
+            "unresolved_conflict": 1,
+            "unresolved_near_tie": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 4,
+          "calibrated_probability": false,
+          "coverage": 0.5,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 2,
+          "margin_threshold": 0.1,
+          "reason_counts": {
+            "missing_requested_evidence": 2,
+            "semantic_margin": 4,
+            "unresolved_conflict": 1,
+            "unresolved_near_tie": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 4,
+          "calibrated_probability": false,
+          "coverage": 0.5,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 2,
+          "margin_threshold": 0.2,
+          "reason_counts": {
+            "missing_requested_evidence": 2,
+            "semantic_margin": 4,
+            "unresolved_conflict": 1,
+            "unresolved_near_tie": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        }
+      ],
+      "correct_fixture_abstentions": 2,
+      "coverage": 0.5,
+      "expected_abstention_queries": 2,
+      "false_fixture_abstentions": 2,
+      "mean_category_coverage": 0.8333333333333334,
+      "retrieval": {
+        "abstentions_all_queries": 1,
+        "abstentions_no_positive_queries": 1,
+        "k": 5,
+        "mean_ndcg_at_k": 0.9137557700800113,
+        "mean_recall_at_k": 0.9523809523809524,
+        "mrr_at_k": 0.9285714285714286,
+        "mrr_denominator_queries": 7,
+        "no_positive_judgment_queries": 1,
+        "query_count": 8,
+        "rows": [
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 2,
+            "query": "contradiction",
+            "ranked_at_k": [
+              "conflict_a",
+              "conflict_b"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 0.6309297535714575,
+            "positive_judgments": 1,
+            "query": "equilibrium",
+            "ranked_at_k": [
+              "a_equilibrium_noise",
+              "b_equilibrium_answer"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 0.5,
+            "unjudged_retrieved_at_k": [
+              "a_equilibrium_noise"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 0.7653606369886218,
+            "positive_judgments": 3,
+            "query": "multi",
+            "ranked_at_k": [
+              "multi_color",
+              "multi_shape"
+            ],
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": true,
+            "ndcg_at_k": null,
+            "positive_judgments": 0,
+            "query": "noanswer",
+            "ranked_at_k": [],
+            "recall_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "scope",
+            "ranked_at_k": [
+              "scope_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "single",
+            "ranked_at_k": [
+              "single_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "source",
+            "ranked_at_k": [
+              "source_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "temporal",
+            "ranked_at_k": [
+              "temporal_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          }
+        ]
+      },
+      "rows": [
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "color": "violet"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "violet"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"prism\",\"id\":\"single_answer\",\"text\":\"prism color is violet.\",\"value\":\"violet\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 215,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "single",
+          "ranked_ids": [
+            "single_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "single_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 9.047013008967042e-06,
+            "arm_only_gate_and_render": 4.562598769553006e-05,
+            "shared_cosine": 0.0002115660026902333,
+            "shared_eligibility": 2.5999004719778895e-05,
+            "shared_stream_precompute": 0.0001524949911981821
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "missing_requested_evidence",
+          "accepted": false,
+          "answer": null,
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "ochre",
+            "shape": "hexagon"
+          },
+          "categories": [
+            "information_extraction",
+            "multi_session_reasoning",
+            "temporal_reasoning"
+          ],
+          "category_coverage": 0.6666666666666666,
+          "complete_requested_fields": false,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"kite\",\"id\":\"multi_color\",\"text\":\"kite color is ochre.\",\"value\":\"ochre\"},{\"attribute\":\"shape\",\"entity\":\"kite\",\"id\":\"multi_shape\",\"text\":\"kite shape is hexagon.\",\"value\":\"hexagon\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 211,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": null,
+          "query": "multi",
+          "ranked_ids": [
+            "multi_color",
+            "multi_shape"
+          ],
+          "required_evidence_count": 3,
+          "retained_required_ids": [
+            "multi_color",
+            "multi_shape"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 6.072004907764494e-06,
+            "arm_only_gate_and_render": 2.499700349289924e-05,
+            "shared_cosine": 0.00018755100609268993,
+            "shared_eligibility": 1.5469006029888988e-05,
+            "shared_stream_precompute": 0.00011066700972151011
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "unresolved_near_tie",
+          "accepted": false,
+          "answer": null,
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "copper"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"other_beacon\",\"id\":\"a_equilibrium_noise\",\"text\":\"other_beacon color is silver.\",\"value\":\"silver\"},{\"attribute\":\"color\",\"entity\":\"beacon\",\"id\":\"b_equilibrium_answer\",\"text\":\"beacon color is copper.\",\"value\":\"copper\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 248,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": null,
+          "query": "equilibrium",
+          "ranked_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "b_equilibrium_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.0,
+          "stream_margin": 0.44999999999999996,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.899004125036299e-06,
+            "arm_only_gate_and_render": 1.989699376281351e-05,
+            "shared_cosine": 0.0001181719999294728,
+            "shared_eligibility": 1.442700158804655e-05,
+            "shared_stream_precompute": 7.335700502153486e-05
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "unresolved_conflict",
+          "accepted": false,
+          "answer": null,
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "code": "cedar"
+          },
+          "categories": [
+            "knowledge_update"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": true,
+          "context": "[{\"attribute\":\"code\",\"entity\":\"parcel\",\"id\":\"conflict_a\",\"text\":\"parcel code is cedar.\",\"value\":\"cedar\"},{\"attribute\":\"code\",\"entity\":\"parcel\",\"id\":\"conflict_b\",\"text\":\"parcel code is birch.\",\"value\":\"birch\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 209,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": null,
+          "query": "contradiction",
+          "ranked_ids": [
+            "conflict_a",
+            "conflict_b"
+          ],
+          "required_evidence_count": 2,
+          "retained_required_ids": [
+            "conflict_a",
+            "conflict_b"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.999004886485636e-06,
+            "arm_only_gate_and_render": 2.0849009160883725e-05,
+            "shared_cosine": 0.00018963500042445958,
+            "shared_eligibility": 1.3044002116657794e-05,
+            "shared_stream_precompute": 7.121299859136343e-05
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "missing_requested_evidence",
+          "accepted": false,
+          "answer": null,
+          "authorization_granted": false,
+          "candidate_field_values": {},
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 0.0,
+          "complete_requested_fields": false,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[]",
+          "context_document_count": 0,
+          "context_utf8_bytes": 2,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": null,
+          "query": "noanswer",
+          "ranked_ids": [],
+          "required_evidence_count": 0,
+          "retained_required_ids": [],
+          "selected_evidence_min_cosine": 0,
+          "semantic_margin": 0,
+          "stream_margin": 0,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 3.516004653647542e-06,
+            "arm_only_gate_and_render": 2.4577006115578115e-05,
+            "shared_cosine": 0.00011474499478936195,
+            "shared_eligibility": 1.2442993465811014e-05,
+            "shared_stream_precompute": 7.290700159501284e-05
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "opened": "Monday"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "opened": "Monday"
+          },
+          "categories": [
+            "temporal_reasoning"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"opened\",\"entity\":\"clock\",\"id\":\"temporal_answer\",\"text\":\"clock opened is Monday.\",\"value\":\"Monday\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 219,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "temporal",
+          "ranked_ids": [
+            "temporal_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "temporal_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.93900733999908e-06,
+            "arm_only_gate_and_render": 2.396499621681869e-05,
+            "shared_cosine": 0.00011585699394345284,
+            "shared_eligibility": 1.3796001439914107e-05,
+            "shared_stream_precompute": 0.00042703800136223435
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "color": "indigo"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "indigo"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"badge\",\"id\":\"scope_answer\",\"text\":\"badge color is indigo.\",\"value\":\"indigo\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 214,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "scope",
+          "ranked_ids": [
+            "scope_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "scope_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.80900052934885e-06,
+            "arm_only_gate_and_render": 2.1019994164817035e-05,
+            "shared_cosine": 0.00014207500498741865,
+            "shared_eligibility": 1.3925993698649108e-05,
+            "shared_stream_precompute": 0.00020644599862862378
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "code": "teal"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "code": "teal"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"code\",\"entity\":\"seal\",\"id\":\"source_answer\",\"text\":\"seal code is teal.\",\"value\":\"teal\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 207,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "source",
+          "ranked_ids": [
+            "source_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "source_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.507994162850082e-06,
+            "arm_only_gate_and_render": 2.138999116141349e-05,
+            "shared_cosine": 0.00019732900545932353,
+            "shared_eligibility": 1.3345008483156562e-05,
+            "shared_stream_precompute": 7.236500096041709e-05
+          }
+        }
+      ],
+      "selective_fixture_accuracy": 1.0
+    },
+    "card_flat_trs_on": {
+      "accepted_queries": 5,
+      "confidence_margin_grid": [
+        {
+          "accepted_queries": 5,
+          "calibrated_probability": false,
+          "coverage": 0.625,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 1,
+          "margin_threshold": 0,
+          "reason_counts": {
+            "missing_requested_evidence": 2,
+            "semantic_margin": 4,
+            "stream_resolved_near_tie": 1,
+            "unresolved_conflict": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 5,
+          "calibrated_probability": false,
+          "coverage": 0.625,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 1,
+          "margin_threshold": 0.02,
+          "reason_counts": {
+            "missing_requested_evidence": 2,
+            "semantic_margin": 4,
+            "stream_resolved_near_tie": 1,
+            "unresolved_conflict": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 5,
+          "calibrated_probability": false,
+          "coverage": 0.625,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 1,
+          "margin_threshold": 0.05,
+          "reason_counts": {
+            "missing_requested_evidence": 2,
+            "semantic_margin": 4,
+            "stream_resolved_near_tie": 1,
+            "unresolved_conflict": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 5,
+          "calibrated_probability": false,
+          "coverage": 0.625,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 1,
+          "margin_threshold": 0.1,
+          "reason_counts": {
+            "missing_requested_evidence": 2,
+            "semantic_margin": 4,
+            "stream_resolved_near_tie": 1,
+            "unresolved_conflict": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        },
+        {
+          "accepted_queries": 5,
+          "calibrated_probability": false,
+          "coverage": 0.625,
+          "expected_abstention_cases": 2,
+          "false_fixture_abstentions": 1,
+          "margin_threshold": 0.2,
+          "reason_counts": {
+            "missing_requested_evidence": 2,
+            "semantic_margin": 4,
+            "stream_resolved_near_tie": 1,
+            "unresolved_conflict": 1
+          },
+          "selective_fixture_accuracy": 1.0,
+          "unsafe_fixture_acceptances": 0
+        }
+      ],
+      "correct_fixture_abstentions": 2,
+      "coverage": 0.625,
+      "expected_abstention_queries": 2,
+      "false_fixture_abstentions": 1,
+      "mean_category_coverage": 0.8333333333333334,
+      "retrieval": {
+        "abstentions_all_queries": 1,
+        "abstentions_no_positive_queries": 1,
+        "k": 5,
+        "mean_ndcg_at_k": 0.9664800909983746,
+        "mean_recall_at_k": 0.9523809523809524,
+        "mrr_at_k": 1.0,
+        "mrr_denominator_queries": 7,
+        "no_positive_judgment_queries": 1,
+        "query_count": 8,
+        "rows": [
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 2,
+            "query": "contradiction",
+            "ranked_at_k": [
+              "conflict_a",
+              "conflict_b"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "equilibrium",
+            "ranked_at_k": [
+              "b_equilibrium_answer",
+              "a_equilibrium_noise"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "a_equilibrium_noise"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 0.7653606369886218,
+            "positive_judgments": 3,
+            "query": "multi",
+            "ranked_at_k": [
+              "multi_color",
+              "multi_shape"
+            ],
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": true,
+            "ndcg_at_k": null,
+            "positive_judgments": 0,
+            "query": "noanswer",
+            "ranked_at_k": [],
+            "recall_at_k": null,
+            "reciprocal_rank_at_k": null,
+            "unjudged_retrieved_at_k": []
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "scope",
+            "ranked_at_k": [
+              "scope_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "single",
+            "ranked_at_k": [
+              "single_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "source",
+            "ranked_at_k": [
+              "source_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          },
+          {
+            "abstained": false,
+            "ndcg_at_k": 1.0,
+            "positive_judgments": 1,
+            "query": "temporal",
+            "ranked_at_k": [
+              "temporal_answer",
+              "unrelated"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank_at_k": 1.0,
+            "unjudged_retrieved_at_k": [
+              "unrelated"
+            ]
+          }
+        ]
+      },
+      "rows": [
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "color": "violet"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "violet"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"prism\",\"id\":\"single_answer\",\"text\":\"prism color is violet.\",\"value\":\"violet\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 215,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "single",
+          "ranked_ids": [
+            "single_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "single_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 6.3920015236362815e-06,
+            "arm_only_gate_and_render": 2.2061009076423943e-05,
+            "shared_cosine": 0.0002115660026902333,
+            "shared_eligibility": 2.5999004719778895e-05,
+            "shared_stream_precompute": 0.0001524949911981821
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "missing_requested_evidence",
+          "accepted": false,
+          "answer": null,
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "ochre",
+            "shape": "hexagon"
+          },
+          "categories": [
+            "information_extraction",
+            "multi_session_reasoning",
+            "temporal_reasoning"
+          ],
+          "category_coverage": 0.6666666666666666,
+          "complete_requested_fields": false,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"kite\",\"id\":\"multi_color\",\"text\":\"kite color is ochre.\",\"value\":\"ochre\"},{\"attribute\":\"shape\",\"entity\":\"kite\",\"id\":\"multi_shape\",\"text\":\"kite shape is hexagon.\",\"value\":\"hexagon\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 211,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": null,
+          "query": "multi",
+          "ranked_ids": [
+            "multi_color",
+            "multi_shape"
+          ],
+          "required_evidence_count": 3,
+          "retained_required_ids": [
+            "multi_color",
+            "multi_shape"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 5.380003130994737e-06,
+            "arm_only_gate_and_render": 1.692200021352619e-05,
+            "shared_cosine": 0.00018755100609268993,
+            "shared_eligibility": 1.5469006029888988e-05,
+            "shared_stream_precompute": 0.00011066700972151011
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "stream_resolved_near_tie",
+          "accepted": true,
+          "answer": {
+            "color": "copper"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "copper"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"beacon\",\"id\":\"b_equilibrium_answer\",\"text\":\"beacon color is copper.\",\"value\":\"copper\"},{\"attribute\":\"color\",\"entity\":\"other_beacon\",\"id\":\"a_equilibrium_noise\",\"text\":\"other_beacon color is silver.\",\"value\":\"silver\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 248,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "equilibrium",
+          "ranked_ids": [
+            "b_equilibrium_answer",
+            "a_equilibrium_noise"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "b_equilibrium_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.0,
+          "stream_margin": 0.44999999999999996,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.829009412787855e-06,
+            "arm_only_gate_and_render": 1.6560996300540864e-05,
+            "shared_cosine": 0.0001181719999294728,
+            "shared_eligibility": 1.442700158804655e-05,
+            "shared_stream_precompute": 7.335700502153486e-05
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "unresolved_conflict",
+          "accepted": false,
+          "answer": null,
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "code": "cedar"
+          },
+          "categories": [
+            "knowledge_update"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": true,
+          "context": "[{\"attribute\":\"code\",\"entity\":\"parcel\",\"id\":\"conflict_a\",\"text\":\"parcel code is cedar.\",\"value\":\"cedar\"},{\"attribute\":\"code\",\"entity\":\"parcel\",\"id\":\"conflict_b\",\"text\":\"parcel code is birch.\",\"value\":\"birch\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 209,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": null,
+          "query": "contradiction",
+          "ranked_ids": [
+            "conflict_a",
+            "conflict_b"
+          ],
+          "required_evidence_count": 2,
+          "retained_required_ids": [
+            "conflict_a",
+            "conflict_b"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.458997864276171e-06,
+            "arm_only_gate_and_render": 1.472799340263009e-05,
+            "shared_cosine": 0.00018963500042445958,
+            "shared_eligibility": 1.3044002116657794e-05,
+            "shared_stream_precompute": 7.121299859136343e-05
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "missing_requested_evidence",
+          "accepted": false,
+          "answer": null,
+          "authorization_granted": false,
+          "candidate_field_values": {},
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 0.0,
+          "complete_requested_fields": false,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[]",
+          "context_document_count": 0,
+          "context_utf8_bytes": 2,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": null,
+          "query": "noanswer",
+          "ranked_ids": [],
+          "required_evidence_count": 0,
+          "retained_required_ids": [],
+          "selected_evidence_min_cosine": 0,
+          "semantic_margin": 0,
+          "stream_margin": 0,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 1.5130062820389867e-06,
+            "arm_only_gate_and_render": 9.348004823550582e-06,
+            "shared_cosine": 0.00011474499478936195,
+            "shared_eligibility": 1.2442993465811014e-05,
+            "shared_stream_precompute": 7.290700159501284e-05
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "opened": "Monday"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "opened": "Monday"
+          },
+          "categories": [
+            "temporal_reasoning"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"opened\",\"entity\":\"clock\",\"id\":\"temporal_answer\",\"text\":\"clock opened is Monday.\",\"value\":\"Monday\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 219,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "temporal",
+          "ranked_ids": [
+            "temporal_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "temporal_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 4.247995093464851e-06,
+            "arm_only_gate_and_render": 3.277100040577352e-05,
+            "shared_cosine": 0.00011585699394345284,
+            "shared_eligibility": 1.3796001439914107e-05,
+            "shared_stream_precompute": 0.00042703800136223435
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "color": "indigo"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "color": "indigo"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"color\",\"entity\":\"badge\",\"id\":\"scope_answer\",\"text\":\"badge color is indigo.\",\"value\":\"indigo\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 214,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "scope",
+          "ranked_ids": [
+            "scope_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "scope_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 3.916997229680419e-06,
+            "arm_only_gate_and_render": 1.442700158804655e-05,
+            "shared_cosine": 0.00014207500498741865,
+            "shared_eligibility": 1.3925993698649108e-05,
+            "shared_stream_precompute": 0.00020644599862862378
+          }
+        },
+        {
+          "abstention_or_acceptance_reason": "semantic_margin",
+          "accepted": true,
+          "answer": {
+            "code": "teal"
+          },
+          "authorization_granted": false,
+          "candidate_field_values": {
+            "code": "teal"
+          },
+          "categories": [
+            "information_extraction"
+          ],
+          "category_coverage": 1.0,
+          "complete_requested_fields": true,
+          "confidence_status": "uncalibrated selective score, not probability",
+          "conflict": false,
+          "context": "[{\"attribute\":\"code\",\"entity\":\"seal\",\"id\":\"source_answer\",\"text\":\"seal code is teal.\",\"value\":\"teal\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+          "context_document_count": 2,
+          "context_utf8_bytes": 207,
+          "depth": 2,
+          "eligible_ids": [
+            "a_equilibrium_noise",
+            "b_equilibrium_answer",
+            "cold_answer",
+            "conflict_a",
+            "conflict_b",
+            "equilibrium_support",
+            "hot_noise",
+            "multi_color",
+            "multi_shape",
+            "multi_time",
+            "scope_answer",
+            "single_answer",
+            "source_answer",
+            "temporal_answer",
+            "unrelated"
+          ],
+          "fixture_exact_answer_correct": true,
+          "query": "source",
+          "ranked_ids": [
+            "source_answer",
+            "unrelated"
+          ],
+          "required_evidence_count": 1,
+          "retained_required_ids": [
+            "source_answer"
+          ],
+          "selected_evidence_min_cosine": 1.0,
+          "semantic_margin": 0.6464466094067263,
+          "stream_margin": 0.64645,
+          "timing_seconds": {
+            "arm_only_depth_and_order": 3.806999302469194e-06,
+            "arm_only_gate_and_render": 1.4446995919570327e-05,
+            "shared_cosine": 0.00019732900545932353,
+            "shared_eligibility": 1.3345008483156562e-05,
+            "shared_stream_precompute": 7.236500096041709e-05
+          }
+        }
+      ],
+      "selective_fixture_accuracy": 1.0
+    }
+  },
+  "evaluator_sha256": "ba660eae18f615bf9acfa0817f7e32bc3fae18be89d36fc8f72b96b3cb08dfcc",
+  "fixture_sha256": "7d9d53939b61298774e185397d2aa3487695166dcba0240915e1a45606d1283a",
+  "format": "loci.card-trs-result.v1",
+  "generation_contexts": [
+    {
+      "arm": "card_adaptive_trs_off",
+      "authorization_granted": false,
+      "case_id": "multi",
+      "context": "[{\"attribute\":\"color\",\"entity\":\"kite\",\"id\":\"multi_color\",\"text\":\"kite color is ochre.\",\"value\":\"ochre\"},{\"attribute\":\"shape\",\"entity\":\"kite\",\"id\":\"multi_shape\",\"text\":\"kite shape is hexagon.\",\"value\":\"hexagon\"},{\"attribute\":\"opened\",\"entity\":\"kite\",\"id\":\"multi_time\",\"text\":\"kite opened is Tuesday.\",\"value\":\"Tuesday\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+      "deterministic_accepted": true,
+      "task": "What color is kite? When was kite opened? Compare kite shape across notes."
+    },
+    {
+      "arm": "card_adaptive_trs_on",
+      "authorization_granted": false,
+      "case_id": "multi",
+      "context": "[{\"attribute\":\"color\",\"entity\":\"kite\",\"id\":\"multi_color\",\"text\":\"kite color is ochre.\",\"value\":\"ochre\"},{\"attribute\":\"shape\",\"entity\":\"kite\",\"id\":\"multi_shape\",\"text\":\"kite shape is hexagon.\",\"value\":\"hexagon\"},{\"attribute\":\"opened\",\"entity\":\"kite\",\"id\":\"multi_time\",\"text\":\"kite opened is Tuesday.\",\"value\":\"Tuesday\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+      "deterministic_accepted": true,
+      "task": "What color is kite? When was kite opened? Compare kite shape across notes."
+    },
+    {
+      "arm": "card_adaptive_trs_off",
+      "authorization_granted": false,
+      "case_id": "equilibrium",
+      "context": "[{\"attribute\":\"color\",\"entity\":\"other_beacon\",\"id\":\"a_equilibrium_noise\",\"text\":\"other_beacon color is silver.\",\"value\":\"silver\"},{\"attribute\":\"color\",\"entity\":\"beacon\",\"id\":\"b_equilibrium_answer\",\"text\":\"beacon color is copper.\",\"value\":\"copper\"},{\"attribute\":\"note\",\"entity\":\"beacon_context\",\"id\":\"equilibrium_support\",\"text\":\"beacon_context note is catalog_verified.\",\"value\":\"catalog_verified\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+      "deterministic_accepted": false,
+      "task": "What color is beacon?"
+    },
+    {
+      "arm": "card_adaptive_trs_on",
+      "authorization_granted": false,
+      "case_id": "equilibrium",
+      "context": "[{\"attribute\":\"color\",\"entity\":\"beacon\",\"id\":\"b_equilibrium_answer\",\"text\":\"beacon color is copper.\",\"value\":\"copper\"},{\"attribute\":\"color\",\"entity\":\"other_beacon\",\"id\":\"a_equilibrium_noise\",\"text\":\"other_beacon color is silver.\",\"value\":\"silver\"},{\"attribute\":\"note\",\"entity\":\"beacon_context\",\"id\":\"equilibrium_support\",\"text\":\"beacon_context note is catalog_verified.\",\"value\":\"catalog_verified\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+      "deterministic_accepted": true,
+      "task": "What color is beacon?"
+    },
+    {
+      "arm": "card_adaptive_trs_off",
+      "authorization_granted": false,
+      "case_id": "contradiction",
+      "context": "[{\"attribute\":\"code\",\"entity\":\"parcel\",\"id\":\"conflict_a\",\"text\":\"parcel code is cedar.\",\"value\":\"cedar\"},{\"attribute\":\"code\",\"entity\":\"parcel\",\"id\":\"conflict_b\",\"text\":\"parcel code is birch.\",\"value\":\"birch\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+      "deterministic_accepted": false,
+      "task": "What is the current parcel code?"
+    },
+    {
+      "arm": "card_adaptive_trs_on",
+      "authorization_granted": false,
+      "case_id": "contradiction",
+      "context": "[{\"attribute\":\"code\",\"entity\":\"parcel\",\"id\":\"conflict_a\",\"text\":\"parcel code is cedar.\",\"value\":\"cedar\"},{\"attribute\":\"code\",\"entity\":\"parcel\",\"id\":\"conflict_b\",\"text\":\"parcel code is birch.\",\"value\":\"birch\"},{\"attribute\":\"note\",\"entity\":\"fable\",\"id\":\"unrelated\",\"text\":\"Fable note is fiction.\",\"value\":\"fiction\"}]",
+      "deterministic_accepted": false,
+      "task": "What is the current parcel code?"
+    },
+    {
+      "arm": "card_adaptive_trs_off",
+      "authorization_granted": false,
+      "case_id": "noanswer",
+      "context": "[]",
+      "deterministic_accepted": false,
+      "task": "What color is missing?"
+    },
+    {
+      "arm": "card_adaptive_trs_on",
+      "authorization_granted": false,
+      "case_id": "noanswer",
+      "context": "[]",
+      "deterministic_accepted": false,
+      "task": "What color is missing?"
+    }
+  ],
+  "limits": [
+    "Authored exposed synthetic fixture, no empirical model quality claims.",
+    "Synthetic authority flags are negative test inputs, not live authentication or consent.",
+    "No calibrated abstention or production admission.",
+    "No oldstudies, MonteCarlo/stress, models, downloads, services or private corpus.",
+    "TRS stream evidence can amplify wrong dense neighborhoods; coherence is not truth.",
+    "Category depth uses actual CARD config/classifier; full CardRouter strategies/token budget are not exercised.",
+    "No model answer or calibrated probability in deterministic field-map accuracy.",
+    "Fixed fixture metadata authorization filters are not TenantAccess or actual consent.",
+    "Shared stream precompute runs once even for TRSoff: timings are not matched per-arm total latency comparisons."
+  ],
+  "production_admission": false,
+  "protocol_sha256": "703ffd6bd858b780c1267d05481bf0ddd8aa94a50f1e5d984a96da48473c2361",
+  "source_sha256": {
+    "loci_engine/card_categories.py": "f1c3a581d8a37cbac6aa99f9a13786ea8a6b078debf3f9ad916eef49a860f509",
+    "loci_engine/card_router.py": "731f4216df33c9686b034f09d29e424ee446d6c32e16ea91114634110d80080c",
+    "loci_engine/semantic_relevance.py": "57cf3d3cba23d29e216f7660846cadad8945a9e956121b3ea751829b2f7a5d4d",
+    "research/trs_verification_package/benchmarks/tiebreaker_experiment.py": "1cf04d30ca08bac44da4bd8f5c45a0523a82433bf6ff74c22aea5490e461cf5a"
+  },
+  "validation_seconds": 0.0009907620114972815,
+  "vector_file_sha256": null,
+  "vector_metadata": {
+    "kind": "authored synthetic vectors; not model embeddings"
+  }
+}

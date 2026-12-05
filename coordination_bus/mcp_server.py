@@ -210,13 +210,30 @@ def coordination_send_message(project_id: str, recipient_agent: str, message: st
 
 @_register
 def coordination_list_events(project_id: str, after_sequence: int = 0) -> list[dict[str, Any]]:
-    """Replay visible project events after a sequence number."""
+    """Retired unsafe cursor API; migrate to coordination_read_events_v2."""
+    raise CoordinationError(
+        "Sequence cursors are per sender; use coordination_read_events_v2 with after_rowid")
+
+
+@_register
+def coordination_read_events_v2(project_id: str, after_rowid: int = 0,
+                                 limit: int = 100) -> dict[str, Any]:
+    """Bounded historical-signature replay; agent/project permission only.
+
+    Opaque rowid cursors belong to this database incarnation, not another restored
+    file. This does not admit a private-memory queue or authorize execution.
+    """
     runtime = _get_runtime()
     _project_allowed(runtime, project_id)
-    events = runtime.bus.events(project_id, after_sequence)
-    return [_event_view(event) for event in events
-            if event.recipient_agent is None or event.sender_agent == runtime.agent_id
-            or event.recipient_agent == runtime.agent_id]
+    page = runtime.bus.verified_event_page(project_id, after_rowid=after_rowid, limit=limit)
+    visible = [dict(_event_view(event), cursor_rowid=rowid, envelope_schema=event.schema)
+               for rowid, event in page['events']
+               if event.recipient_agent is None or event.sender_agent == runtime.agent_id
+               or event.recipient_agent == runtime.agent_id]
+    _project_allowed(runtime, project_id)  # Do not return after a local policy removal.
+    return {'schema': 'loci.coordination.read.v2', 'events': visible,
+            'next_after_rowid': page['next_after_rowid'], 'has_more': page['has_more'],
+            'historical_integrity_only': True}
 
 
 @_register

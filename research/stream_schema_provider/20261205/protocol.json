@@ -1,0 +1,29 @@
+{
+  "format": "loci.schema-provider-compat.v1",
+  "base_remote_commit": "cd35bc33fd0c9563ed673d5cebcee9b80ec30509",
+  "scope": "one known fictional compatibility case; not heldout quality or production",
+  "max_generation_requests": 1,
+  "automatic_retry": false,
+  "embedding_requests": 0,
+  "fields": [
+    "deadline",
+    "contact",
+    "safety_steps"
+  ],
+  "expected_quote_ids_for_posthoc_inspection": {
+    "deadline": "a121ed79a6ed46fbf8276c7117976a5fc088d5fd535e7587f449ec1dfbec56f9",
+    "contact": "8ed1e155858f126be3d57ab109c480d197d765e7771b70faf5fbe441ccd337fa",
+    "safety_steps": "643534f589cb66906343795e8b7dc89add85907640d2b310a6ebb1f486c83b14"
+  },
+  "resource_gates": {
+    "endpoint_must_have_no_resident_models": true,
+    "nvidia_free_mib_min": 10240,
+    "temperature_c_max_exclusive": 75,
+    "utilization_pct_max_exclusive": 20
+  },
+  "pinned_model_digest": "daf0f5720a817732b9c6fc91468dfebc73b03075e620c6983651fcebeb287e16",
+  "payload_sha256": "a8ff16f2dcfdb1ad8fa4812ffcc0eca3c2d4bd4352dff854713e568f43030c33",
+  "plan_sha256": "bc68013c496d05833b3a0fe84ef23d01f8d53898597157e7766bcda3c65924ff",
+  "model_response_validated": false,
+  "producer_sha256": "cc74b535d908744c76979e800b6d61c2179a3cb714997206cdab3232467341f3"
+}

@@ -1,0 +1,35 @@
+{
+  "observed_at": "2026-12-04T19:33:38.102520+00:00",
+  "operation": "metadata only; no model inference",
+  "ollama_reported_version": "0.40.20",
+  "observed_elf_sha256": "9378ac8f9cbc1170568cd1482c0d4a9a3df4023acb8b5b293fe5f7a11495ae37",
+  "binary_release_authenticity_independently_verified": false,
+  "renderer_selection": {
+    "nvidia": {
+      "model": "loci-coder:7b",
+      "template_source": "gguf_chat_template"
+    },
+    "intel": {
+      "model": "qwen3-coder:30b",
+      "template_source": "renderer_parser",
+      "renderer": "qwen3-coder",
+      "parser": "qwen3-coder"
+    }
+  },
+  "both_lanes_resident_models_at_preflight": [],
+  "nvidia_snapshot": {
+    "gpu": "RTX 5060 Ti",
+    "memory_total_MiB": 16311,
+    "memory_used_MiB": 14,
+    "utilization_percent": 0,
+    "power_W": 8.68
+  },
+  "intel_utilization_measured": false,
+  "template_bug_established": false,
+  "notes": [
+    "Both observed model digests matched the protocol before connection loss.",
+    "Renderer selection was observed in a later read-only metadata call; no prompt-render or completion call was made.",
+    "Displayed Intel template is not the effective dedicated renderer.",
+    "No template/service/model changes were made."
+  ]
+}

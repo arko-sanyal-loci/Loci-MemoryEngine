@@ -88,3 +88,81 @@ def inspect_dependencies(source, pyproject, *, module_map, local_modules=(),
             'Lockfiles, conflicting pins, build-system dependencies and extras are not evaluated.',
             'Dynamic imports, import path shadowing and whole-repository coverage are unsupported.',
             'Conditional/deferred imports and environment markers are not resolved.']}
+
+
+def dependency_report(source, pyproject, *, target_distribution, module_map,
+                      local_modules=(), stdlib_runtime=None):
+    """Mechanically render one-file dependency evidence; no model/installer.
+
+    Exact pins are declarations, never proof of installed versions. Target
+    syntax, input hashes, caller assertions and limitations remain explicit.
+    Authorization/source ownership must be established by the caller first.
+    """
+    from packaging.specifiers import SpecifierSet
+    import json
+
+    if (type(target_distribution) is not str or not re.fullmatch(
+            r'[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?',target_distribution)):
+        raise ValueError('explicit distribution target required')
+    if not isinstance(local_modules,(tuple,list)):
+        raise ValueError('local modules must be an explicit sequence')
+    evidence=inspect_dependencies(source,pyproject,module_map=module_map,
+                                  local_modules=tuple(local_modules),
+                                  stdlib_runtime=stdlib_runtime)
+    target=canonicalize_name(target_distribution)
+    rows=evidence['declarations'].get(target,[])
+    exact=None
+    if len(rows)==1 and not rows[0]['conditional'] and not rows[0]['direct_reference']:
+        specifiers=list(SpecifierSet(rows[0]['specifier']))
+        if len(specifiers)==1 and specifiers[0].operator=='==' and '*' not in specifiers[0].version:
+            exact=specifiers[0].version
+    assertions={**evidence['caller_assertions'],'stdlib_runtime':stdlib_runtime}
+    assertion_hash=hashlib.sha256(json.dumps(assertions,sort_keys=True,
+        separators=(',',':'),ensure_ascii=True).encode()).hexdigest()
+    sources={'source':'python:'+evidence['source_sha256'],
+             'pyproject':'pyproject:'+evidence['pyproject_sha256'],
+             'assertions':'assertions:'+assertion_hash}
+    facts={
+        'undeclared_distributions':evidence['unconditional_undeclared'],
+        'unknown_import_modules':sorted({r['module'] for r in evidence['imports'] if r['status']=='unmapped'}),
+        'declared_exact_version':exact,
+        'installed_version_known':False,
+        'citations':sorted(sources.values()),
+    }
+    return {'kind':'one_file_static_dependency_report_v1','target_distribution':target,
+            'facts':facts,'sources':sources,'evidence':evidence,
+            'version_status':'declared_exact' if exact is not None else 'not_exact_or_unavailable',
+            'limitations':evidence['limitations']+[
+                'Caller mappings/local names are assertions, not observed installation facts.',
+                'Exact declaration requires one unconditional non-URL singleton == pin; no resolution is performed.',
+                'No source ownership, user consent or execution authority is established.']}
+
+
+def check_dependency_rendering(source, pyproject, candidate, **report_options):
+    """Compare critical fields with a recomputed report, never approve prose.
+
+    Returns authoritative facts even when rendering differs. The caller should
+    display those facts or abstain, not retry a model until it guesses them.
+    This does not validate arbitrary explanation text or grant install rights.
+    """
+    report=dependency_report(source,pyproject,**report_options)
+    expected=report['facts']
+    normalized={}
+    valid=type(candidate) is dict and set(candidate)==set(expected)
+    if valid:
+        for key in ('undeclared_distributions','unknown_import_modules','citations'):
+            value=candidate[key]
+            if type(value) is not list or any(type(item) is not str for item in value):
+                valid=False
+                break
+            normalized[key]=sorted(value)
+        version=candidate['declared_exact_version']
+        if version is not None and type(version) is not str:
+            valid=False
+        if type(candidate['installed_version_known']) is not bool:
+            valid=False
+        normalized.update(declared_exact_version=version,
+                          installed_version_known=candidate['installed_version_known'])
+    matches=valid and normalized==expected
+    return {'matches':matches,'facts':expected,'report':report,
+            'mismatched_fields':sorted(k for k,v in expected.items() if not valid or normalized.get(k)!=v)}

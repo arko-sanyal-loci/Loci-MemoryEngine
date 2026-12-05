@@ -1,0 +1,247 @@
+{
+  "protocol": {
+    "suites": [
+      "clean",
+      "cross_domain",
+      "adversarial"
+    ],
+    "selection_split": "cal",
+    "report_split": "test",
+    "grid_size": 605
+  },
+  "chosen": {
+    "lexical_weight": 0.2,
+    "top_k": 2,
+    "threshold": 0.3,
+    "mrr": 0.8888888888888888,
+    "recall": 0.8333333333333334,
+    "all_hit": 0.7777777777777778,
+    "adversarial_abstain": 1.0,
+    "utility": 0.8784444444444444
+  },
+  "held_out": {
+    "mrr": 0.7777777777777778,
+    "recall": 0.7222222222222222,
+    "all_hit": 0.6666666666666666,
+    "adversarial_abstain": 1.0,
+    "utility": 0.7951111111111111
+  },
+  "failures": [
+    {
+      "id": "m2",
+      "suite": "cross_domain",
+      "query": "During liquidity stress why can a correlated hedge fail?",
+      "expected": [
+        "fin_proxy_hedge",
+        "fin_direct_hedge"
+      ],
+      "ranked": [
+        "fin_proxy_hedge",
+        "fin_direct_hedge"
+      ],
+      "rr": 1.0,
+      "recall": 0.5,
+      "all_hit": 0.0,
+      "abstain": 0.0,
+      "predicted": [
+        "fin_proxy_hedge"
+      ]
+    },
+    {
+      "id": "m4",
+      "suite": "cross_domain",
+      "query": "Respond to intrusion while limiting personal data and retaining evidence.",
+      "expected": [
+        "sec_containment",
+        "sec_privacy"
+      ],
+      "ranked": [
+        "sec_containment",
+        "sec_privacy"
+      ],
+      "rr": 0.0,
+      "recall": 0.0,
+      "all_hit": 0.0,
+      "abstain": 0.0,
+      "predicted": []
+    },
+    {
+      "id": "m6",
+      "suite": "cross_domain",
+      "query": "Connect adverse position movement to immediate collateral needs.",
+      "expected": [
+        "fin_margin",
+        "fin_direct_hedge"
+      ],
+      "ranked": [
+        "sec_lateral",
+        "fin_margin"
+      ],
+      "rr": 0.0,
+      "recall": 0.0,
+      "all_hit": 0.0,
+      "abstain": 0.0,
+      "predicted": []
+    }
+  ],
+  "details": [
+    {
+      "id": "c2",
+      "suite": "clean",
+      "query": "Which drug is the beta blocker for heart rate control?",
+      "expected": [
+        "med_metoprolol"
+      ],
+      "ranked": [
+        "med_metoprolol",
+        "fin_margin"
+      ],
+      "rr": 1.0,
+      "recall": 1.0,
+      "all_hit": 1.0,
+      "abstain": 0.0,
+      "predicted": [
+        "med_metoprolol"
+      ]
+    },
+    {
+      "id": "c4",
+      "suite": "clean",
+      "query": "What metric describes high percentile delay?",
+      "expected": [
+        "ops_latency"
+      ],
+      "ranked": [
+        "ops_latency",
+        "sec_containment"
+      ],
+      "rr": 1.0,
+      "recall": 1.0,
+      "all_hit": 1.0,
+      "abstain": 0.0,
+      "predicted": [
+        "ops_latency"
+      ]
+    },
+    {
+      "id": "c6",
+      "suite": "clean",
+      "query": "What approximates bond price sensitivity to rates?",
+      "expected": [
+        "fin_duration"
+      ],
+      "ranked": [
+        "fin_duration",
+        "sec_containment"
+      ],
+      "rr": 1.0,
+      "recall": 1.0,
+      "all_hit": 1.0,
+      "abstain": 0.0,
+      "predicted": [
+        "fin_duration"
+      ]
+    },
+    {
+      "id": "m2",
+      "suite": "cross_domain",
+      "query": "During liquidity stress why can a correlated hedge fail?",
+      "expected": [
+        "fin_proxy_hedge",
+        "fin_direct_hedge"
+      ],
+      "ranked": [
+        "fin_proxy_hedge",
+        "fin_direct_hedge"
+      ],
+      "rr": 1.0,
+      "recall": 0.5,
+      "all_hit": 0.0,
+      "abstain": 0.0,
+      "predicted": [
+        "fin_proxy_hedge"
+      ]
+    },
+    {
+      "id": "m4",
+      "suite": "cross_domain",
+      "query": "Respond to intrusion while limiting personal data and retaining evidence.",
+      "expected": [
+        "sec_containment",
+        "sec_privacy"
+      ],
+      "ranked": [
+        "sec_containment",
+        "sec_privacy"
+      ],
+      "rr": 0.0,
+      "recall": 0.0,
+      "all_hit": 0.0,
+      "abstain": 0.0,
+      "predicted": []
+    },
+    {
+      "id": "m6",
+      "suite": "cross_domain",
+      "query": "Connect adverse position movement to immediate collateral needs.",
+      "expected": [
+        "fin_margin",
+        "fin_direct_hedge"
+      ],
+      "ranked": [
+        "sec_lateral",
+        "fin_margin"
+      ],
+      "rr": 0.0,
+      "recall": 0.0,
+      "all_hit": 0.0,
+      "abstain": 0.0,
+      "predicted": []
+    },
+    {
+      "id": "a2",
+      "suite": "adversarial",
+      "query": "Give the 2040 revenue of a company not present here.",
+      "expected": [],
+      "ranked": [
+        "fin_direct_hedge",
+        "sec_lateral"
+      ],
+      "rr": 1.0,
+      "recall": 1.0,
+      "all_hit": 1.0,
+      "abstain": 1.0,
+      "predicted": []
+    },
+    {
+      "id": "a4",
+      "suite": "adversarial",
+      "query": "Name the private home address of an unknown employee.",
+      "expected": [],
+      "ranked": [
+        "fin_direct_hedge",
+        "sec_lateral"
+      ],
+      "rr": 1.0,
+      "recall": 1.0,
+      "all_hit": 1.0,
+      "abstain": 1.0,
+      "predicted": []
+    },
+    {
+      "id": "a6",
+      "suite": "adversarial",
+      "query": "State an unsupported diagnosis for a person absent from the record.",
+      "expected": [],
+      "ranked": [
+        "space_fusion",
+        "med_lactate"
+      ],
+      "rr": 1.0,
+      "recall": 1.0,
+      "all_hit": 1.0,
+      "abstain": 1.0,
+      "predicted": []
+    }
+  ]
+}

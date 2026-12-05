@@ -1,0 +1,9 @@
+# Static source report before optional model wording
+
+The new local diagnostic reached raw1/4and structured2/4and stopped before reserved model inference. The existing parser can mechanically render all requested critical fields without any model call. New dependency_report/check_dependency_rendering APIs in the same module provide that path; no installer, package import, application route, live profile or service was changed.
+
+The report is explicitly one-file/static and source-linked. It never substitutes a declared exact pin for an installed version or a module name for its asserted distribution. Direct URLs, markers, ranges/wildcards, arbitrary===equality and duplicate/conflicting declarations remain unresolved. Conditional/deferred imports are not unconditional missing distributions; truly unmapped modules remain distinct unknowns. Caller assertions and source hashes do not establish source ownership, truth or authorization.
+
+Optional model JSON is recomputed/checked against source with exact types and field coverage. The checker does not validate prose; unsupported freeform claims must not be displayed as if verified. Typed deterministic facts can be shown directly or the caller can abstain without repeated inference. Hash citations are generated from source/project/assertions; the earlier experiment's supplied-ID outputs are not silently relabelled as checker inputs.
+
+Main-based Python3.12 suite523passed/8Ollama skips/8subtests;20new renderer tests+7inspector tests. This branch does not contain PR25's47vector cases; tests were not removed. If combined with PR25, regenerate the engine manifest after merging both code changes and run the combined suite before promotion. Research protocol/runtime/scoring and the stop decision are preserved under research/structured_grounding/20261204. No general model-quality or production admission gate was relaxed.

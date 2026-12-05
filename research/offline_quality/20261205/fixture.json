@@ -1,0 +1,33 @@
+{
+  "format": "loci.offline-quality-fixture.v1",
+  "k": 3,
+  "budget": 15,
+  "documents": {
+    "lamp": "Fictional lamp catalog. color=amber; Voltage and dimensions are intentionally unspecified.",
+    "lamp_context": "A lamp illuminates the fictional room. This is contextual evidence, not its color.",
+    "train": "Fictional train manifest. platform=nine; Departure schedule is intentionally unspecified.",
+    "train_context": "A train is a vehicle. This contextual statement does not specify its platform.",
+    "tea": "Fictional tea recipe. ingredient=mint; Brewing temperature is intentionally unspecified.",
+    "noise": "Unrelated synthetic filler: no supported answer field appears in this note."
+  },
+  "queries": [
+    {"id":"lamp_query","qrels":{"lamp":3,"lamp_context":1,"noise":0},"field":"color","expected":"amber","required_evidence":[{"document":"lamp","text":"color=amber;"}]},
+    {"id":"train_query","qrels":{"train":3,"train_context":1,"noise":0},"field":"platform","expected":"nine","required_evidence":[{"document":"train","text":"platform=nine;"}]},
+    {"id":"tea_query","qrels":{"tea":3,"noise":0},"field":"ingredient","expected":"mint","required_evidence":[{"document":"tea","text":"ingredient=mint;"}]},
+    {"id":"unknown_query","qrels":{},"field":"orbit","expected":null,"required_evidence":[]}
+  ],
+  "runs": {
+    "baseline": {
+      "lamp_query":[{"id":"lamp","score":3},{"id":"lamp_context","score":2},{"id":"noise","score":1}],
+      "train_query":[{"id":"noise","score":3},{"id":"train","score":2},{"id":"train_context","score":1}],
+      "tea_query":[],
+      "unknown_query":[]
+    },
+    "candidate": {
+      "lamp_query":[{"id":"lamp_context","score":3},{"id":"lamp","score":2},{"id":"noise","score":1}],
+      "train_query":[{"id":"train_context","score":3},{"id":"noise","score":2},{"id":"train","score":1}],
+      "tea_query":[{"id":"noise","score":2},{"id":"tea","score":1}],
+      "unknown_query":[{"id":"noise","score":1}]
+    }
+  }
+}

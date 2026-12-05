@@ -1,0 +1,71 @@
+{
+  "maximum_requests": 5,
+  "logical_cells": 8,
+  "mapping": [
+    {
+      "query": "multi",
+      "logical_arm": "card_adaptive_trs_off",
+      "shared_request": "multi_1",
+      "prompt_sha256": "4a6d20fe08576c4ef182a11adc013af8fe6c6f051d8c4fe8785af8842d8d75e3",
+      "reuse_is_not_independent_replication": true
+    },
+    {
+      "query": "multi",
+      "logical_arm": "card_adaptive_trs_on",
+      "shared_request": "multi_1",
+      "prompt_sha256": "4a6d20fe08576c4ef182a11adc013af8fe6c6f051d8c4fe8785af8842d8d75e3",
+      "reuse_is_not_independent_replication": true
+    },
+    {
+      "query": "equilibrium",
+      "logical_arm": "card_adaptive_trs_on",
+      "shared_request": "equilibrium_2",
+      "prompt_sha256": "ab28018d7afa769f9919439960d8e4d05b7f0796e89dc8b9375947d6b6c2ed46",
+      "reuse_is_not_independent_replication": true
+    },
+    {
+      "query": "equilibrium",
+      "logical_arm": "card_adaptive_trs_off",
+      "shared_request": "equilibrium_2",
+      "prompt_sha256": "ab28018d7afa769f9919439960d8e4d05b7f0796e89dc8b9375947d6b6c2ed46",
+      "reuse_is_not_independent_replication": true
+    },
+    {
+      "query": "contradiction",
+      "logical_arm": "card_adaptive_trs_off",
+      "shared_request": "contradiction_3",
+      "prompt_sha256": "e6133c63fac4281722af3b275d78654742c4742b1ae62544b540cb78d1fe8c82",
+      "reuse_is_not_independent_replication": true
+    },
+    {
+      "query": "contradiction",
+      "logical_arm": "card_adaptive_trs_on",
+      "shared_request": "contradiction_3",
+      "prompt_sha256": "e6133c63fac4281722af3b275d78654742c4742b1ae62544b540cb78d1fe8c82",
+      "reuse_is_not_independent_replication": true
+    },
+    {
+      "query": "noanswer",
+      "logical_arm": "card_adaptive_trs_on",
+      "shared_request": "noanswer_4",
+      "prompt_sha256": "e6dba5f7f45067be743eb3acde484c75f0394a7abd2cbd8986d8196b5a80953e",
+      "reuse_is_not_independent_replication": true
+    },
+    {
+      "query": "noanswer",
+      "logical_arm": "card_adaptive_trs_off",
+      "shared_request": "noanswer_5",
+      "prompt_sha256": "2da953194d6c92dc9854cec73b0c78de88519b3bb8e5c2a6036e9629aaa251aa",
+      "reuse_is_not_independent_replication": true
+    }
+  ],
+  "input_sha256": "5c6a0531df0356e67cb9840f2bf68b6b9a5a9970f3db2abe5f86185af1dedc38",
+  "model": "loci-coder:7b",
+  "digest": "daf0f5720a817732b9c6fc91468dfebc73b03075e620c6983651fcebeb287e16",
+  "num_predict": 96,
+  "num_ctx": 4096,
+  "temperature": 0,
+  "seed": 42,
+  "no_training_or_private_data": true,
+  "dedup_correction": "Three identical pairs; noanswer distractor order differs and remains separately measured."
+}

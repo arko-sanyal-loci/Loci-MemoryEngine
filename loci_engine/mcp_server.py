@@ -959,13 +959,15 @@ def handle_rpc_request(req: Dict[str, Any], ledger: NonOffsettingGoodwillLedger)
         return {"jsonrpc": "2.0", "id": req_id, "result": res}
 
     elif method == "record_goodwill":
-        rec = ledger.record_goodwill_action(
-            action_id=params.get("action_id", "act_default"),
-            actor=params.get("actor", "operator"),
-            delta=float(params.get("delta", 0.0)),
-            is_formative=bool(params.get("is_formative", False))
-        )
-        return {"jsonrpc": "2.0", "id": req_id, "result": rec}
+        # The old adapter called a nonexistent ledger method and had no trusted
+        # recipient/scope/consent admission. Do not turn it into an unscoped write.
+        return {
+            "jsonrpc": "2.0", "id": req_id,
+            "error": {
+                "code": -32004,
+                "message": "Legacy goodwill writes unavailable: scoped reviewed admission required",
+            },
+        }
 
     elif method == "resolve_budget":
         budget = DynamicTokenCoupledSnippetEngine.calculate_snippet_budget(

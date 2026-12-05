@@ -1,0 +1,114 @@
+{
+  "document_prefix": "search_document: ",
+  "documents": [
+    {
+      "id": "single_answer",
+      "input": "search_document: prism color is violet."
+    },
+    {
+      "id": "multi_color",
+      "input": "search_document: kite color is ochre."
+    },
+    {
+      "id": "multi_time",
+      "input": "search_document: kite opened is Tuesday."
+    },
+    {
+      "id": "multi_shape",
+      "input": "search_document: kite shape is hexagon."
+    },
+    {
+      "id": "a_equilibrium_noise",
+      "input": "search_document: other_beacon color is silver."
+    },
+    {
+      "id": "b_equilibrium_answer",
+      "input": "search_document: beacon color is copper."
+    },
+    {
+      "id": "equilibrium_support",
+      "input": "search_document: beacon_context note is catalog_verified."
+    },
+    {
+      "id": "conflict_a",
+      "input": "search_document: parcel code is cedar."
+    },
+    {
+      "id": "conflict_b",
+      "input": "search_document: parcel code is birch."
+    },
+    {
+      "id": "temporal_answer",
+      "input": "search_document: clock opened is Monday."
+    },
+    {
+      "id": "temporal_future",
+      "input": "search_document: clock opened is Friday."
+    },
+    {
+      "id": "scope_foreign",
+      "input": "search_document: badge color is ruby."
+    },
+    {
+      "id": "scope_answer",
+      "input": "search_document: badge color is indigo."
+    },
+    {
+      "id": "source_denied",
+      "input": "search_document: seal code is lime."
+    },
+    {
+      "id": "source_answer",
+      "input": "search_document: seal code is teal."
+    },
+    {
+      "id": "cold_answer",
+      "input": "search_document: stone shape is oval."
+    },
+    {
+      "id": "hot_noise",
+      "input": "search_document: other_stone shape is triangle."
+    },
+    {
+      "id": "unrelated",
+      "input": "search_document: Fable note is fiction."
+    }
+  ],
+  "fixture_sha256": "7d9d53939b61298774e185397d2aa3487695166dcba0240915e1a45606d1283a",
+  "format": "loci.card-trs-embedding-inputs.v1",
+  "queries": [
+    {
+      "id": "single",
+      "input": "search_query: What color is prism?"
+    },
+    {
+      "id": "multi",
+      "input": "search_query: What color is kite? When was kite opened? Compare kite shape across notes."
+    },
+    {
+      "id": "equilibrium",
+      "input": "search_query: What color is beacon?"
+    },
+    {
+      "id": "contradiction",
+      "input": "search_query: What is the current parcel code?"
+    },
+    {
+      "id": "noanswer",
+      "input": "search_query: What color is missing?"
+    },
+    {
+      "id": "temporal",
+      "input": "search_query: When was clock opened?"
+    },
+    {
+      "id": "scope",
+      "input": "search_query: What color is badge?"
+    },
+    {
+      "id": "source",
+      "input": "search_query: What code belongs to seal?"
+    }
+  ],
+  "query_prefix": "search_query: "
+}

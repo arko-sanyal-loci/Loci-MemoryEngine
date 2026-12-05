@@ -1,0 +1,607 @@
+{
+  "format": "loci.stream-relevance-plan.v1",
+  "archetype": "information_extraction",
+  "depth": 7,
+  "ranked": [
+    {
+      "id": "a121ed79a6ed46fbf8276c7117976a5fc088d5fd535e7587f449ec1dfbec56f9",
+      "text": "The project delivery date is 12 December.",
+      "record_id": "m02",
+      "revision_id": "revision1",
+      "content_sha256": "eadb320b9fdb46e87c3a13cd4947d0cfe922632dc78399d6e7914b9ed1a5a098",
+      "start_char": 0,
+      "end_char": 41,
+      "timestamp": 172800,
+      "source_kind": "memory",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.7442551946092663,
+      "category_hypothesis": "work",
+      "category_scores": {
+        "qol": 0.5380589724640005,
+        "memory": 0.5206457934579155,
+        "contacts": 0.5660559905593646,
+        "work": 0.7755893207579876,
+        "documents": 0.5630577949391943
+      },
+      "heat": 0.7442551946092663,
+      "tier_recommendation": "hot"
+    },
+    {
+      "id": "643534f589cb66906343795e8b7dc89add85907640d2b310a6ebb1f486c83b14",
+      "text": "The release checklist requires a backup and a rollback test.",
+      "record_id": "d01",
+      "revision_id": "revision1",
+      "content_sha256": "81632f55783ab22fd377c9084c6386ff1886c31e3b3bf63034bc241959d7de9b",
+      "start_char": 0,
+      "end_char": 60,
+      "timestamp": 86400,
+      "source_kind": "document",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.6854955384331466,
+      "category_hypothesis": "documents",
+      "category_scores": {
+        "qol": 0.6377065608501755,
+        "memory": 0.5599964011297875,
+        "contacts": 0.594475971352221,
+        "work": 0.6694594961351066,
+        "documents": 0.7408140506470774
+      },
+      "heat": 0.6854955384331466,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "8ed1e155858f126be3d57ab109c480d197d765e7771b70faf5fbe441ccd337fa",
+      "text": "Mira is the project contact and her email is mira@example.invalid.",
+      "record_id": "m03",
+      "revision_id": "revision1",
+      "content_sha256": "4a9507356b9cee70c83ab995fc0dd62b45e385c1835ab5dbd6fc8ae060ed1d54",
+      "start_char": 0,
+      "end_char": 66,
+      "timestamp": 259200,
+      "source_kind": "memory",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.6556987674789259,
+      "category_hypothesis": "contacts",
+      "category_scores": {
+        "qol": 0.5747695311539227,
+        "memory": 0.5964204736910589,
+        "contacts": 0.7588383656078395,
+        "work": 0.6634035116257703,
+        "documents": 0.6115983002883812
+      },
+      "heat": 0.6556987674789259,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "c77143f7b17b07740b77ae7721c63b466b1cb5f18532ba6a055bfdd09e0f19f4",
+      "text": "The build process uses a Python virtual environment and pinned dependency versions.",
+      "record_id": "d06",
+      "revision_id": "revision1",
+      "content_sha256": "53a0871f22445373b2c72e8fd6fe102a4f2f9bc58ea211f0221ff7069a746375",
+      "start_char": 0,
+      "end_char": 83,
+      "timestamp": 518400,
+      "source_kind": "document",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.6292128287350062,
+      "category_hypothesis": "documents",
+      "category_scores": {
+        "qol": 0.5857863263889269,
+        "memory": 0.556658542734759,
+        "contacts": 0.6330970315405421,
+        "work": 0.6716965129740193,
+        "documents": 0.6788406282971086
+      },
+      "heat": 0.6292128287350062,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "054528902e494000c3dd498fdb3bd7388ad084f7ec35c7ec7646e4a9a70633fa",
+      "text": "The preferred contact channel is email rather than phone calls.",
+      "record_id": "m10",
+      "revision_id": "revision1",
+      "content_sha256": "293263b8d0aba69079201e42a2b97e39f0784efdb9ec534d509b27f277f4a164",
+      "start_char": 0,
+      "end_char": 63,
+      "timestamp": 864000,
+      "source_kind": "memory",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.6189113329782101,
+      "category_hypothesis": "contacts",
+      "category_scores": {
+        "qol": 0.5951674444960924,
+        "memory": 0.5626854803489928,
+        "contacts": 0.7970902316922953,
+        "work": 0.6151796223266126,
+        "documents": 0.5828845021973323
+      },
+      "heat": 0.6189113329782101,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "65c21fa51b63809f987ca88145758d21a599b56febf92215d667843e14656799",
+      "text": "The laboratory opens at 09:00 and closes at 17:00.",
+      "record_id": "d02",
+      "revision_id": "revision1",
+      "content_sha256": "1a53fa5e39ac549112fc46935aefbc85f8d14abb3b139d6691587ffec6f41cec",
+      "start_char": 0,
+      "end_char": 50,
+      "timestamp": 172800,
+      "source_kind": "document",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.6148377661375846,
+      "category_hypothesis": "work",
+      "category_scores": {
+        "qol": 0.5512642160764206,
+        "memory": 0.45735520191082857,
+        "contacts": 0.5072423801325451,
+        "work": 0.6004388964848894,
+        "documents": 0.5890098996780785
+      },
+      "heat": 0.6148377661375846,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "5ef50ed9ad5bce9eee88a661b10e6290f91cf887d674b40da79c1a6f4fd0f45a",
+      "text": "The training guide recommends asking for permission before recording audio.",
+      "record_id": "d04",
+      "revision_id": "revision1",
+      "content_sha256": "1a0fd42009dc971b7035f227035340493f6784dedd539342b5aaf248bbdf839f",
+      "start_char": 0,
+      "end_char": 75,
+      "timestamp": 345600,
+      "source_kind": "document",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.5812384755668144,
+      "category_hypothesis": "documents",
+      "category_scores": {
+        "qol": 0.5500887001804806,
+        "memory": 0.5502700567066088,
+        "contacts": 0.5888403888012709,
+        "work": 0.5673899327214496,
+        "documents": 0.6564697895810561
+      },
+      "heat": 0.5812384755668144,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "c4aaddb3483e58b0110a6babba4b12368c47fe8a99ff4c51d6ffb25610a6cd4a",
+      "text": "I cannot join video meetings when the mobile data allowance is exhausted.",
+      "record_id": "m12",
+      "revision_id": "revision1",
+      "content_sha256": "3aaea50e1ea42c12bd4949950c797c16b3956b38dc790ca522c0ad20bd54de85",
+      "start_char": 0,
+      "end_char": 73,
+      "timestamp": 1036800,
+      "source_kind": "memory",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.5800052026020976,
+      "category_hypothesis": "qol",
+      "category_scores": {
+        "qol": 0.6261246809214915,
+        "memory": 0.5943932489555214,
+        "contacts": 0.6165433631072994,
+        "work": 0.6197666994950762,
+        "documents": 0.5903453111767888
+      },
+      "heat": 0.5800052026020976,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "d88612a1a03281e12f76fd471b6a17c75be6f5f4ae545d2c0b9e165174357c3a",
+      "text": "I prefer asynchronous messages after 18:00 because of childcare.",
+      "record_id": "m01",
+      "revision_id": "revision1",
+      "content_sha256": "9cb5c777efd2230c4b796e66131c89a0602aa66d71ed1c733f8bcffc09875bc4",
+      "start_char": 0,
+      "end_char": 64,
+      "timestamp": 86400,
+      "source_kind": "memory",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.5765958191670074,
+      "category_hypothesis": "qol",
+      "category_scores": {
+        "qol": 0.5868692762338353,
+        "memory": 0.4991721178165274,
+        "contacts": 0.5758274845007998,
+        "work": 0.5656872377828176,
+        "documents": 0.5129055632479805
+      },
+      "heat": 0.5765958191670074,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "3f02cf9c8e8832c89fdedc3115ff2965cc455e1a67cf1014db0bcfb83fbc0081",
+      "text": "The support inbox is help@example.invalid.",
+      "record_id": "d05",
+      "revision_id": "revision1",
+      "content_sha256": "87b78628ffdd63348332fc26543fd952d2a2a8cdcd1fd4981f81ab53ecf73447",
+      "start_char": 0,
+      "end_char": 42,
+      "timestamp": 432000,
+      "source_kind": "document",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.5742500930572113,
+      "category_hypothesis": "contacts",
+      "category_scores": {
+        "qol": 0.6136663921335016,
+        "memory": 0.5575762249953844,
+        "contacts": 0.7159479714565778,
+        "work": 0.6239994040221883,
+        "documents": 0.6373724966315666
+      },
+      "heat": 0.5742500930572113,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "c93dfa2c4a79297dd3a0054dd19c24e3fd8afb479ac98f3dbb0347e533944304",
+      "text": "The deployment region is Dhaka.",
+      "record_id": "m09",
+      "revision_id": "revision1",
+      "content_sha256": "51b6803fbda21b265c4a176383fb7662631997d2bed377ba1ef43bceaaf7899f",
+      "start_char": 0,
+      "end_char": 31,
+      "timestamp": 777600,
+      "source_kind": "memory",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.5730983526246549,
+      "category_hypothesis": "work",
+      "category_scores": {
+        "qol": 0.5795462003325622,
+        "memory": 0.5497968304419163,
+        "contacts": 0.6047521679497887,
+        "work": 0.7150977337482591,
+        "documents": 0.5956062578207552
+      },
+      "heat": 0.5730983526246549,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "0b4f946e82a6753d4216a9ed71859aa547b1af9d10c370728616971483fc4951",
+      "text": "The amber folder contains the old gardening notes.",
+      "record_id": "m07",
+      "revision_id": "revision1",
+      "content_sha256": "10bab1ba916786b07b505612aaef291e73962fd0f99756088ac49fc5dde4f86c",
+      "start_char": 0,
+      "end_char": 50,
+      "timestamp": 604800,
+      "source_kind": "memory",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.5472004690862426,
+      "category_hypothesis": "documents",
+      "category_scores": {
+        "qol": 0.552643670962377,
+        "memory": 0.5518200157434683,
+        "contacts": 0.5739964635795444,
+        "work": 0.5717540856588401,
+        "documents": 0.6605592364404361
+      },
+      "heat": 0.5472004690862426,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "b8ed3c8f479f89b953884b9aa17b119b84c939ccdb42953675892d558bed9aba",
+      "text": "The weekly work hours changed from 38 to 32 after the schedule revision.",
+      "record_id": "m11",
+      "revision_id": "revision1",
+      "content_sha256": "40e47a84cd596021de4a2340894bf0a8dbe053de7783e4d9eeab9f9fd25111fa",
+      "start_char": 0,
+      "end_char": 72,
+      "timestamp": 950400,
+      "source_kind": "memory",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.521978598337949,
+      "category_hypothesis": "qol",
+      "category_scores": {
+        "qol": 0.6469562883901618,
+        "memory": 0.4782311452339939,
+        "contacts": 0.5114507451127479,
+        "work": 0.5837219048475881,
+        "documents": 0.5536736447993795
+      },
+      "heat": 0.521978598337949,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "ec9c298d2f881c7f07a993383427ab5beeb9a34f24207d278cef68b67af4e0d8",
+      "text": "I went fishing with my father on Saturday.",
+      "record_id": "m08",
+      "revision_id": "revision1",
+      "content_sha256": "d171c6efcb3762d3e1ded9c531a4713b410cd146d1cec5c213f41c92c83ffde1",
+      "start_char": 0,
+      "end_char": 42,
+      "timestamp": 691200,
+      "source_kind": "memory",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.5094281030835149,
+      "category_hypothesis": "memory",
+      "category_scores": {
+        "qol": 0.5519819578369832,
+        "memory": 0.6218373147539571,
+        "contacts": 0.5263921804801053,
+        "work": 0.5811657677094229,
+        "documents": 0.5280619666682026
+      },
+      "heat": 0.5094281030835149,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "f7de9b49041a7453cd9adf7f02a80d25afdbb38189977010c532ca7ab271a1ae",
+      "text": "The budget for the equipment is 2400 taka.",
+      "record_id": "m05",
+      "revision_id": "revision1",
+      "content_sha256": "649a40a4109fca80e54bbfa39aa44abcbbff42221f51d8f5566542f661e78032",
+      "start_char": 0,
+      "end_char": 42,
+      "timestamp": 432000,
+      "source_kind": "memory",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.5081939351149667,
+      "category_hypothesis": "documents",
+      "category_scores": {
+        "qol": 0.4951861117560994,
+        "memory": 0.43239258105526057,
+        "contacts": 0.5138420130520647,
+        "work": 0.5362995871081156,
+        "documents": 0.5476219662141526
+      },
+      "heat": 0.5081939351149667,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "281da35b6dcbdbf15a857d4f740a9f4d9e1953393116ac3aa5599adb10add2c8",
+      "text": "The commute takes 45 minutes each way.",
+      "record_id": "m06",
+      "revision_id": "revision1",
+      "content_sha256": "4e37880af01f3826feb6f2a52811fab0b390f34fbb739ab986b3a5893f460eda",
+      "start_char": 0,
+      "end_char": 38,
+      "timestamp": 518400,
+      "source_kind": "memory",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.5059448559587887,
+      "category_hypothesis": "qol",
+      "category_scores": {
+        "qol": 0.6329765161478026,
+        "memory": 0.5027530721618122,
+        "contacts": 0.5084092357775591,
+        "work": 0.5519648586033632,
+        "documents": 0.5091446873688128
+      },
+      "heat": 0.5059448559587887,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "478d85b045afa69854aee6d47f1572954cb29eeb8e6e4a47add6edb7e6c902f9",
+      "text": "The cafeteria offers vegetarian lunches.",
+      "record_id": "d08",
+      "revision_id": "revision1",
+      "content_sha256": "68ef32c39d80d374a31084c0fb610e888a1a6fd9fe193c31b0667f146887f1a8",
+      "start_char": 0,
+      "end_char": 40,
+      "timestamp": 691200,
+      "source_kind": "document",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.5031035106968805,
+      "category_hypothesis": "qol",
+      "category_scores": {
+        "qol": 0.6031280059148673,
+        "memory": 0.5514800874532736,
+        "contacts": 0.5848558358222669,
+        "work": 0.5979020060458686,
+        "documents": 0.5846302225802891
+      },
+      "heat": 0.5031035106968805,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "b461dd10205ec66787afdeb4068b84bf7b21cecc1337498d278984140396e87a",
+      "text": "I worked 46 hours last week and wanted to work 38 hours.",
+      "record_id": "m04",
+      "revision_id": "revision1",
+      "content_sha256": "00a58cc7cffc26a2288c66b3be8ee83b225ddc3bba1305029dd811d9dc10c9cb",
+      "start_char": 0,
+      "end_char": 56,
+      "timestamp": 345600,
+      "source_kind": "memory",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.4993901374894418,
+      "category_hypothesis": "qol",
+      "category_scores": {
+        "qol": 0.6502991060008432,
+        "memory": 0.4936358587622852,
+        "contacts": 0.516335017943538,
+        "work": 0.5735821754886086,
+        "documents": 0.548923517676395
+      },
+      "heat": 0.4993901374894418,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "4ef18f67feb357426cfd42e0ac1a7fe0a77f67170b85f6a440b7e0ecad79f421",
+      "text": "The garden irrigation timer runs every Tuesday.",
+      "record_id": "d07",
+      "revision_id": "revision1",
+      "content_sha256": "01765dad5d9f09b1010ff997e7a6121202272ca4333d2a9da5e1bf1b4742fdd9",
+      "start_char": 0,
+      "end_char": 47,
+      "timestamp": 604800,
+      "source_kind": "document",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.4914884469114848,
+      "category_hypothesis": "work",
+      "category_scores": {
+        "qol": 0.5014180494713435,
+        "memory": 0.4418441913523422,
+        "contacts": 0.45910578317827866,
+        "work": 0.551879770363778,
+        "documents": 0.50455623547041
+      },
+      "heat": 0.4914884469114848,
+      "tier_recommendation": "mild"
+    },
+    {
+      "id": "02639430e807c62e137ee1da490b89934960a1fa5b7814c6996b64ce5ccf9f44",
+      "text": "The equipment warranty lasts two years.",
+      "record_id": "d03",
+      "revision_id": "revision1",
+      "content_sha256": "a42a6998e1c1ba14aa2d653350b0af53d210b7d29a7d8cfb8db5efcda1635077",
+      "start_char": 0,
+      "end_char": 39,
+      "timestamp": 259200,
+      "source_kind": "document",
+      "conflict_key": "",
+      "claim_value": "",
+      "relevance": 0.4870070374694146,
+      "category_hypothesis": "documents",
+      "category_scores": {
+        "qol": 0.5316845832640461,
+        "memory": 0.48646779259902984,
+        "contacts": 0.49066336336588207,
+        "work": 0.4995884025820006,
+        "documents": 0.5513288835660971
+      },
+      "heat": 0.4870070374694146,
+      "tier_recommendation": "mild"
+    }
+  ],
+  "selected_ids": [
+    "a121ed79a6ed46fbf8276c7117976a5fc088d5fd535e7587f449ec1dfbec56f9",
+    "643534f589cb66906343795e8b7dc89add85907640d2b310a6ebb1f486c83b14",
+    "8ed1e155858f126be3d57ab109c480d197d765e7771b70faf5fbe441ccd337fa",
+    "c77143f7b17b07740b77ae7721c63b466b1cb5f18532ba6a055bfdd09e0f19f4",
+    "054528902e494000c3dd498fdb3bd7388ad084f7ec35c7ec7646e4a9a70633fa",
+    "65c21fa51b63809f987ca88145758d21a599b56febf92215d667843e14656799",
+    "5ef50ed9ad5bce9eee88a661b10e6290f91cf887d674b40da79c1a6f4fd0f45a"
+  ],
+  "context_text": "[{\"id\":\"a121ed79a6ed46fbf8276c7117976a5fc088d5fd535e7587f449ec1dfbec56f9\",\"quote\":\"The project delivery date is 12 December.\",\"record_id\":\"m02\",\"revision_id\":\"revision1\"},{\"id\":\"643534f589cb66906343795e8b7dc89add85907640d2b310a6ebb1f486c83b14\",\"quote\":\"The release checklist requires a backup and a rollback test.\",\"record_id\":\"d01\",\"revision_id\":\"revision1\"},{\"id\":\"8ed1e155858f126be3d57ab109c480d197d765e7771b70faf5fbe441ccd337fa\",\"quote\":\"Mira is the project contact and her email is mira@example.invalid.\",\"record_id\":\"m03\",\"revision_id\":\"revision1\"},{\"id\":\"c77143f7b17b07740b77ae7721c63b466b1cb5f18532ba6a055bfdd09e0f19f4\",\"quote\":\"The build process uses a Python virtual environment and pinned dependency versions.\",\"record_id\":\"d06\",\"revision_id\":\"revision1\"},{\"id\":\"054528902e494000c3dd498fdb3bd7388ad084f7ec35c7ec7646e4a9a70633fa\",\"quote\":\"The preferred contact channel is email rather than phone calls.\",\"record_id\":\"m10\",\"revision_id\":\"revision1\"},{\"id\":\"65c21fa51b63809f987ca88145758d21a599b56febf92215d667843e14656799\",\"quote\":\"The laboratory opens at 09:00 and closes at 17:00.\",\"record_id\":\"d02\",\"revision_id\":\"revision1\"},{\"id\":\"5ef50ed9ad5bce9eee88a661b10e6290f91cf887d674b40da79c1a6f4fd0f45a\",\"quote\":\"The training guide recommends asking for permission before recording audio.\",\"record_id\":\"d04\",\"revision_id\":\"revision1\"}]",
+  "context_bytes": 1342,
+  "review_reasons": [],
+  "retrieval_gate_passed": true,
+  "semantic_margin": 0.05875965617611967,
+  "topic_observations": [
+    {
+      "utc_day": 1,
+      "category_hypothesis": "documents",
+      "span_count": 1
+    },
+    {
+      "utc_day": 1,
+      "category_hypothesis": "qol",
+      "span_count": 1
+    },
+    {
+      "utc_day": 2,
+      "category_hypothesis": "work",
+      "span_count": 2
+    },
+    {
+      "utc_day": 3,
+      "category_hypothesis": "contacts",
+      "span_count": 1
+    },
+    {
+      "utc_day": 3,
+      "category_hypothesis": "documents",
+      "span_count": 1
+    },
+    {
+      "utc_day": 4,
+      "category_hypothesis": "documents",
+      "span_count": 1
+    },
+    {
+      "utc_day": 4,
+      "category_hypothesis": "qol",
+      "span_count": 1
+    },
+    {
+      "utc_day": 5,
+      "category_hypothesis": "contacts",
+      "span_count": 1
+    },
+    {
+      "utc_day": 5,
+      "category_hypothesis": "documents",
+      "span_count": 1
+    },
+    {
+      "utc_day": 6,
+      "category_hypothesis": "documents",
+      "span_count": 1
+    },
+    {
+      "utc_day": 6,
+      "category_hypothesis": "qol",
+      "span_count": 1
+    },
+    {
+      "utc_day": 7,
+      "category_hypothesis": "documents",
+      "span_count": 1
+    },
+    {
+      "utc_day": 7,
+      "category_hypothesis": "work",
+      "span_count": 1
+    },
+    {
+      "utc_day": 8,
+      "category_hypothesis": "memory",
+      "span_count": 1
+    },
+    {
+      "utc_day": 8,
+      "category_hypothesis": "qol",
+      "span_count": 1
+    },
+    {
+      "utc_day": 9,
+      "category_hypothesis": "work",
+      "span_count": 1
+    },
+    {
+      "utc_day": 10,
+      "category_hypothesis": "contacts",
+      "span_count": 1
+    },
+    {
+      "utc_day": 11,
+      "category_hypothesis": "qol",
+      "span_count": 1
+    },
+    {
+      "utc_day": 12,
+      "category_hypothesis": "qol",
+      "span_count": 1
+    }
+  ],
+  "trend_status": "counts_of_admitted_span_hypotheses_not_emotional_or_person_trends",
+  "learning_step": "review_citations_conflicts_alternatives_and_falsification_before_CAL",
+  "ethics_step": "contacts_and_QOL_are_source_attributions_not_permission_or_person_judgment",
+  "heat_is_confidence": false,
+  "physical_tier_move": false,
+  "fact_promotion": false,
+  "authorization_granted": false,
+  "persisted": false,
+  "production_admission": false
+}

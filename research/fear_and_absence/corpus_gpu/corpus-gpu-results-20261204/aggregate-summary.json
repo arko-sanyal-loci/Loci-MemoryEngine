@@ -1,0 +1,100 @@
+{
+  "recorded_at_utc": "2026-12-04T12:34:29.620961+00:00",
+  "kind": "local corpus embedding and lexical diagnostic; not behavioral accuracy",
+  "source_sha256": "c1cdca4ba49fe29d5cf3d43c1ef8b40f9d4518268ff901ac79b0a313d22645b6",
+  "harness_sha256": "e25a7ccf007b6d3897e5bb63d8c859202e48f89b57f623f9a491a128c18b7e8e",
+  "worker_sha256": "7394e4f789392589c9357e8cfd525c36fbe110eb8067f13c5a58f06c00b48d3c",
+  "model": "nomic-embed-text:v1.5",
+  "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "lane": "nvidia",
+  "gpu": "NVIDIA RTX5060Ti PCI06:00.0",
+  "coverage": {
+    "complete_threads": 106,
+    "unavailable_threads": 324,
+    "private_excluded_threads": 2,
+    "other_incomplete_threads": 2,
+    "eligible_messages": 771,
+    "eligible_chunks": 880,
+    "completed_chunks": 880,
+    "nonoverlap_contiguous_verified": true,
+    "source_record_filters": {
+      "records": 2072,
+      "excluded": 315,
+      "nonuser": 981,
+      "empty": 5,
+      "eligible_chunks": 880
+    }
+  },
+  "reported_full_residency_chunks": 880,
+  "dimensions": [
+    768
+  ],
+  "batch_elapsed_seconds": [
+    7.5500853920020745,
+    4.808797769001103,
+    3.712759633999667,
+    3.8032881310064113,
+    1.3580127819950576
+  ],
+  "sum_batch_elapsed_seconds": 21.232943708004314,
+  "embedding_wall_seconds": {
+    "min": 0.005210825998801738,
+    "median": 0.006569176501216134,
+    "p95": 0.010706699002184905,
+    "max": 7.296176522002497,
+    "mean": 0.016714658860308356
+  },
+  "gpu_telemetry": {
+    "samples": 109,
+    "peak_utilization_pct": 18,
+    "peak_vram_mib": 540,
+    "peak_temperature_c": 55
+  },
+  "cpu_chunk_lexical": {
+    "alf": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.27777777777777773,
+      "max": 1.0,
+      "mean": 0.04510974829669142
+    },
+    "ccd": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0925925925925926,
+      "max": 0.8333333333333334,
+      "mean": 0.014913751409917617
+    },
+    "fto": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 1.0,
+      "max": 1.0,
+      "mean": 0.09785353535353536
+    },
+    "dss": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 1.0,
+      "mean": 0.020265151515151514
+    }
+  },
+  "unavailable": [
+    "verified effort/outcomes",
+    "GTR",
+    "DS",
+    "CS",
+    "AS",
+    "PS",
+    "human truth labels",
+    "accuracy/F1/calibration"
+  ],
+  "publication_limits": [
+    "Not all desktop JSON is conversation data.",
+    "Completeness/privacy filters exclude many records.",
+    "Lexical values are chunk-based proxies, not person traits.",
+    "No cloud model API calls, no new model downloads.",
+    "No GPU speedup comparison or held-out accuracy claim."
+  ]
+}

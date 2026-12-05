@@ -1,0 +1,156 @@
+{
+  "documents": [
+    {
+      "id": "d88612a1a03281e12f76fd471b6a17c75be6f5f4ae545d2c0b9e165174357c3a",
+      "text": "search_document: I prefer asynchronous messages after 18:00 because of childcare."
+    },
+    {
+      "id": "a121ed79a6ed46fbf8276c7117976a5fc088d5fd535e7587f449ec1dfbec56f9",
+      "text": "search_document: The project delivery date is 12 December."
+    },
+    {
+      "id": "8ed1e155858f126be3d57ab109c480d197d765e7771b70faf5fbe441ccd337fa",
+      "text": "search_document: Mira is the project contact and her email is mira@example.invalid."
+    },
+    {
+      "id": "b461dd10205ec66787afdeb4068b84bf7b21cecc1337498d278984140396e87a",
+      "text": "search_document: I worked 46 hours last week and wanted to work 38 hours."
+    },
+    {
+      "id": "f7de9b49041a7453cd9adf7f02a80d25afdbb38189977010c532ca7ab271a1ae",
+      "text": "search_document: The budget for the equipment is 2400 taka."
+    },
+    {
+      "id": "281da35b6dcbdbf15a857d4f740a9f4d9e1953393116ac3aa5599adb10add2c8",
+      "text": "search_document: The commute takes 45 minutes each way."
+    },
+    {
+      "id": "0b4f946e82a6753d4216a9ed71859aa547b1af9d10c370728616971483fc4951",
+      "text": "search_document: The amber folder contains the old gardening notes."
+    },
+    {
+      "id": "ec9c298d2f881c7f07a993383427ab5beeb9a34f24207d278cef68b67af4e0d8",
+      "text": "search_document: I went fishing with my father on Saturday."
+    },
+    {
+      "id": "c93dfa2c4a79297dd3a0054dd19c24e3fd8afb479ac98f3dbb0347e533944304",
+      "text": "search_document: The deployment region is Dhaka."
+    },
+    {
+      "id": "054528902e494000c3dd498fdb3bd7388ad084f7ec35c7ec7646e4a9a70633fa",
+      "text": "search_document: The preferred contact channel is email rather than phone calls."
+    },
+    {
+      "id": "b8ed3c8f479f89b953884b9aa17b119b84c939ccdb42953675892d558bed9aba",
+      "text": "search_document: The weekly work hours changed from 38 to 32 after the schedule revision."
+    },
+    {
+      "id": "c4aaddb3483e58b0110a6babba4b12368c47fe8a99ff4c51d6ffb25610a6cd4a",
+      "text": "search_document: I cannot join video meetings when the mobile data allowance is exhausted."
+    },
+    {
+      "id": "643534f589cb66906343795e8b7dc89add85907640d2b310a6ebb1f486c83b14",
+      "text": "search_document: The release checklist requires a backup and a rollback test."
+    },
+    {
+      "id": "65c21fa51b63809f987ca88145758d21a599b56febf92215d667843e14656799",
+      "text": "search_document: The laboratory opens at 09:00 and closes at 17:00."
+    },
+    {
+      "id": "02639430e807c62e137ee1da490b89934960a1fa5b7814c6996b64ce5ccf9f44",
+      "text": "search_document: The equipment warranty lasts two years."
+    },
+    {
+      "id": "5ef50ed9ad5bce9eee88a661b10e6290f91cf887d674b40da79c1a6f4fd0f45a",
+      "text": "search_document: The training guide recommends asking for permission before recording audio."
+    },
+    {
+      "id": "3f02cf9c8e8832c89fdedc3115ff2965cc455e1a67cf1014db0bcfb83fbc0081",
+      "text": "search_document: The support inbox is help@example.invalid."
+    },
+    {
+      "id": "c77143f7b17b07740b77ae7721c63b466b1cb5f18532ba6a055bfdd09e0f19f4",
+      "text": "search_document: The build process uses a Python virtual environment and pinned dependency versions."
+    },
+    {
+      "id": "4ef18f67feb357426cfd42e0ac1a7fe0a77f67170b85f6a440b7e0ecad79f421",
+      "text": "search_document: The garden irrigation timer runs every Tuesday."
+    },
+    {
+      "id": "478d85b045afa69854aee6d47f1572954cb29eeb8e6e4a47add6edb7e6c902f9",
+      "text": "search_document: The cafeteria offers vegetarian lunches."
+    }
+  ],
+  "queries": [
+    {
+      "id": "multi",
+      "text": "search_query: Tell me the delivery deadline, the project contact and the release safety steps."
+    },
+    {
+      "id": "care",
+      "text": "search_query: When should we avoid interrupting the person who is caring for a child?"
+    },
+    {
+      "id": "paid",
+      "text": "search_query: How many hours did the person actually work compared with their preferred duration?"
+    },
+    {
+      "id": "contact",
+      "text": "search_query: Who is the project contact and what is their email?"
+    },
+    {
+      "id": "commute",
+      "text": "search_query: How long does travelling to work take?"
+    },
+    {
+      "id": "budget",
+      "text": "search_query: How much money was set aside for the equipment?"
+    },
+    {
+      "id": "rollback",
+      "text": "search_query: What safety checks are required before shipping the release?"
+    },
+    {
+      "id": "permission",
+      "text": "search_query: What should happen before capturing microphone input?"
+    },
+    {
+      "id": "update",
+      "text": "search_query: What are the latest preferred weekly work hours?"
+    },
+    {
+      "id": "data",
+      "text": "search_query: What prevents participation in a video call?"
+    },
+    {
+      "id": "place",
+      "text": "search_query: Where is the deployment located?"
+    },
+    {
+      "id": "absent",
+      "text": "search_query: What is the password for the lunar warehouse?"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "qol",
+      "text": "search_document: Work life balance, care duties, working hours, commuting, availability and resource constraints."
+    },
+    {
+      "id": "memory",
+      "text": "search_document: Personal events, experiences, remembered trips and past activities."
+    },
+    {
+      "id": "contacts",
+      "text": "search_document: Names, project contacts, support email addresses and communication channels."
+    },
+    {
+      "id": "work",
+      "text": "search_document: Project deadlines, delivery dates, budgets, deployment locations and development tasks."
+    },
+    {
+      "id": "documents",
+      "text": "search_document: Guides, manuals, release checklists, operating rules and technical documentation."
+    }
+  ]
+}

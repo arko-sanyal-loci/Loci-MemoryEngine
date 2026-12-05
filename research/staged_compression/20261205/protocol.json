@@ -1,0 +1,27 @@
+{
+  "base_commit": "979900163ae576f5beb73712b2790660e2afda21",
+  "base_tau": 100,
+  "counter": "UTF8 bytes unless operator real tokenizer provided; fixture runs no model tokenizer",
+  "fact_budgets": [
+    5,
+    6,
+    7
+  ],
+  "fallback": "block",
+  "fixture_sha256": "829cb642c0e2ca89c442d67f944990448538026a10153b6f6947eab11e4d0bfb",
+  "format": "loci.staged-compression-protocol.v1",
+  "heat_tau_multipliers": [
+    0.5,
+    1,
+    2
+  ],
+  "input_stage": "typed source facts + protected complete instructions/scope-consent labels/source registry",
+  "intra_stage": "public task_checkpoint_v1 only, never hidden reasoning traces",
+  "max_units": 20000,
+  "output_stage": "lossless JSON-value whitespace compaction; prose unchanged",
+  "production_admission": false,
+  "proxy": "Research sidecar only; defaultdisabled/unmounted; fresh operator binder prepare/dispatch/release. Existing shared API key is not per-user auth.",
+  "selection": "required-dependency closure first; optional semantic relevance primary; coverage/diversity and heat only exact relevance tie; timestamp provenance tie; no fact rewriting",
+  "split_note": "Two development/two author-reserved synthetic cases authored together, exposed engineering fixtures, not independent/blinded heldout or generalization proof. No optimal variant chosen from this grid.",
+  "staging_at": 200
+}

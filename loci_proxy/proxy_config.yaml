@@ -10,21 +10,30 @@ ipex_url: "http://localhost:8001"
 
 # ── Authentication ───────────────────────────────────────────────────────────
 # All agents must send:  Authorization: Bearer <api_key>
-# Leave empty to disable auth (LAN only — never expose to internet without a key).
+# Set LOCI_API_KEY in the process environment (takes precedence over this file).
+# An empty key fails closed: inference endpoints return 503, including on LAN.
 api_key: "CHANGE_ME_BEFORE_RUNNING"
 
 # ── Model routing ────────────────────────────────────────────────────────────
 # Maps model name → backend ("ollama" or "ipex").
 # Any model not listed here falls back to "ollama".
 model_routes:
-  # --- RTX 5060 Ti (Ollama / CUDA) ---
+  # --- RTX 5060 Ti (Ollama / CUDA) — Grades 1–4: qwen2.5-coder:14b ---
   "qwen2.5-coder:14b":          ollama
   "qwen2.5-coder:14b-q4_k_m":   ollama
   "nomic-embed-text":            ollama
   "llama3.2:3b":                 ollama
   "phi4:14b":                    ollama
 
-  # --- Arc Pro B70 (IPEX-LLM / XPU) ---
+  # --- RTX 5060 Ti (Ollama / CUDA) — Grades 5–7: codestral:22b --------
+  # Mistral's dedicated coding model; 22B Q4_K_M ≈ 12.4 GB VRAM.
+  # Leaves ~3.5 GB for KV + staging (1–2 parallel slots at 32k context).
+  # Throughput: ~22–28 tok/s on 5060 Ti (448 GB/s GDDR7).
+  # Pull: ollama pull codestral:22b-q4_k_m
+  "codestral:22b":               ollama
+  "codestral:22b-q4_k_m":        ollama
+
+  # --- Intel Arc Pro B70 (IPEX-LLM / XPU) — Grades 8–10: qwen2.5:32b ---
   "qwen2.5-coder:32b":          ipex
   "qwen2.5-coder:32b-q4_k_m":   ipex
   "deepseek-coder-v2:16b":       ipex

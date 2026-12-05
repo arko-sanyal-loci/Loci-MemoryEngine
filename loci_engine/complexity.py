@@ -14,14 +14,15 @@ can:
   - Predict next-step complexity from the blueprint (Arko's ±1 observation:
     chunks in the same step_type cluster tightly, so one sample calibrates the rest)
 
-GRADING SCALE
--------------
-Grade  Band        Typical content
-1–2    Trivial      Config files, plain JSON, simple data models, constants
-3–4    Simple       CRUD endpoints, single-table queries, boilerplate classes
-5–6    Moderate     Auth flows, multi-table joins, state machines, form logic
-7–8    Complex      Algorithms, protocol implementations, concurrent systems
-9–10   Intricate    Architecture decisions, security-critical paths, novel design
+GRADING SCALE — 3-Tier Model Fleet (Billo Tech dual-GPU topology)
+----------------------------------------------------------------------
+Grade  Band    Model                 Device                  Typical content
+1–4    Cool    qwen2.5-coder:14b     RTX 5060 Ti (Ollama)    Config, CRUD, boilerplate,
+                                                              simple auth, data models
+5–7    Warm    codestral:22b         RTX 5060 Ti (Ollama)    Auth flows, algorithms,
+                                                              state machines, protocol impls
+8–10   Hot     qwen2.5-coder:32b     Intel Arc B70 (IPEX)    Architecture decisions,
+                                                              security-critical paths, novel
 
 HOW GRADES ARE COMPUTED
 -----------------------
@@ -40,13 +41,13 @@ Two paths, in priority order:
 HEAT MAPPING
 ------------
 Complexity heat mirrors LOCI's thermal model but on a different axis:
-  - Grade 1–2  → heat 0.15 (COLD — trivial, batch many at once)
-  - Grade 3–5  → heat 0.45 (MILD — standard parallel slot)
-  - Grade 6–8  → heat 0.75 (HOT  — dedicated slot, more KV cache)
-  - Grade 9–10 → heat 0.92 (VRAM_MAX — large model, sole slot)
+  - Grades 1–4  → heat 0.20 (COOL — 14B, up to 4 parallel, 5060 Ti)
+  - Grades 5–7  → heat 0.55 (WARM — Codestral:22B, 2 parallel, 5060 Ti)
+  - Grades 8–10 → heat 0.90 (HOT  — 32B Q4, sole slot, Arc B70)
 
 The broker uses this to decide which model and how many parallel peers
-a step gets.
+a step gets. Each tier is a separate Broker instance; never mix model
+weights inside a single Broker (see BrokerFleet dispatch pattern).
 
 USAGE
 -----
@@ -82,26 +83,25 @@ import ast
 import re
 import statistics
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Optional
 
 
 # ── Heat mapping ──────────────────────────────────────────────────────────────
 
 # Maps grade bands to complexity heat values in (0, 1)
+# 3-tier fleet: 14B (cool) → Codestral:22B (warm) → 32B Q4 (hot)
 _GRADE_HEAT = {
-    (1, 2):   0.15,   # COLD  — trivial, batch freely
-    (3, 5):   0.45,   # MILD  — standard slot
-    (6, 8):   0.75,   # HOT   — dedicated slot
-    (9, 10):  0.92,   # MAX   — large model, sole occupant
+    (1, 4):  0.20,   # COOL  — qwen2.5-coder:14b, 5060 Ti, batch freely
+    (5, 7):  0.55,   # WARM  — codestral:22b, 5060 Ti, standard slot
+    (8, 10): 0.90,   # HOT   — qwen2.5-coder:32b, Arc B70, sole slot
 }
 
 # Maps grade bands to model tier labels
 _GRADE_TIER = {
-    (1, 2):   "small",    # 7B or smaller; maximize parallelism
-    (3, 5):   "medium",   # 14B; standard slot
-    (6, 8):   "large",    # 32B Q4 (~20 GB)
-    (9, 10):  "max",      # 32B Q4 sole slot + extra KV budget
+    (1, 4):  "small",    # qwen2.5-coder:14b  → RTX 5060 Ti (Ollama :11434)
+    (5, 7):  "medium",   # codestral:22b       → RTX 5060 Ti (Ollama :11434)
+    (8, 10): "large",    # qwen2.5-coder:32b   → Intel Arc B70 (IPEX-LLM :11435)
 }
 
 
@@ -342,18 +342,27 @@ class ComplexityGrader:
         """
         Suggested maximum parallel peers for a step of this grade.
         Low complexity → pack many; high complexity → one or two.
+
+        Estimates based on Billo Tech dual-GPU topology:
+          small  (14B, 5060 Ti 16 GB):  4 slots × 1.5 GB KV ≈ 15 GB total
+          medium (22B, 5060 Ti 16 GB):  2 slots × 1.5 GB KV ≈ 15.4 GB total
+          large  (32B, Arc B70 32 GB):  1 slot  × 6.0 GB KV ≈ 25 GB total
+        Actual admission is VRAM-gated per Broker; these are soft caps.
         """
         tier = _GRADE_TIER[_band(grade)]
-        return {"small": 4, "medium": 2, "large": 1, "max": 1}[tier]
+        return {"small": 4, "medium": 2, "large": 1}[tier]
 
     @staticmethod
     def kv_cache_gb(grade: int) -> float:
         """
         Suggested KV cache budget in GB for a step of this grade.
-        Higher grades need longer contexts.
+        Higher grades need longer contexts and more VRAM headroom.
+
+        Conservative defaults for Billo Tech topology — override at Broker
+        init if the actual context window differs.
         """
         tier = _GRADE_TIER[_band(grade)]
-        return {"small": 1.0, "medium": 2.0, "large": 4.0, "max": 8.0}[tier]
+        return {"small": 1.5, "medium": 2.0, "large": 6.0}[tier]
 
     # ── Stats ──────────────────────────────────────────────────────────────────
 

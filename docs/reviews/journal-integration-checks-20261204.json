@@ -1,0 +1,33 @@
+[
+  {
+    "check": "deployment-tests",
+    "exit_code": 0,
+    "test_summary": [
+      "Ran 60 tests in 0.030s"
+    ]
+  },
+  {
+    "check": "deployment-evaluation",
+    "exit_code": 0,
+    "test_summary": [
+      "Ran 17 tests in 0.047s"
+    ]
+  },
+  {
+    "check": "corpus-worker-mocks",
+    "exit_code": 0,
+    "test_summary": [
+      "Ran 4 tests in 0.117s"
+    ]
+  },
+  {
+    "check": "sealed-hashes",
+    "exit_code": 0,
+    "test_summary": []
+  },
+  {
+    "check": "sealed-benchmark",
+    "passed": 5,
+    "total": 5
+  }
+]

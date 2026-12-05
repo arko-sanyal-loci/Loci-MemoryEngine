@@ -58,7 +58,7 @@ class AccessPolicy:
 
 
 class TenantAccess:
-    """Wrap only get/put/history of the authenticated principal's own store.
+    """Wrap get/get_record/put/history of the authenticated principal's own store.
 
     No caller-selected owner, wildcard grants, role/admin shortcut, migration,
     embedding, export or grant-writing API. Personal grants must represent real
@@ -116,6 +116,15 @@ class TenantAccess:
 
     def get(self, credential, workspace, scope, record_id, *, expected_identity=None):
         return self._bound_store(credential,workspace,scope,'get',expected_identity).get(record_id,personal_consent=scope=='personal')
+
+    def get_record(self, credential, workspace, scope, record_id, *, expected_identity=None, existing_only=False):
+        """Current revision metadata uses the exact get grant, never history.
+
+        Trusted existing_only mode refuses store creation; it adds no authority.
+        """
+        if type(existing_only) is not bool:
+            raise AccessDenied('explicit existing-only mode required')
+        return self._bound_store(credential,workspace,scope,'get',expected_identity).get_record(record_id,personal_consent=scope=='personal',existing_only=existing_only)
 
     def history(self, credential, workspace, scope, record_id, *, expected_identity=None):
         return self._bound_store(credential,workspace,scope,'history',expected_identity).history(record_id,personal_consent=scope=='personal')

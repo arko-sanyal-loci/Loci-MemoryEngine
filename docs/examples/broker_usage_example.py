@@ -1,5 +1,8 @@
 """
-How to wire the Broker into your existing LOCI + Forge setup.
+Historical Sonnet design example, retained for source provenance; not executable
+runtime guidance. LociCore is not the current canonical API. Ambient memory and
+speculative dispatch below are rejected by current broker guards; 48GB does not
+represent one allocatable workstation device. See the dated broker guard review.
 
 One object, one slot table, one VRAM budget.
 No separate process to drift from the model.

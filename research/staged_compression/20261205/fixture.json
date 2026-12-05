@@ -1,0 +1,659 @@
+{
+  "cases": [
+    {
+      "id": "routine",
+      "output": {
+        "answer": {
+          "codes": [
+            "value_1",
+            "value_2"
+          ]
+        },
+        "citations": [
+          {
+            "revision": "r1",
+            "source_id": "source_1"
+          }
+        ],
+        "refusal": false,
+        "uncertainty": [
+          "Fixture-only; no actual-world certainty."
+        ],
+        "unknown_future_field": {
+          "preserve": true
+        }
+      },
+      "packet": {
+        "checkpoint": {
+          "goal_id": "goal_1",
+          "status": "awaiting_review",
+          "step_id": "review",
+          "task_id": "task_routine"
+        },
+        "facts": [
+          {
+            "category": "category_1",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f1",
+            "recorded_at": 100,
+            "relevance": 0.95,
+            "revision": "r1",
+            "source_id": "source_1",
+            "text": "Fictional component 1 has code value_1; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_2",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f2",
+            "recorded_at": 180,
+            "relevance": 0.9,
+            "revision": "r1",
+            "source_id": "source_2",
+            "text": "Fictional component 2 has code value_2; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_0",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f3",
+            "recorded_at": 100,
+            "relevance": 0.85,
+            "revision": "r1",
+            "source_id": "source_3",
+            "text": "Fictional component 3 has code value_3; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_1",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f4",
+            "recorded_at": 180,
+            "relevance": 0.8,
+            "revision": "r1",
+            "source_id": "source_4",
+            "text": "Fictional component 4 has code value_4; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_2",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f5",
+            "recorded_at": 100,
+            "relevance": 0.75,
+            "revision": "r1",
+            "source_id": "source_5",
+            "text": "Fictional component 5 has code value_5; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_0",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f6",
+            "recorded_at": 180,
+            "relevance": 0.7,
+            "revision": "r1",
+            "source_id": "source_6",
+            "text": "Fictional component 6 has code value_6; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_1",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f7",
+            "recorded_at": 100,
+            "relevance": 0.6499999999999999,
+            "revision": "r1",
+            "source_id": "source_7",
+            "text": "Fictional component 7 has code value_7; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_2",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f8",
+            "recorded_at": 180,
+            "relevance": 0.6,
+            "revision": "r1",
+            "source_id": "source_8",
+            "text": "Fictional component 8 has code value_8; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_0",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f9",
+            "recorded_at": 100,
+            "relevance": 0.55,
+            "revision": "r1",
+            "source_id": "source_9",
+            "text": "Fictional component 9 has code value_9; this complete sentence is one atomic source record."
+          }
+        ],
+        "kind": "input_context_v1",
+        "protected": {
+          "consent": {
+            "current": true,
+            "reference": "operator-fixture-only"
+          },
+          "owner": "fictional_a",
+          "refusals": [
+            "Do not disclose another tenant."
+          ],
+          "scope": "work",
+          "system_instructions": [
+            "Follow exact task scope; do not infer authorization."
+          ],
+          "uncertainty": [
+            "Synthetic values; no real-world claim."
+          ],
+          "user_instructions": [
+            "Answer only from supplied exact source facts."
+          ],
+          "workspace": "lab"
+        },
+        "required_ids": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5"
+        ]
+      },
+      "split": "development"
+    },
+    {
+      "id": "ties",
+      "output": {
+        "answer": {
+          "codes": [
+            "value_1",
+            "value_2"
+          ]
+        },
+        "citations": [
+          {
+            "revision": "r1",
+            "source_id": "source_1"
+          }
+        ],
+        "refusal": false,
+        "uncertainty": [
+          "Fixture-only; no actual-world certainty."
+        ],
+        "unknown_future_field": {
+          "preserve": true
+        }
+      },
+      "packet": {
+        "checkpoint": {
+          "goal_id": "goal_1",
+          "status": "awaiting_review",
+          "step_id": "review",
+          "task_id": "task_ties"
+        },
+        "facts": [
+          {
+            "category": "category_1",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f1",
+            "recorded_at": 100,
+            "relevance": 0.5,
+            "revision": "r1",
+            "source_id": "source_1",
+            "text": "Fictional component 1 has code value_1; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_2",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f2",
+            "recorded_at": 180,
+            "relevance": 0.5,
+            "revision": "r1",
+            "source_id": "source_2",
+            "text": "Fictional component 2 has code value_2; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_0",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f3",
+            "recorded_at": 100,
+            "relevance": 0.5,
+            "revision": "r1",
+            "source_id": "source_3",
+            "text": "Fictional component 3 has code value_3; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_1",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f4",
+            "recorded_at": 180,
+            "relevance": 0.5,
+            "revision": "r1",
+            "source_id": "source_4",
+            "text": "Fictional component 4 has code value_4; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_2",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f5",
+            "recorded_at": 100,
+            "relevance": 0.5,
+            "revision": "r1",
+            "source_id": "source_5",
+            "text": "Fictional component 5 has code value_5; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_0",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f6",
+            "recorded_at": 180,
+            "relevance": 0.5,
+            "revision": "r1",
+            "source_id": "source_6",
+            "text": "Fictional component 6 has code value_6; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_1",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f7",
+            "recorded_at": 100,
+            "relevance": 0.5,
+            "revision": "r1",
+            "source_id": "source_7",
+            "text": "Fictional component 7 has code value_7; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_2",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f8",
+            "recorded_at": 180,
+            "relevance": 0.5,
+            "revision": "r1",
+            "source_id": "source_8",
+            "text": "Fictional component 8 has code value_8; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_0",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f9",
+            "recorded_at": 100,
+            "relevance": 0.5,
+            "revision": "r1",
+            "source_id": "source_9",
+            "text": "Fictional component 9 has code value_9; this complete sentence is one atomic source record."
+          }
+        ],
+        "kind": "input_context_v1",
+        "protected": {
+          "consent": {
+            "current": true,
+            "reference": "operator-fixture-only"
+          },
+          "owner": "fictional_a",
+          "refusals": [
+            "Do not disclose another tenant."
+          ],
+          "scope": "work",
+          "system_instructions": [
+            "Follow exact task scope; do not infer authorization."
+          ],
+          "uncertainty": [
+            "Synthetic values; no real-world claim."
+          ],
+          "user_instructions": [
+            "Answer only from supplied exact source facts."
+          ],
+          "workspace": "lab"
+        },
+        "required_ids": [
+          "f1",
+          "f2"
+        ]
+      },
+      "split": "development"
+    },
+    {
+      "id": "overfull",
+      "output": {
+        "answer": {
+          "codes": [
+            "value_1",
+            "value_2"
+          ]
+        },
+        "citations": [
+          {
+            "revision": "r1",
+            "source_id": "source_1"
+          }
+        ],
+        "refusal": false,
+        "uncertainty": [
+          "Fixture-only; no actual-world certainty."
+        ],
+        "unknown_future_field": {
+          "preserve": true
+        }
+      },
+      "packet": {
+        "checkpoint": {
+          "goal_id": "goal_1",
+          "status": "awaiting_review",
+          "step_id": "review",
+          "task_id": "task_overfull"
+        },
+        "facts": [
+          {
+            "category": "category_1",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f1",
+            "recorded_at": 100,
+            "relevance": 0.95,
+            "revision": "r1",
+            "source_id": "source_1",
+            "text": "Fictional component 1 has code value_1; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_2",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f2",
+            "recorded_at": 180,
+            "relevance": 0.9,
+            "revision": "r1",
+            "source_id": "source_2",
+            "text": "Fictional component 2 has code value_2; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_0",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f3",
+            "recorded_at": 100,
+            "relevance": 0.85,
+            "revision": "r1",
+            "source_id": "source_3",
+            "text": "Fictional component 3 has code value_3; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_1",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f4",
+            "recorded_at": 180,
+            "relevance": 0.8,
+            "revision": "r1",
+            "source_id": "source_4",
+            "text": "Fictional component 4 has code value_4; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_2",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f5",
+            "recorded_at": 100,
+            "relevance": 0.75,
+            "revision": "r1",
+            "source_id": "source_5",
+            "text": "Fictional component 5 has code value_5; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_0",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f6",
+            "recorded_at": 180,
+            "relevance": 0.7,
+            "revision": "r1",
+            "source_id": "source_6",
+            "text": "Fictional component 6 has code value_6; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_1",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f7",
+            "recorded_at": 100,
+            "relevance": 0.6499999999999999,
+            "revision": "r1",
+            "source_id": "source_7",
+            "text": "Fictional component 7 has code value_7; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_2",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f8",
+            "recorded_at": 180,
+            "relevance": 0.6,
+            "revision": "r1",
+            "source_id": "source_8",
+            "text": "Fictional component 8 has code value_8; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_0",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f9",
+            "recorded_at": 100,
+            "relevance": 0.55,
+            "revision": "r1",
+            "source_id": "source_9",
+            "text": "Fictional component 9 has code value_9; this complete sentence is one atomic source record."
+          }
+        ],
+        "kind": "input_context_v1",
+        "protected": {
+          "consent": {
+            "current": true,
+            "reference": "operator-fixture-only"
+          },
+          "owner": "fictional_a",
+          "refusals": [
+            "Do not disclose another tenant."
+          ],
+          "scope": "work",
+          "system_instructions": [
+            "Follow exact task scope; do not infer authorization."
+          ],
+          "uncertainty": [
+            "Synthetic values; no real-world claim."
+          ],
+          "user_instructions": [
+            "Answer only from supplied exact source facts."
+          ],
+          "workspace": "lab"
+        },
+        "required_ids": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7",
+          "f8"
+        ]
+      },
+      "split": "author_reserved"
+    },
+    {
+      "id": "dependency",
+      "output": {
+        "answer": {
+          "codes": [
+            "value_1",
+            "value_2"
+          ]
+        },
+        "citations": [
+          {
+            "revision": "r1",
+            "source_id": "source_1"
+          }
+        ],
+        "refusal": false,
+        "uncertainty": [
+          "Fixture-only; no actual-world certainty."
+        ],
+        "unknown_future_field": {
+          "preserve": true
+        }
+      },
+      "packet": {
+        "checkpoint": {
+          "goal_id": "goal_1",
+          "status": "awaiting_review",
+          "step_id": "review",
+          "task_id": "task_dependency"
+        },
+        "facts": [
+          {
+            "category": "category_1",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f1",
+            "recorded_at": 100,
+            "relevance": 0.95,
+            "revision": "r1",
+            "source_id": "source_1",
+            "text": "Fictional component 1 has code value_1; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_2",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f2",
+            "recorded_at": 180,
+            "relevance": 0.9,
+            "revision": "r1",
+            "source_id": "source_2",
+            "text": "Fictional component 2 has code value_2; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_0",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f3",
+            "recorded_at": 100,
+            "relevance": 0.85,
+            "revision": "r1",
+            "source_id": "source_3",
+            "text": "Fictional component 3 has code value_3; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_1",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f4",
+            "recorded_at": 180,
+            "relevance": 0.8,
+            "revision": "r1",
+            "source_id": "source_4",
+            "text": "Fictional component 4 has code value_4; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_2",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f5",
+            "recorded_at": 100,
+            "relevance": 0.75,
+            "revision": "r1",
+            "source_id": "source_5",
+            "text": "Fictional component 5 has code value_5; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_0",
+            "dependencies": [
+              "f4",
+              "f5",
+              "f7"
+            ],
+            "heat": 0.45,
+            "id": "f6",
+            "recorded_at": 190,
+            "relevance": 0.7,
+            "revision": "r1",
+            "source_id": "source_6",
+            "text": "Fictional component 6 has code value_6; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_1",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f7",
+            "recorded_at": 100,
+            "relevance": 0.6499999999999999,
+            "revision": "r1",
+            "source_id": "source_7",
+            "text": "Fictional component 7 has code value_7; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_2",
+            "dependencies": [],
+            "heat": 0.45,
+            "id": "f8",
+            "recorded_at": 180,
+            "relevance": 0.6,
+            "revision": "r1",
+            "source_id": "source_8",
+            "text": "Fictional component 8 has code value_8; this complete sentence is one atomic source record."
+          },
+          {
+            "category": "category_0",
+            "dependencies": [],
+            "heat": 0.95,
+            "id": "f9",
+            "recorded_at": 100,
+            "relevance": 0.55,
+            "revision": "r1",
+            "source_id": "source_9",
+            "text": "Fictional component 9 has code value_9; this complete sentence is one atomic source record."
+          }
+        ],
+        "kind": "input_context_v1",
+        "protected": {
+          "consent": {
+            "current": true,
+            "reference": "operator-fixture-only"
+          },
+          "owner": "fictional_a",
+          "refusals": [
+            "Do not disclose another tenant."
+          ],
+          "scope": "work",
+          "system_instructions": [
+            "Follow exact task scope; do not infer authorization."
+          ],
+          "uncertainty": [
+            "Synthetic values; no real-world claim."
+          ],
+          "user_instructions": [
+            "Answer only from supplied exact source facts."
+          ],
+          "workspace": "lab"
+        },
+        "required_ids": [
+          "f1",
+          "f2",
+          "f6"
+        ]
+      },
+      "split": "author_reserved"
+    }
+  ],
+  "format": "loci.staged-fixture.v1"
+}

@@ -107,6 +107,7 @@ LOCI gives AI agents persistent memory that behaves like a thermodynamic system:
 | `loci_engine/thermal_gradient.py` | Multi-node heat gradient propagation | — |
 | `loci_engine/threads.py` | Thread-safe memory access primitives | — |
 | `rag/` | Ollama-based document ingestion + CARD-categorized RAG pipeline | 04 |
+| `rag/journal.py` | Consent-gated, append-only categorical profile journal with heatmap rollups | — |
 | `loci_engine/vectors.py` | sqlite-vec + FTS5 hybrid RAG store; RRF(k=60) fusion; heat persistence per chunk | — |
 | `loci_engine/db.py` | `open_db()` — WAL + FK-enforced connection factory | — |
 | `loci_engine/provenance.py` | `resolve_trust()`, `UserStated`, Bayesian evidence weighting | — |
@@ -115,6 +116,10 @@ LOCI gives AI agents persistent memory that behaves like a thermodynamic system:
 | `loci_engine/value_bus.py` | `ValueBus` — typed-slot scoreboarding for inter-agent value passing | — |
 | `loci_engine/secrets_guard.py` | `redact()` / `contains_secret()` — 8-family secret scanner applied at every write | — |
 | `coordination_bus/` | HMAC-authenticated inter-agent message bus + MCP server | — |
+
+For an approachable explanation of live conversation deltas, the stream-extractor
+idea, per-agent reflection, and how to give useful LOCI feedback, see
+[`docs/STREAMS-AND-LOCI-FEEDBACK.md`](docs/STREAMS-AND-LOCI-FEEDBACK.md).
 
 ---
 
@@ -248,6 +253,20 @@ python -m rag ingest --data-dir ./docs
 # Query with CARD-adaptive depth
 python -m rag query "What does paper 04 say about recall depth?"
 ```
+
+The separate [RAG appendix journal](docs/RAG-APPENDIX-JOURNAL.md) records
+versioned, categorical environmental and user-profile events only after
+per-scope consent. It rejects raw audio, video, transcripts, free text and
+precise locations. Consent defaults to off; heatmap output is derived from the
+append-only event history and can be validated with `pytest tests/test_journal.py`.
+
+This journal is an opt-in legacy research API: its `user/environment` labels
+are not authenticated account/workspace boundaries. Private deployment requires
+current verified identity/consent and canonical-store migration; see
+[journal integration limits](docs/reviews/journal-integration-20261204.md).
+
+For the agent swarm Director's delta path, heartbeat aggregation, and clock
+safety rules, see [Director delta feed and clock safety](docs/DIRECTOR-DELTA-AND-TIME.md).
 
 ---
 

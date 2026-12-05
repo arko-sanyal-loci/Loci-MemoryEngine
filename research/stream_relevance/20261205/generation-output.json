@@ -1,0 +1,28 @@
+{
+  "input_sha256": "cb46fe9bdba119bffa1ee972b594a05101cd8afac4b5c95b84a116619a9c4c96",
+  "scope": "two diagnostic counterfactual responses, not live gate-authorized answers",
+  "status": "completed",
+  "model_digest": "daf0f5720a817732b9c6fc91468dfebc73b03075e620c6983651fcebeb287e16",
+  "jobs": [
+    {
+      "arm": "lexical_fixed",
+      "request_started": true,
+      "retrieval_gate_passed": false,
+      "diagnostic_only": true,
+      "seconds": 2.7484094460014603,
+      "response": "{\n  \"deadline\": \"12 December\",\n  \"contact\": \"mira@example.invalid\",\n  \"safety_steps\": [\"backup\", \"rollback test\"]\n}",
+      "eval_count": 35,
+      "done_reason": "stop"
+    },
+    {
+      "arm": "nomic_adaptive",
+      "request_started": true,
+      "retrieval_gate_passed": true,
+      "diagnostic_only": true,
+      "seconds": 0.8570454370019434,
+      "response": "{\n  \"deadline\": \"12 December\",\n  \"contact\": {\n    \"name\": \"Mira\",\n    \"email\": \"mira@example.invalid\"\n  },\n  \"safety_steps\": [\n    \"Backup\",\n    \"Rollback test\"\n  ]\n}",
+      "eval_count": 56,
+      "done_reason": "stop"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "format": "loci.public-S-payload-structure.v1",
+  "dataset_revision": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
+  "payload_bytes": 277383467,
+  "payload_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "scope": "structural/aggregate audit only; no source/question/answer text, inference, retrieval score or private user data",
+  "transfer": {
+    "initial_status": "failed",
+    "initial_bytes": 189792256,
+    "initial_seconds": 180.88,
+    "range_status": "verified",
+    "range_new_bytes": 87591211,
+    "range_seconds": 72.664,
+    "complete_hash_verified": true
+  },
+  "strict_baseline": {
+    "accepted": 479,
+    "rejected": 21,
+    "duplicate_session_rejections": 13,
+    "nonempty_or_byte_bound_rejections": 8
+  },
+  "duplicate_diagnostics": {
+    "affected_cases": 13,
+    "counts": {
+      "same_content_different_date": 13,
+      "duplicate_groups": 13,
+      "extra_occurrences": 13,
+      "groups_marked_as_evidence": 0,
+      "groups_with_different_answer_flags": 0
+    }
+  },
+  "text_diagnostics": {
+    "affected_cases": 8,
+    "counts": [
+      {
+        "field": "turn_content",
+        "reason": "empty",
+        "occurrences": 12
+      },
+      {
+        "field": "turn_content",
+        "reason": "byte_bound",
+        "occurrences": 1
+      }
+    ]
+  },
+  "occurrence_preparation": {
+    "records": 500,
+    "counts": {
+      "adapter_accepted": 500,
+      "abstention_cases": 30,
+      "empty_evidence_session_sets": 0,
+      "planner_accepted": 500,
+      "lossless_reconstruction_verified": 500
+    },
+    "question_types": {
+      "single-session-user": 70,
+      "multi-session": 133,
+      "single-session-preference": 30,
+      "temporal-reasoning": 133,
+      "knowledge-update": 78,
+      "single-session-assistant": 56
+    },
+    "candidate_query_partitions": {
+      "heldout": 403,
+      "development": 97
+    },
+    "size_distributions": {
+      "turn_bytes": {
+        "count": 246750,
+        "min": 0,
+        "median": 430.0,
+        "p95_nearest_rank": 2888,
+        "max": 76719,
+        "sum": 244779063
+      },
+      "bank_bytes": {
+        "count": 500,
+        "min": 455254,
+        "median": 490071.0,
+        "p95_nearest_rank": 503495,
+        "max": 514012,
+        "sum": 244779063
+      },
+      "turns_per_case": {
+        "count": 500,
+        "min": 396,
+        "median": 491.0,
+        "p95_nearest_rank": 545,
+        "max": 616,
+        "sum": 246750
+      },
+      "sessions_per_case": {
+        "count": 500,
+        "min": 38,
+        "median": 48.0,
+        "p95_nearest_rank": 53,
+        "max": 62,
+        "sum": 23867
+      },
+      "chunks_per_case": {
+        "count": 500,
+        "min": 731,
+        "median": 800.0,
+        "p95_nearest_rank": 842,
+        "max": 908,
+        "sum": 400417
+      }
+    },
+    "exact_session_overlap": {
+      "unique_session_fingerprints": 18464,
+      "session_occurrences": 23867,
+      "fingerprints_in_multiple_cases": 4366,
+      "fingerprints_crossing_candidate_query_splits": 1543,
+      "connected_case_components": 1,
+      "largest_case_component": 500,
+      "all_case_component_sizes": [
+        500
+      ],
+      "component_population": "adapter-accepted cases only; failed cases excluded from overlap assessment"
+    },
+    "all_schema_and_plans_accepted": true,
+    "independent_history_split_admitted": false,
+    "token_admission_verified": false
+  },
+  "limitations": [
+    "No standard benchmark score or model call",
+    "Complete-session body fingerprints exclude dates, IDs and grading flags; all500cases connect under this overlap rule",
+    "Candidate question-only partition is not admitted as independent histories",
+    "Empty turns retained as zero-content markers; embedding policy remains unqualified",
+    "Content-byte bounds exclude tokenizer, metadata and prefix costs",
+    "No tuning or semantic answer inspection; public model-training exposure unknown"
+  ],
+  "code_sha256": {
+    "adapter.py": "a4834c3e6777cd288656d457689aa0714c271b3a6047c60b38db7f226ec0304f",
+    "history_plan.py": "1f4fd476ad6c2f5bbd16aa35a83677b57ca9f59f07c2bced4dcb14b0bdbbaeff",
+    "audit_payload.py": "5dcf2525a6b929e42570b146e91d05734411de44426c4a3a912d014b25496833"
+  }
+}

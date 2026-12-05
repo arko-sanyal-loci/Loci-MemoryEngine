@@ -1,0 +1,735 @@
+{
+  "all_gold_sources_retained": 64,
+  "answer_quality_unmeasured": true,
+  "cases": 64,
+  "new_embedding_calls": 0,
+  "new_generation_calls": 0,
+  "outcomes": {
+    "synthetic-000": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-121637",
+        "SRC-585939"
+      ]
+    },
+    "synthetic-001": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-428631",
+        "SRC-248831"
+      ]
+    },
+    "synthetic-002": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-323865",
+        "SRC-510363",
+        "SRC-343974"
+      ]
+    },
+    "synthetic-003": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-809969",
+        "SRC-772163",
+        "SRC-871417"
+      ]
+    },
+    "synthetic-004": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-134118",
+        "SRC-152662"
+      ]
+    },
+    "synthetic-005": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-749361",
+        "SRC-750212",
+        "SRC-403183"
+      ]
+    },
+    "synthetic-006": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-732927",
+        "SRC-786511",
+        "SRC-457885"
+      ]
+    },
+    "synthetic-007": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-144529"
+      ]
+    },
+    "synthetic-008": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-278218",
+        "SRC-827456"
+      ]
+    },
+    "synthetic-009": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-757197",
+        "SRC-716714"
+      ]
+    },
+    "synthetic-010": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-484276",
+        "SRC-460582"
+      ]
+    },
+    "synthetic-011": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-177131",
+        "SRC-651132",
+        "SRC-143180"
+      ]
+    },
+    "synthetic-012": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-693366",
+        "SRC-588884"
+      ]
+    },
+    "synthetic-013": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-763657",
+        "SRC-258237",
+        "SRC-956165"
+      ]
+    },
+    "synthetic-014": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-677411",
+        "SRC-158335",
+        "SRC-101048"
+      ]
+    },
+    "synthetic-015": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-289197",
+        "SRC-589763"
+      ]
+    },
+    "synthetic-016": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-108492",
+        "SRC-975039",
+        "SRC-792450"
+      ]
+    },
+    "synthetic-017": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-514323",
+        "SRC-735136",
+        "SRC-829148"
+      ]
+    },
+    "synthetic-018": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-995454",
+        "SRC-155625"
+      ]
+    },
+    "synthetic-019": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-677780",
+        "SRC-781121",
+        "SRC-734547"
+      ]
+    },
+    "synthetic-020": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-177516"
+      ]
+    },
+    "synthetic-021": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-207054"
+      ]
+    },
+    "synthetic-022": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-200114",
+        "SRC-265491",
+        "SRC-468729"
+      ]
+    },
+    "synthetic-023": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-984094",
+        "SRC-166967"
+      ]
+    },
+    "synthetic-024": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-914819",
+        "SRC-480338",
+        "SRC-473527"
+      ]
+    },
+    "synthetic-025": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-533626",
+        "SRC-100913",
+        "SRC-434161"
+      ]
+    },
+    "synthetic-026": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-243050",
+        "SRC-770041"
+      ]
+    },
+    "synthetic-027": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-237064"
+      ]
+    },
+    "synthetic-028": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-607972",
+        "SRC-331460",
+        "SRC-225946"
+      ]
+    },
+    "synthetic-029": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-404670",
+        "SRC-173007"
+      ]
+    },
+    "synthetic-030": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-435550",
+        "SRC-288202",
+        "SRC-819264"
+      ]
+    },
+    "synthetic-031": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-375457",
+        "SRC-326129",
+        "SRC-778446"
+      ]
+    },
+    "synthetic-032": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-937579",
+        "SRC-524979"
+      ]
+    },
+    "synthetic-033": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-918311",
+        "SRC-890028",
+        "SRC-784199"
+      ]
+    },
+    "synthetic-034": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-229796",
+        "SRC-477722"
+      ]
+    },
+    "synthetic-035": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-872026",
+        "SRC-954567",
+        "SRC-452471"
+      ]
+    },
+    "synthetic-036": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-743276",
+        "SRC-142645"
+      ]
+    },
+    "synthetic-037": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-738043",
+        "SRC-578228",
+        "SRC-604176"
+      ]
+    },
+    "synthetic-038": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-760139",
+        "SRC-870793"
+      ]
+    },
+    "synthetic-039": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-414973"
+      ]
+    },
+    "synthetic-040": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-928641",
+        "SRC-785781",
+        "SRC-412931"
+      ]
+    },
+    "synthetic-041": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-772515",
+        "SRC-498315",
+        "SRC-926450"
+      ]
+    },
+    "synthetic-042": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-889949"
+      ]
+    },
+    "synthetic-043": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-426013",
+        "SRC-722615",
+        "SRC-940688"
+      ]
+    },
+    "synthetic-044": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-672741",
+        "SRC-414316"
+      ]
+    },
+    "synthetic-045": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-114233",
+        "SRC-284131",
+        "SRC-225839"
+      ]
+    },
+    "synthetic-046": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-682987"
+      ]
+    },
+    "synthetic-047": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-942957",
+        "SRC-525262"
+      ]
+    },
+    "synthetic-048": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-812684",
+        "SRC-719105"
+      ]
+    },
+    "synthetic-049": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-866239"
+      ]
+    },
+    "synthetic-050": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-508863"
+      ]
+    },
+    "synthetic-051": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-727187",
+        "SRC-313893",
+        "SRC-723036"
+      ]
+    },
+    "synthetic-052": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-767291",
+        "SRC-794828",
+        "SRC-684083"
+      ]
+    },
+    "synthetic-053": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-677773",
+        "SRC-122680",
+        "SRC-943193"
+      ]
+    },
+    "synthetic-054": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-268317"
+      ]
+    },
+    "synthetic-055": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-842803",
+        "SRC-372293"
+      ]
+    },
+    "synthetic-056": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-986997",
+        "SRC-725098",
+        "SRC-603650"
+      ]
+    },
+    "synthetic-057": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-198944"
+      ]
+    },
+    "synthetic-058": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-891637",
+        "SRC-890379",
+        "SRC-112423"
+      ]
+    },
+    "synthetic-059": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-136031",
+        "SRC-867525",
+        "SRC-817664"
+      ]
+    },
+    "synthetic-060": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-273769"
+      ]
+    },
+    "synthetic-061": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-445089"
+      ]
+    },
+    "synthetic-062": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-606632",
+        "SRC-603843",
+        "SRC-491798"
+      ]
+    },
+    "synthetic-063": {
+      "ambiguous_fields": [],
+      "authorization_established": false,
+      "complete_fixture_support": true,
+      "missing_fields": [],
+      "over_budget": false,
+      "selected_ids": [
+        "SRC-879481",
+        "SRC-347145",
+        "SRC-958782"
+      ]
+    }
+  },
+  "post_hoc_exposed_fixture_diagnostic": true,
+  "prior_nomic_all_sources_retained": 28,
+  "production_admission": false,
+  "version_resolution_tested": false
+}

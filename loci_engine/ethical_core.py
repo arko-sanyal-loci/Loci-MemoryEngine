@@ -5,6 +5,11 @@ loci_engine/ethical_core.py
 LOCI Ethical Reasoning Core — Mathematical & Ethical Primitives
 author_ids: ARKO (definitions, principles), ARC (math formalization), CLAUDE (session impl)
 
+MEMENTO — 5 December 2026 (Asia/Dhaka)
+------------------------------------
+"Evil Eye, Zero Eye, Not See I." — Arc
+Recorded at Arko's request; see docs/arc-ethics-memento-20261205.md.
+
 PURPOSE
 -------
 This module implements the foundational formulas and ethical gates from the

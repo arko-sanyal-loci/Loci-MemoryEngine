@@ -5,6 +5,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Optional `qol_context` planning primitives separate interpretation from action
+  authority, preserve historical meaning during contextual reappraisal, mark
+  bounded shadowboxing as simulation, and report nonvengeance/proxy tradeoffs.
+  Includes synthetic tests, a local exploratory pilot and a human-evaluation
+  protocol. No live classifier, executor, database or service is enabled.
+
 ## [0.3.1] — 2026-12-02
 
 ### Added
@@ -42,6 +52,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+
+- Reconciled the opt-in journal/stream stack with guarded positional neighbors and
+  a regenerated dependency lock; authenticated private migration remains pending.
 
 - **Push workflow (2026-11-29)** — Contributor instructions, organization and
   naming conventions, dependency checklist, pull request template, visual
@@ -92,6 +105,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **`config/nodes.env.example`** — Template for per-machine node config
   (replaces the previously tracked `config/nodes.env` which could contain
   host/IP details).
+- **`loci_engine/card_categories.py`** — Shared deterministic CARD query
+  classifier used by both the RAG pipeline and live-session routing.
+- **Adjacent-chunk recall** — Multi-session and temporal RAG queries can now
+  include a bounded window of neighboring chunks from the same source and
+  page while retaining provenance metadata.
+- **`docs/billo-tech-microsoft-setup.md`** — Planning notes for a future
+  Microsoft 365/Entra setup and explicitly authorized source connectors.
 
 ### Changed
 
@@ -117,6 +137,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (`RAG_COMPRESS_RATIO`); optional abstain (`RAG_ABSTAIN_ON_GATE`).
 - **`rag/config.py`** — Added `COMPRESS_RATIO`, `ABSTAIN_ON_GATE`; normalised
   `DB_PATH` / `CHROMA_DB_PATH` alias.
+- **`rag/pipeline.py`** — Uses the shared CARD classifier, labels retrieved
+  versus adjacent context, and reports seed/neighbor/context counts.
+- **`loci_engine/vectors.py`** — Adds a source/page/start-position index and
+  bounded document-order neighbor lookup without hiding cold-tier chunks.
+- **`pyproject.toml`** — Promotes FastAPI and Pydantic from an optional bridge
+  extra to runtime dependencies because `loci_engine.sovereign_bridge` imports
+  them as part of the installed package.
 - **`mac-install/extractors/qsymprev_extractor.py`** (and `isymprev_extractor.py`,
   `loci_facts_extractor.py`, `scripts/loci_writer.py`) — API keys are now
   stored as `<redacted:{entity}:{sha8}>` placeholders, not plain text.

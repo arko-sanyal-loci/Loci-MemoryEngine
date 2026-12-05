@@ -1,0 +1,15 @@
+{
+  "format": "loci.schema-provider-verification.v1",
+  "schema_valid": true,
+  "manual_validator_passed": true,
+  "predeclared_quote_ids_matched": {
+    "deadline": true,
+    "contact": true,
+    "safety_steps": true
+  },
+  "model_requests": 1,
+  "retries": 0,
+  "quote_field_entailment_generalized": false,
+  "production_admission": false,
+  "raw_receipt_sha256": "a842704ec76315b9814d9552844069cc50632366b46e098f3dd2b1cf207bbc5d"
+}
