@@ -21,6 +21,10 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install package with dev, MCP, bridge and docs extras
         run: pip install -e ".[dev,mcp,bridge,docs]"
+      - name: Audit installed dependencies
+        run: |
+          python -m pip install --upgrade pip pip-audit
+          pip-audit --strict --skip-editable
       - name: Lint (fail on new diagnostics)
         run: python scripts/check_push_lint.py
       - name: Run tests (pytest also collects the unittest suites)
