@@ -1,9 +1,66 @@
 # Public memory evaluation: source and admission review
 
-This is preparation for an independent public-data retrieval evaluation, **not a
-new benchmark result**. No dataset payload, model weight, environment package,
-judge service, private memory or GPU job was downloaded/executed for this stage.
-Only bounded public metadata/cards and upstream README/license material were read.
+The initial metadata-only preparation and its original limits are retained below.
+A subsequent pinned-payload structural audit is now complete; this is **not a
+retrieval, generation or compression-quality benchmark result**. No model weight,
+environment package, judge service, private memory or GPU job was used.
+
+## Current pinned-payload structural audit
+
+The277,383,467-byte S payload matches SHA-256
+`d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442`.
+It resides in an owner-private research-data directory outside Git and all user
+memory stores. The first bounded transfer timed out after180.88s with189,792,256
+bytes preserved. One exact HTTP206 range resume retrieved the remaining87,591,211
+bytes in72.66s; full size and hash were verified before parsing. Neither M nor
+oracle was substituted. Original transfer receipts/partial bytes remain retained.
+
+The original strict adapter accepted479/500 cases and refused21. Thirteen have
+repeated upstream session IDs: their text matches but their dates differ; none
+of these duplicate groups is referenced as evidence. Eight cases contain12 empty
+turns and/or one76,719-byte turn exceeding the original64KiB limit. No case was
+silently skipped, truncated or deduplicated. Baseline failures remain recorded.
+
+The explicit `retrieval_input_occurrences` / `grading_key_occurrences` API emits
+v2 preparation views, **not LongMemEval-V2 data**. It preserves every repeated
+source occurrence with separate opaque IDs, all dates/roles and empty text,
+allows at most256KiB per turn, and retains the original8MiB/32,768-turn bank
+bounds. Duplicated IDs referenced by evidence-session/turn labels remain errors;
+we do not guess the intended occurrence. Legacy functions retain their strict
+v1 behavior. This is a structural compatibility change, not an identity, consent,
+model-token or quality threshold relaxation.
+
+All500 cases pass the occurrence adapter and lossless history planner. All246,750
+turns reconstruct exactly; the fixed1024-content-byte policy yields400,417 chunks
+across the per-question banks, median800 and maximum908 per case. Empty turns
+retain explicit zero-content markers and require a separately reviewed embedding
+policy. These are preparation counts, not inference requests or model-token counts.
+
+Under the predeclared exact ordered-role/content full-session fingerprint rule
+(excluding dates, IDs and grading flags), all500 cases form one connected overlap
+component. The candidate question-hash partition crosses1,543 session fingerprints.
+It is **not** admitted as independent development/test histories. Do not report
+IID500-case uncertainty, blind/unseen generalization or an8–10% quality-loss bound
+from this preparation. A descriptive public-benchmark protocol without in-dataset
+tuning is a possible separate design; it would still need explicit dependence
+limitations, token/index capacity, fixed local budget and current compute admission.
+
+Aggregate evidence and code hashes: `payload-structure.json`. A reproducible
+source-only audit is available; it refuses unpinned bytes, duplicate JSON keys,
+nonfinite JSON and existing output directories. It makes no network/model calls:
+
+```bash
+python audit_payload.py --payload /research/longmemeval_s_cleaned.json \
+  --output-dir /new/private/audit-results --mode occurrences
+```
+
+Default `--mode strict` preserves the original refusal policy. Exit0 establishes
+only complete structural compatibility, not independent splits or inference
+admission. Source text and grading answers are not printed; per-case metadata
+receipts stay private. CLI reproduction matched every aggregate/structural outcome.
+19 fictional adapter/planner tests and27 subtests pass; lint has no new errors.
+
+## Historical metadata-only preparation
 
 ## Primary sources and pins
 
@@ -110,3 +167,42 @@ cases and prior stream/CAL/canonical access/storage/semantic/manifest checks.
 Push lint has no new errors (12 known unused warnings); diff check passes. Source
 README snapshots were also matched to the connected GitHub blob SHAs; original
 private capture copies remain preserved. No runtime engine or manifest changed.
+
+## Complete-history planning preparation
+
+`history_plan.py` adds an offline, label-free planning step after `retrieval_input`.
+It validates the exact preparation schema, opaque IDs, roles, dates and original
+resource bounds again. All sources and all turns are included, or the whole call
+raises; there is no first-seven-facts selection, evidence-only pool or silent
+capacity truncation. This is evaluation tooling, not a private-store interface.
+
+Long turns split at Unicode codepoint boundaries under an explicit128–8192
+content-UTF8-byte limit. Exact adjacent start/end offsets, original roles/dates
+and content hashes support lossless reconstruction. Chunk IDs bind bank, source,
+turn, offsets and exact content. No overlap, summarization, sentence relevance,
+semantic independence, inferred timezone or ownership is asserted. Combining
+marks or qualifiers may span chunks: context assembly must reconstruct appropriate
+adjacent evidence before making an answer-quality claim.
+
+The content byte bound excludes metadata, prefixes, serialization and the query.
+It is **not** an embedding-model token bound or a provider request limit. The
+plan explicitly reports token admission, source-file provenance and private
+user authorization as unverified/false. No embedding or generation code is called;
+a pinned tokenizer/context audit must account for the final rendered request.
+Complete-bank capacity refusal is a reportable evaluation outcome, not permission
+to drop records or switch to an oracle pool.
+
+`source_ranking(plan, ranked_chunk_ids)` is an evaluator-only projection from a
+trusted generated plan to first-occurrence unique-source order. Several retrieved
+chunks from one session count once for session/source-level MRR; chunk/turn
+metrics remain separate and must name their ranking unit and cutoff. Repeated or
+foreign chunk IDs fail rather than being counted or silently skipped. No grading
+answer, category, answer-session or answer-turn label enters the planner/ranker.
+This helper does not itself calculate or publish an MRR or answer-accuracy score.
+
+Six new fictional tests cover complete multilingual reconstruction, date/role
+retention, lossless offsets, capacity refusal, label-change invariance, stable
+content-bound IDs, per-question isolation, strict schema and source-rank behavior.
+Together with the existing adapter checks:14 tests and23 subtests pass. These do
+not admit the actual500-case payload or replace split/overlap, real tokenizer,
+index-capacity, inference-budget or held-out quality gates above.
