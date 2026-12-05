@@ -1,0 +1,714 @@
+{
+  "synthetic-000": {
+    "artifact": {
+      "source": "SRC-121637",
+      "value": "artifact-xtvk82qzzf"
+    },
+    "build": {
+      "source": "SRC-585939",
+      "value": "build-uemmp562zm"
+    }
+  },
+  "synthetic-001": {
+    "imprint": {
+      "source": "SRC-428631",
+      "value": "Press-66jm9a6bz9"
+    },
+    "pages": {
+      "source": "SRC-248831",
+      "value": "913"
+    }
+  },
+  "synthetic-002": {
+    "checksum": {
+      "source": "SRC-323865",
+      "value": "checksum-uks5bh4hm2"
+    },
+    "registry": {
+      "source": "SRC-510363",
+      "value": "registry-4mphb95dwr"
+    },
+    "version": {
+      "source": "SRC-343974",
+      "value": "19.33.50"
+    }
+  },
+  "synthetic-003": {
+    "checksum": {
+      "source": "SRC-809969",
+      "value": "checksum-rtdafn97nh"
+    },
+    "registry": {
+      "source": "SRC-772163",
+      "value": "registry-wdc7d249yh"
+    },
+    "version": {
+      "source": "SRC-871417",
+      "value": "11.34.43"
+    }
+  },
+  "synthetic-004": {
+    "catalog": {
+      "source": "SRC-152662",
+      "value": "catalog-3b8geybeeh"
+    },
+    "imprint": {
+      "source": "SRC-134118",
+      "value": "Press-fuq4azpgjd"
+    }
+  },
+  "synthetic-005": {
+    "catalog": {
+      "source": "SRC-750212",
+      "value": "catalog-hjtng7cs3d"
+    },
+    "imprint": {
+      "source": "SRC-749361",
+      "value": "Press-hvk2n77r7p"
+    },
+    "pages": {
+      "source": "SRC-403183",
+      "value": "507"
+    }
+  },
+  "synthetic-006": {
+    "catalog": {
+      "source": "SRC-732927",
+      "value": "catalog-xqrwtmjf4t"
+    },
+    "imprint": {
+      "source": "SRC-786511",
+      "value": "Press-nr94kq84m7"
+    },
+    "pages": {
+      "source": "SRC-457885",
+      "value": "562"
+    }
+  },
+  "synthetic-007": {
+    "build": {
+      "source": "SRC-144529",
+      "value": "build-vsvn73tvjq"
+    }
+  },
+  "synthetic-008": {
+    "checksum": {
+      "source": "SRC-278218",
+      "value": "checksum-cruksgynbg"
+    },
+    "version": {
+      "source": "SRC-827456",
+      "value": "15.10.46"
+    }
+  },
+  "synthetic-009": {
+    "registry": {
+      "source": "SRC-757197",
+      "value": "registry-gay44ahmuu"
+    },
+    "version": {
+      "source": "SRC-716714",
+      "value": "17.6.20"
+    }
+  },
+  "synthetic-010": {
+    "checksum": {
+      "source": "SRC-484276",
+      "value": "checksum-ckadq7yshw"
+    },
+    "registry": {
+      "source": "SRC-460582",
+      "value": "registry-2eag93encr"
+    }
+  },
+  "synthetic-011": {
+    "artifact": {
+      "source": "SRC-177131",
+      "value": "artifact-2dc3dvbbas"
+    },
+    "build": {
+      "source": "SRC-651132",
+      "value": "build-ss2stth4yb"
+    },
+    "runtime": {
+      "source": "SRC-143180",
+      "value": "15.2.68"
+    }
+  },
+  "synthetic-012": {
+    "gain": {
+      "source": "SRC-588884",
+      "value": "1.745"
+    },
+    "offset": {
+      "source": "SRC-693366",
+      "value": "5.67 mV"
+    }
+  },
+  "synthetic-013": {
+    "artifact": {
+      "source": "SRC-763657",
+      "value": "artifact-fswkb2rfdw"
+    },
+    "build": {
+      "source": "SRC-258237",
+      "value": "build-5s5ggwdtem"
+    },
+    "runtime": {
+      "source": "SRC-956165",
+      "value": "17.24.20"
+    }
+  },
+  "synthetic-014": {
+    "artifact": {
+      "source": "SRC-677411",
+      "value": "artifact-5pdb7bjq5f"
+    },
+    "build": {
+      "source": "SRC-158335",
+      "value": "build-wsgyjfza9v"
+    },
+    "runtime": {
+      "source": "SRC-101048",
+      "value": "13.2.70"
+    }
+  },
+  "synthetic-015": {
+    "checksum": {
+      "source": "SRC-289197",
+      "value": "checksum-rfdkz2uxc6"
+    },
+    "version": {
+      "source": "SRC-589763",
+      "value": "6.2.78"
+    }
+  },
+  "synthetic-016": {
+    "gain": {
+      "source": "SRC-975039",
+      "value": "1.301"
+    },
+    "interval": {
+      "source": "SRC-792450",
+      "value": "134 days"
+    },
+    "offset": {
+      "source": "SRC-108492",
+      "value": "2.94 mV"
+    }
+  },
+  "synthetic-017": {
+    "gain": {
+      "source": "SRC-735136",
+      "value": "1.582"
+    },
+    "interval": {
+      "source": "SRC-829148",
+      "value": "153 days"
+    },
+    "offset": {
+      "source": "SRC-514323",
+      "value": "8.37 mV"
+    }
+  },
+  "synthetic-018": {
+    "artifact": {
+      "source": "SRC-995454",
+      "value": "artifact-xe92j4jbtg"
+    },
+    "runtime": {
+      "source": "SRC-155625",
+      "value": "14.2.0"
+    }
+  },
+  "synthetic-019": {
+    "artifact": {
+      "source": "SRC-677780",
+      "value": "artifact-srfz2au5qt"
+    },
+    "build": {
+      "source": "SRC-781121",
+      "value": "build-wc8mqwcjhw"
+    },
+    "runtime": {
+      "source": "SRC-734547",
+      "value": "15.29.24"
+    }
+  },
+  "synthetic-020": {
+    "version": {
+      "source": "SRC-177516",
+      "value": "5.32.12"
+    }
+  },
+  "synthetic-021": {
+    "version": {
+      "source": "SRC-207054",
+      "value": "16.2.56"
+    }
+  },
+  "synthetic-022": {
+    "artifact": {
+      "source": "SRC-200114",
+      "value": "artifact-5yp2ev4jck"
+    },
+    "build": {
+      "source": "SRC-265491",
+      "value": "build-3tv2q7v33f"
+    },
+    "runtime": {
+      "source": "SRC-468729",
+      "value": "8.0.58"
+    }
+  },
+  "synthetic-023": {
+    "registry": {
+      "source": "SRC-984094",
+      "value": "registry-4b9k2334j5"
+    },
+    "version": {
+      "source": "SRC-166967",
+      "value": "13.10.45"
+    }
+  },
+  "synthetic-024": {
+    "checksum": {
+      "source": "SRC-914819",
+      "value": "checksum-qkcxvmfja7"
+    },
+    "registry": {
+      "source": "SRC-480338",
+      "value": "registry-xjh5kk4prh"
+    },
+    "version": {
+      "source": "SRC-473527",
+      "value": "16.0.97"
+    }
+  },
+  "synthetic-025": {
+    "checksum": {
+      "source": "SRC-533626",
+      "value": "checksum-p399cms48p"
+    },
+    "registry": {
+      "source": "SRC-100913",
+      "value": "registry-9tsmbeu2nc"
+    },
+    "version": {
+      "source": "SRC-434161",
+      "value": "6.22.35"
+    }
+  },
+  "synthetic-026": {
+    "catalog": {
+      "source": "SRC-243050",
+      "value": "catalog-k65ycb9fsx"
+    },
+    "imprint": {
+      "source": "SRC-770041",
+      "value": "Press-mpttvc7dcx"
+    }
+  },
+  "synthetic-027": {
+    "gain": {
+      "source": "SRC-237064",
+      "value": "1.708"
+    }
+  },
+  "synthetic-028": {
+    "artifact": {
+      "source": "SRC-607972",
+      "value": "artifact-hnjyp26kwm"
+    },
+    "build": {
+      "source": "SRC-331460",
+      "value": "build-6sum66tdbp"
+    },
+    "runtime": {
+      "source": "SRC-225946",
+      "value": "15.39.41"
+    }
+  },
+  "synthetic-029": {
+    "gain": {
+      "source": "SRC-173007",
+      "value": "1.463"
+    },
+    "offset": {
+      "source": "SRC-404670",
+      "value": "5.34 mV"
+    }
+  },
+  "synthetic-030": {
+    "checksum": {
+      "source": "SRC-435550",
+      "value": "checksum-ds9xgqr3vb"
+    },
+    "registry": {
+      "source": "SRC-288202",
+      "value": "registry-7r2hx2gu49"
+    },
+    "version": {
+      "source": "SRC-819264",
+      "value": "12.5.45"
+    }
+  },
+  "synthetic-031": {
+    "artifact": {
+      "source": "SRC-375457",
+      "value": "artifact-e467r63jpf"
+    },
+    "build": {
+      "source": "SRC-326129",
+      "value": "build-pf5evemw87"
+    },
+    "runtime": {
+      "source": "SRC-778446",
+      "value": "7.12.44"
+    }
+  },
+  "synthetic-032": {
+    "build": {
+      "source": "SRC-937579",
+      "value": "build-hgp666qheg"
+    },
+    "runtime": {
+      "source": "SRC-524979",
+      "value": "10.14.41"
+    }
+  },
+  "synthetic-033": {
+    "gain": {
+      "source": "SRC-890028",
+      "value": "1.356"
+    },
+    "interval": {
+      "source": "SRC-784199",
+      "value": "122 days"
+    },
+    "offset": {
+      "source": "SRC-918311",
+      "value": "1.01 mV"
+    }
+  },
+  "synthetic-034": {
+    "artifact": {
+      "source": "SRC-229796",
+      "value": "artifact-76z44fwc8d"
+    },
+    "build": {
+      "source": "SRC-477722",
+      "value": "build-xnysqpccrw"
+    }
+  },
+  "synthetic-035": {
+    "gain": {
+      "source": "SRC-954567",
+      "value": "1.520"
+    },
+    "interval": {
+      "source": "SRC-452471",
+      "value": "40 days"
+    },
+    "offset": {
+      "source": "SRC-872026",
+      "value": "4.60 mV"
+    }
+  },
+  "synthetic-036": {
+    "artifact": {
+      "source": "SRC-743276",
+      "value": "artifact-37h5zfc3eb"
+    },
+    "runtime": {
+      "source": "SRC-142645",
+      "value": "8.4.39"
+    }
+  },
+  "synthetic-037": {
+    "gain": {
+      "source": "SRC-578228",
+      "value": "1.099"
+    },
+    "interval": {
+      "source": "SRC-604176",
+      "value": "44 days"
+    },
+    "offset": {
+      "source": "SRC-738043",
+      "value": "2.64 mV"
+    }
+  },
+  "synthetic-038": {
+    "imprint": {
+      "source": "SRC-760139",
+      "value": "Press-e33b6tuazp"
+    },
+    "pages": {
+      "source": "SRC-870793",
+      "value": "461"
+    }
+  },
+  "synthetic-039": {
+    "offset": {
+      "source": "SRC-414973",
+      "value": "4.88 mV"
+    }
+  },
+  "synthetic-040": {
+    "artifact": {
+      "source": "SRC-928641",
+      "value": "artifact-wzfzc3rz55"
+    },
+    "build": {
+      "source": "SRC-785781",
+      "value": "build-g6bah3gnjt"
+    },
+    "runtime": {
+      "source": "SRC-412931",
+      "value": "16.14.68"
+    }
+  },
+  "synthetic-041": {
+    "artifact": {
+      "source": "SRC-772515",
+      "value": "artifact-bdkk4c2kdu"
+    },
+    "build": {
+      "source": "SRC-498315",
+      "value": "build-92c47uhq25"
+    },
+    "runtime": {
+      "source": "SRC-926450",
+      "value": "8.1.40"
+    }
+  },
+  "synthetic-042": {
+    "imprint": {
+      "source": "SRC-889949",
+      "value": "Press-97jq7crr9u"
+    }
+  },
+  "synthetic-043": {
+    "gain": {
+      "source": "SRC-722615",
+      "value": "1.299"
+    },
+    "interval": {
+      "source": "SRC-940688",
+      "value": "73 days"
+    },
+    "offset": {
+      "source": "SRC-426013",
+      "value": "2.98 mV"
+    }
+  },
+  "synthetic-044": {
+    "artifact": {
+      "source": "SRC-672741",
+      "value": "artifact-567gnukvvu"
+    },
+    "build": {
+      "source": "SRC-414316",
+      "value": "build-fayzuzn48s"
+    }
+  },
+  "synthetic-045": {
+    "gain": {
+      "source": "SRC-284131",
+      "value": "1.137"
+    },
+    "interval": {
+      "source": "SRC-225839",
+      "value": "176 days"
+    },
+    "offset": {
+      "source": "SRC-114233",
+      "value": "3.76 mV"
+    }
+  },
+  "synthetic-046": {
+    "catalog": {
+      "source": "SRC-682987",
+      "value": "catalog-54gmaxxys8"
+    }
+  },
+  "synthetic-047": {
+    "gain": {
+      "source": "SRC-525262",
+      "value": "1.032"
+    },
+    "offset": {
+      "source": "SRC-942957",
+      "value": "1.33 mV"
+    }
+  },
+  "synthetic-048": {
+    "imprint": {
+      "source": "SRC-812684",
+      "value": "Press-m3h7mdsubn"
+    },
+    "pages": {
+      "source": "SRC-719105",
+      "value": "262"
+    }
+  },
+  "synthetic-049": {
+    "interval": {
+      "source": "SRC-866239",
+      "value": "26 days"
+    }
+  },
+  "synthetic-050": {
+    "gain": {
+      "source": "SRC-508863",
+      "value": "1.236"
+    }
+  },
+  "synthetic-051": {
+    "artifact": {
+      "source": "SRC-727187",
+      "value": "artifact-c93es972y4"
+    },
+    "build": {
+      "source": "SRC-313893",
+      "value": "build-pbna8a2f8r"
+    },
+    "runtime": {
+      "source": "SRC-723036",
+      "value": "19.25.0"
+    }
+  },
+  "synthetic-052": {
+    "gain": {
+      "source": "SRC-794828",
+      "value": "1.433"
+    },
+    "interval": {
+      "source": "SRC-684083",
+      "value": "65 days"
+    },
+    "offset": {
+      "source": "SRC-767291",
+      "value": "4.98 mV"
+    }
+  },
+  "synthetic-053": {
+    "catalog": {
+      "source": "SRC-677773",
+      "value": "catalog-c7wqg59awd"
+    },
+    "imprint": {
+      "source": "SRC-122680",
+      "value": "Press-kykv35t4jw"
+    },
+    "pages": {
+      "source": "SRC-943193",
+      "value": "393"
+    }
+  },
+  "synthetic-054": {
+    "catalog": {
+      "source": "SRC-268317",
+      "value": "catalog-qx5g3nuk6t"
+    }
+  },
+  "synthetic-055": {
+    "catalog": {
+      "source": "SRC-372293",
+      "value": "catalog-t3nandzphn"
+    },
+    "imprint": {
+      "source": "SRC-842803",
+      "value": "Press-yawxej5f9j"
+    }
+  },
+  "synthetic-056": {
+    "gain": {
+      "source": "SRC-725098",
+      "value": "1.046"
+    },
+    "interval": {
+      "source": "SRC-603650",
+      "value": "90 days"
+    },
+    "offset": {
+      "source": "SRC-986997",
+      "value": "4.15 mV"
+    }
+  },
+  "synthetic-057": {
+    "catalog": {
+      "source": "SRC-198944",
+      "value": "catalog-cu8enpnbap"
+    }
+  },
+  "synthetic-058": {
+    "gain": {
+      "source": "SRC-890379",
+      "value": "1.361"
+    },
+    "interval": {
+      "source": "SRC-112423",
+      "value": "36 days"
+    },
+    "offset": {
+      "source": "SRC-891637",
+      "value": "9.41 mV"
+    }
+  },
+  "synthetic-059": {
+    "checksum": {
+      "source": "SRC-136031",
+      "value": "checksum-5jm9jz4t3c"
+    },
+    "registry": {
+      "source": "SRC-867525",
+      "value": "registry-nskxyxzuyk"
+    },
+    "version": {
+      "source": "SRC-817664",
+      "value": "6.6.46"
+    }
+  },
+  "synthetic-060": {
+    "gain": {
+      "source": "SRC-273769",
+      "value": "1.793"
+    }
+  },
+  "synthetic-061": {
+    "artifact": {
+      "source": "SRC-445089",
+      "value": "artifact-jn5z4ngafx"
+    }
+  },
+  "synthetic-062": {
+    "checksum": {
+      "source": "SRC-606632",
+      "value": "checksum-vyqrcxpjse"
+    },
+    "registry": {
+      "source": "SRC-603843",
+      "value": "registry-zyhym9urqb"
+    },
+    "version": {
+      "source": "SRC-491798",
+      "value": "11.0.96"
+    }
+  },
+  "synthetic-063": {
+    "checksum": {
+      "source": "SRC-879481",
+      "value": "checksum-ujrn8n2h93"
+    },
+    "registry": {
+      "source": "SRC-347145",
+      "value": "registry-gkwapux33e"
+    },
+    "version": {
+      "source": "SRC-958782",
+      "value": "9.36.47"
+    }
+  }
+}

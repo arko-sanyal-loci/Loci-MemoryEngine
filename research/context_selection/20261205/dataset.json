@@ -1,0 +1,2260 @@
+[
+  {
+    "domain": "software_release",
+    "fields": [
+      "build",
+      "artifact"
+    ],
+    "id": "synthetic-000",
+    "notes": [
+      {
+        "id": "SRC-177528",
+        "text": "Current approved release record for RELEASE-FV29638-2. The build identifier for RELEASE-FV29638-2 is build-x39pjtdc3p. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-121637",
+        "text": "Current approved release record for RELEASE-FV29638. The artifact identifier for RELEASE-FV29638 is artifact-xtvk82qzzf. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-326041",
+        "text": "Current approved release record for RELEASE-FV29638-4. The build identifier for RELEASE-FV29638-4 is build-u7a39euwv4. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-626360",
+        "text": "Current approved release record for RELEASE-FV29638-1. The artifact identifier for RELEASE-FV29638-1 is artifact-4fnwu4vqe3. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-371636",
+        "text": "Current approved release record for RELEASE-FV29638-3. The build identifier for RELEASE-FV29638-3 is build-jww6nxc6gz. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-585939",
+        "text": "Current approved release record for RELEASE-FV29638. The build identifier for RELEASE-FV29638 is build-uemmp562zm. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-FV29638, extract build (build identifier), artifact (artifact identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "imprint",
+      "pages"
+    ],
+    "id": "synthetic-001",
+    "notes": [
+      {
+        "id": "SRC-428631",
+        "text": "Current approved edition record for EDITION-AW2VB4U. The imprint for EDITION-AW2VB4U is Press-66jm9a6bz9. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-248831",
+        "text": "Current approved edition record for EDITION-AW2VB4U. The page count for EDITION-AW2VB4U is 913. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-179648",
+        "text": "Current approved edition record for EDITION-AW2VB4U-2. The catalog identifier for EDITION-AW2VB4U-2 is catalog-nkhmpwp56m. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-970582",
+        "text": "Current approved edition record for EDITION-AW2VB4U-3. The catalog identifier for EDITION-AW2VB4U-3 is catalog-u8ty45d4uh. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-853170",
+        "text": "Current approved edition record for EDITION-AW2VB4U-1. The catalog identifier for EDITION-AW2VB4U-1 is catalog-r8bkpygqfr. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-712272",
+        "text": "Current approved edition record for EDITION-AW2VB4U-4. The catalog identifier for EDITION-AW2VB4U-4 is catalog-rmrh9p9426. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-AW2VB4U, extract imprint (imprint), pages (page count) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "checksum",
+      "version",
+      "registry"
+    ],
+    "id": "synthetic-002",
+    "notes": [
+      {
+        "id": "SRC-343974",
+        "text": "Current approved package record for PACKAGE-XMJFGCE. The declared version for PACKAGE-XMJFGCE is 19.33.50. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-410928",
+        "text": "Current approved package record for PACKAGE-XMJFGCE-1. The declared version for PACKAGE-XMJFGCE-1 is 12.10.9. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-510363",
+        "text": "Current approved package record for PACKAGE-XMJFGCE. The registry identifier for PACKAGE-XMJFGCE is registry-4mphb95dwr. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-323865",
+        "text": "Current approved package record for PACKAGE-XMJFGCE. The checksum identifier for PACKAGE-XMJFGCE is checksum-uks5bh4hm2. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-645261",
+        "text": "Current approved package record for PACKAGE-XMJFGCE-2. The checksum identifier for PACKAGE-XMJFGCE-2 is checksum-8dcpnfz8mk. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-107491",
+        "text": "Current approved package record for PACKAGE-XMJFGCE-3. The declared version for PACKAGE-XMJFGCE-3 is 9.33.5. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-XMJFGCE, extract checksum (checksum identifier), version (declared version), registry (registry identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "checksum",
+      "registry",
+      "version"
+    ],
+    "id": "synthetic-003",
+    "notes": [
+      {
+        "id": "SRC-871417",
+        "text": "Current approved package record for PACKAGE-UYVNTNM. The declared version for PACKAGE-UYVNTNM is 11.34.43. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-672031",
+        "text": "Current approved package record for PACKAGE-UYVNTNM-2. The registry identifier for PACKAGE-UYVNTNM-2 is registry-zdbzu36997. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-578591",
+        "text": "Current approved package record for PACKAGE-UYVNTNM-3. The checksum identifier for PACKAGE-UYVNTNM-3 is checksum-9m7fuab8j8. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-772163",
+        "text": "Current approved package record for PACKAGE-UYVNTNM. The registry identifier for PACKAGE-UYVNTNM is registry-wdc7d249yh. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-654532",
+        "text": "Current approved package record for PACKAGE-UYVNTNM-1. The checksum identifier for PACKAGE-UYVNTNM-1 is checksum-dur687pne4. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-809969",
+        "text": "Current approved package record for PACKAGE-UYVNTNM. The checksum identifier for PACKAGE-UYVNTNM is checksum-rtdafn97nh. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-UYVNTNM, extract checksum (checksum identifier), registry (registry identifier), version (declared version) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "catalog",
+      "imprint"
+    ],
+    "id": "synthetic-004",
+    "notes": [
+      {
+        "id": "SRC-575811",
+        "text": "Current approved edition record for EDITION-FY2QH36-2. The page count for EDITION-FY2QH36-2 is 877. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-152662",
+        "text": "Current approved edition record for EDITION-FY2QH36. The catalog identifier for EDITION-FY2QH36 is catalog-3b8geybeeh. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-975577",
+        "text": "Current approved edition record for EDITION-FY2QH36-3. The page count for EDITION-FY2QH36-3 is 848. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-134118",
+        "text": "Current approved edition record for EDITION-FY2QH36. The imprint for EDITION-FY2QH36 is Press-fuq4azpgjd. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-268105",
+        "text": "Current approved edition record for EDITION-FY2QH36-4. The catalog identifier for EDITION-FY2QH36-4 is catalog-w9jp2a6fxj. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-811940",
+        "text": "Current approved edition record for EDITION-FY2QH36-1. The page count for EDITION-FY2QH36-1 is 595. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-FY2QH36, extract catalog (catalog identifier), imprint (imprint) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "pages",
+      "catalog",
+      "imprint"
+    ],
+    "id": "synthetic-005",
+    "notes": [
+      {
+        "id": "SRC-775543",
+        "text": "Current approved edition record for EDITION-EWRW9VA-1. The page count for EDITION-EWRW9VA-1 is 422. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-403183",
+        "text": "Current approved edition record for EDITION-EWRW9VA. The page count for EDITION-EWRW9VA is 507. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-749361",
+        "text": "Current approved edition record for EDITION-EWRW9VA. The imprint for EDITION-EWRW9VA is Press-hvk2n77r7p. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-912180",
+        "text": "Current approved edition record for EDITION-EWRW9VA-3. The page count for EDITION-EWRW9VA-3 is 471. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-750212",
+        "text": "Current approved edition record for EDITION-EWRW9VA. The catalog identifier for EDITION-EWRW9VA is catalog-hjtng7cs3d. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-555225",
+        "text": "Current approved edition record for EDITION-EWRW9VA-2. The page count for EDITION-EWRW9VA-2 is 609. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-EWRW9VA, extract pages (page count), catalog (catalog identifier), imprint (imprint) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "catalog",
+      "imprint",
+      "pages"
+    ],
+    "id": "synthetic-006",
+    "notes": [
+      {
+        "id": "SRC-226927",
+        "text": "Current approved edition record for EDITION-MNZC6JJ-1. The page count for EDITION-MNZC6JJ-1 is 444. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-418905",
+        "text": "Current approved edition record for EDITION-MNZC6JJ-3. The page count for EDITION-MNZC6JJ-3 is 727. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-900508",
+        "text": "Current approved edition record for EDITION-MNZC6JJ-2. The page count for EDITION-MNZC6JJ-2 is 543. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-786511",
+        "text": "Current approved edition record for EDITION-MNZC6JJ. The imprint for EDITION-MNZC6JJ is Press-nr94kq84m7. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-457885",
+        "text": "Current approved edition record for EDITION-MNZC6JJ. The page count for EDITION-MNZC6JJ is 562. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-732927",
+        "text": "Current approved edition record for EDITION-MNZC6JJ. The catalog identifier for EDITION-MNZC6JJ is catalog-xqrwtmjf4t. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-MNZC6JJ, extract catalog (catalog identifier), imprint (imprint), pages (page count) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "build"
+    ],
+    "id": "synthetic-007",
+    "notes": [
+      {
+        "id": "SRC-144529",
+        "text": "Current approved release record for RELEASE-2QGMHLD. The build identifier for RELEASE-2QGMHLD is build-vsvn73tvjq. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-878834",
+        "text": "Current approved release record for RELEASE-2QGMHLD-4. The build identifier for RELEASE-2QGMHLD-4 is build-n3wczr4q8b. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-331922",
+        "text": "Current approved release record for RELEASE-2QGMHLD-1. The artifact identifier for RELEASE-2QGMHLD-1 is artifact-yn984fpr2a. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-702026",
+        "text": "Current approved release record for RELEASE-2QGMHLD-5. The runtime version for RELEASE-2QGMHLD-5 is 13.26.25. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-357191",
+        "text": "Current approved release record for RELEASE-2QGMHLD-3. The artifact identifier for RELEASE-2QGMHLD-3 is artifact-tneqqj9neg. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-245238",
+        "text": "Current approved release record for RELEASE-2QGMHLD-2. The runtime version for RELEASE-2QGMHLD-2 is 19.22.90. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-2QGMHLD, extract build (build identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "version",
+      "checksum"
+    ],
+    "id": "synthetic-008",
+    "notes": [
+      {
+        "id": "SRC-827456",
+        "text": "Current approved package record for PACKAGE-BEXKUQ4. The declared version for PACKAGE-BEXKUQ4 is 15.10.46. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-531108",
+        "text": "Current approved package record for PACKAGE-BEXKUQ4-2. The declared version for PACKAGE-BEXKUQ4-2 is 5.31.61. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-527904",
+        "text": "Current approved package record for PACKAGE-BEXKUQ4-1. The checksum identifier for PACKAGE-BEXKUQ4-1 is checksum-bmyuz6yus3. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-278218",
+        "text": "Current approved package record for PACKAGE-BEXKUQ4. The checksum identifier for PACKAGE-BEXKUQ4 is checksum-cruksgynbg. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-320690",
+        "text": "Current approved package record for PACKAGE-BEXKUQ4-4. The checksum identifier for PACKAGE-BEXKUQ4-4 is checksum-nfpsakpx7p. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-811449",
+        "text": "Current approved package record for PACKAGE-BEXKUQ4-3. The declared version for PACKAGE-BEXKUQ4-3 is 14.18.98. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-BEXKUQ4, extract version (declared version), checksum (checksum identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "version",
+      "registry"
+    ],
+    "id": "synthetic-009",
+    "notes": [
+      {
+        "id": "SRC-872682",
+        "text": "Current approved package record for PACKAGE-JUVGG4P-4. The registry identifier for PACKAGE-JUVGG4P-4 is registry-2kcrktdyc4. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-716714",
+        "text": "Current approved package record for PACKAGE-JUVGG4P. The declared version for PACKAGE-JUVGG4P is 17.6.20. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-901011",
+        "text": "Current approved package record for PACKAGE-JUVGG4P-2. The registry identifier for PACKAGE-JUVGG4P-2 is registry-r3ur3cg396. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-650700",
+        "text": "Current approved package record for PACKAGE-JUVGG4P-3. The declared version for PACKAGE-JUVGG4P-3 is 9.15.62. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-133452",
+        "text": "Current approved package record for PACKAGE-JUVGG4P-1. The registry identifier for PACKAGE-JUVGG4P-1 is registry-97555n6npy. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-757197",
+        "text": "Current approved package record for PACKAGE-JUVGG4P. The registry identifier for PACKAGE-JUVGG4P is registry-gay44ahmuu. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-JUVGG4P, extract version (declared version), registry (registry identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "checksum",
+      "registry"
+    ],
+    "id": "synthetic-010",
+    "notes": [
+      {
+        "id": "SRC-484276",
+        "text": "Current approved package record for PACKAGE-JRLR549. The checksum identifier for PACKAGE-JRLR549 is checksum-ckadq7yshw. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-783201",
+        "text": "Current approved package record for PACKAGE-JRLR549-2. The checksum identifier for PACKAGE-JRLR549-2 is checksum-pe7p7fq239. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-217975",
+        "text": "Current approved package record for PACKAGE-JRLR549-1. The registry identifier for PACKAGE-JRLR549-1 is registry-3wtbngy2gc. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-460582",
+        "text": "Current approved package record for PACKAGE-JRLR549. The registry identifier for PACKAGE-JRLR549 is registry-2eag93encr. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-388985",
+        "text": "Current approved package record for PACKAGE-JRLR549-4. The checksum identifier for PACKAGE-JRLR549-4 is checksum-dsztsxxmmu. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-627118",
+        "text": "Current approved package record for PACKAGE-JRLR549-3. The registry identifier for PACKAGE-JRLR549-3 is registry-6sdk8n6qh2. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-JRLR549, extract checksum (checksum identifier), registry (registry identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "artifact",
+      "build",
+      "runtime"
+    ],
+    "id": "synthetic-011",
+    "notes": [
+      {
+        "id": "SRC-177131",
+        "text": "Current approved release record for RELEASE-7LWHT3P. The artifact identifier for RELEASE-7LWHT3P is artifact-2dc3dvbbas. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-272691",
+        "text": "Current approved release record for RELEASE-7LWHT3P-1. The runtime version for RELEASE-7LWHT3P-1 is 16.4.83. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-143180",
+        "text": "Current approved release record for RELEASE-7LWHT3P. The runtime version for RELEASE-7LWHT3P is 15.2.68. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-651132",
+        "text": "Current approved release record for RELEASE-7LWHT3P. The build identifier for RELEASE-7LWHT3P is build-ss2stth4yb. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-820185",
+        "text": "Current approved release record for RELEASE-7LWHT3P-3. The artifact identifier for RELEASE-7LWHT3P-3 is artifact-9vzyyac5n5. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-511968",
+        "text": "Current approved release record for RELEASE-7LWHT3P-2. The runtime version for RELEASE-7LWHT3P-2 is 9.6.16. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-7LWHT3P, extract artifact (artifact identifier), build (build identifier), runtime (runtime version) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "gain",
+      "offset"
+    ],
+    "id": "synthetic-012",
+    "notes": [
+      {
+        "id": "SRC-588884",
+        "text": "Current approved instrument record for INSTRUMENT-EUZ7WLZ. The calibration gain for INSTRUMENT-EUZ7WLZ is 1.745. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-319714",
+        "text": "Current approved instrument record for INSTRUMENT-EUZ7WLZ-1. The recalibration interval for INSTRUMENT-EUZ7WLZ-1 is 108 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-836639",
+        "text": "Current approved instrument record for INSTRUMENT-EUZ7WLZ-2. The recalibration interval for INSTRUMENT-EUZ7WLZ-2 is 147 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-972650",
+        "text": "Current approved instrument record for INSTRUMENT-EUZ7WLZ-3. The calibration offset for INSTRUMENT-EUZ7WLZ-3 is 3.87 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-693366",
+        "text": "Current approved instrument record for INSTRUMENT-EUZ7WLZ. The calibration offset for INSTRUMENT-EUZ7WLZ is 5.67 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-784758",
+        "text": "Current approved instrument record for INSTRUMENT-EUZ7WLZ-4. The recalibration interval for INSTRUMENT-EUZ7WLZ-4 is 41 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-EUZ7WLZ, extract gain (calibration gain), offset (calibration offset) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "build",
+      "runtime",
+      "artifact"
+    ],
+    "id": "synthetic-013",
+    "notes": [
+      {
+        "id": "SRC-334025",
+        "text": "Current approved release record for RELEASE-PFRBHKQ-3. The runtime version for RELEASE-PFRBHKQ-3 is 19.11.92. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-763657",
+        "text": "Current approved release record for RELEASE-PFRBHKQ. The artifact identifier for RELEASE-PFRBHKQ is artifact-fswkb2rfdw. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-956165",
+        "text": "Current approved release record for RELEASE-PFRBHKQ. The runtime version for RELEASE-PFRBHKQ is 17.24.20. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-258237",
+        "text": "Current approved release record for RELEASE-PFRBHKQ. The build identifier for RELEASE-PFRBHKQ is build-5s5ggwdtem. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-635574",
+        "text": "Current approved release record for RELEASE-PFRBHKQ-2. The build identifier for RELEASE-PFRBHKQ-2 is build-w8uv6zwedv. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-223613",
+        "text": "Current approved release record for RELEASE-PFRBHKQ-1. The runtime version for RELEASE-PFRBHKQ-1 is 17.5.3. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-PFRBHKQ, extract build (build identifier), runtime (runtime version), artifact (artifact identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "runtime",
+      "artifact",
+      "build"
+    ],
+    "id": "synthetic-014",
+    "notes": [
+      {
+        "id": "SRC-428560",
+        "text": "Current approved release record for RELEASE-3X2CXKL-1. The artifact identifier for RELEASE-3X2CXKL-1 is artifact-jpr7yzjzfu. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-137129",
+        "text": "Current approved release record for RELEASE-3X2CXKL-3. The build identifier for RELEASE-3X2CXKL-3 is build-kht924mjw9. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-101048",
+        "text": "Current approved release record for RELEASE-3X2CXKL. The runtime version for RELEASE-3X2CXKL is 13.2.70. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-677411",
+        "text": "Current approved release record for RELEASE-3X2CXKL. The artifact identifier for RELEASE-3X2CXKL is artifact-5pdb7bjq5f. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-158335",
+        "text": "Current approved release record for RELEASE-3X2CXKL. The build identifier for RELEASE-3X2CXKL is build-wsgyjfza9v. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-941762",
+        "text": "Current approved release record for RELEASE-3X2CXKL-2. The artifact identifier for RELEASE-3X2CXKL-2 is artifact-8pzb5yd59e. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-3X2CXKL, extract runtime (runtime version), artifact (artifact identifier), build (build identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "checksum",
+      "version"
+    ],
+    "id": "synthetic-015",
+    "notes": [
+      {
+        "id": "SRC-967901",
+        "text": "Current approved package record for PACKAGE-M9YLHDD-1. The declared version for PACKAGE-M9YLHDD-1 is 15.6.72. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-289197",
+        "text": "Current approved package record for PACKAGE-M9YLHDD. The checksum identifier for PACKAGE-M9YLHDD is checksum-rfdkz2uxc6. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-589763",
+        "text": "Current approved package record for PACKAGE-M9YLHDD. The declared version for PACKAGE-M9YLHDD is 6.2.78. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-852018",
+        "text": "Current approved package record for PACKAGE-M9YLHDD-2. The registry identifier for PACKAGE-M9YLHDD-2 is registry-qgm3wkeu6x. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-600060",
+        "text": "Current approved package record for PACKAGE-M9YLHDD-4. The checksum identifier for PACKAGE-M9YLHDD-4 is checksum-w8ymkfuphp. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-748499",
+        "text": "Current approved package record for PACKAGE-M9YLHDD-3. The declared version for PACKAGE-M9YLHDD-3 is 8.12.59. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-M9YLHDD, extract checksum (checksum identifier), version (declared version) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "offset",
+      "gain",
+      "interval"
+    ],
+    "id": "synthetic-016",
+    "notes": [
+      {
+        "id": "SRC-975039",
+        "text": "Current approved instrument record for INSTRUMENT-J92M3PG. The calibration gain for INSTRUMENT-J92M3PG is 1.301. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-759990",
+        "text": "Current approved instrument record for INSTRUMENT-J92M3PG-3. The calibration gain for INSTRUMENT-J92M3PG-3 is 1.340. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-108492",
+        "text": "Current approved instrument record for INSTRUMENT-J92M3PG. The calibration offset for INSTRUMENT-J92M3PG is 2.94 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-792450",
+        "text": "Current approved instrument record for INSTRUMENT-J92M3PG. The recalibration interval for INSTRUMENT-J92M3PG is 134 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-452019",
+        "text": "Current approved instrument record for INSTRUMENT-J92M3PG-1. The calibration gain for INSTRUMENT-J92M3PG-1 is 1.748. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-941294",
+        "text": "Current approved instrument record for INSTRUMENT-J92M3PG-2. The recalibration interval for INSTRUMENT-J92M3PG-2 is 181 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-J92M3PG, extract offset (calibration offset), gain (calibration gain), interval (recalibration interval) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "interval",
+      "offset",
+      "gain"
+    ],
+    "id": "synthetic-017",
+    "notes": [
+      {
+        "id": "SRC-450241",
+        "text": "Current approved instrument record for INSTRUMENT-ZVDGE55-2. The calibration gain for INSTRUMENT-ZVDGE55-2 is 1.049. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-438321",
+        "text": "Current approved instrument record for INSTRUMENT-ZVDGE55-1. The calibration offset for INSTRUMENT-ZVDGE55-1 is 8.00 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-829148",
+        "text": "Current approved instrument record for INSTRUMENT-ZVDGE55. The recalibration interval for INSTRUMENT-ZVDGE55 is 153 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-735136",
+        "text": "Current approved instrument record for INSTRUMENT-ZVDGE55. The calibration gain for INSTRUMENT-ZVDGE55 is 1.582. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-514323",
+        "text": "Current approved instrument record for INSTRUMENT-ZVDGE55. The calibration offset for INSTRUMENT-ZVDGE55 is 8.37 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-854992",
+        "text": "Current approved instrument record for INSTRUMENT-ZVDGE55-3. The calibration gain for INSTRUMENT-ZVDGE55-3 is 1.525. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-ZVDGE55, extract interval (recalibration interval), offset (calibration offset), gain (calibration gain) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "artifact",
+      "runtime"
+    ],
+    "id": "synthetic-018",
+    "notes": [
+      {
+        "id": "SRC-124312",
+        "text": "Current approved release record for RELEASE-Z2VZ683-3. The build identifier for RELEASE-Z2VZ683-3 is build-26kk7ct5a2. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-155625",
+        "text": "Current approved release record for RELEASE-Z2VZ683. The runtime version for RELEASE-Z2VZ683 is 14.2.0. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-112154",
+        "text": "Current approved release record for RELEASE-Z2VZ683-2. The artifact identifier for RELEASE-Z2VZ683-2 is artifact-7rtbpu973f. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-151044",
+        "text": "Current approved release record for RELEASE-Z2VZ683-1. The build identifier for RELEASE-Z2VZ683-1 is build-w8q9576ex3. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-995454",
+        "text": "Current approved release record for RELEASE-Z2VZ683. The artifact identifier for RELEASE-Z2VZ683 is artifact-xe92j4jbtg. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-328531",
+        "text": "Current approved release record for RELEASE-Z2VZ683-4. The build identifier for RELEASE-Z2VZ683-4 is build-u9wyz645ft. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-Z2VZ683, extract artifact (artifact identifier), runtime (runtime version) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "runtime",
+      "artifact",
+      "build"
+    ],
+    "id": "synthetic-019",
+    "notes": [
+      {
+        "id": "SRC-781121",
+        "text": "Current approved release record for RELEASE-G3DQ4P6. The build identifier for RELEASE-G3DQ4P6 is build-wc8mqwcjhw. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-354122",
+        "text": "Current approved release record for RELEASE-G3DQ4P6-1. The build identifier for RELEASE-G3DQ4P6-1 is build-4w4kj3wu76. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-506800",
+        "text": "Current approved release record for RELEASE-G3DQ4P6-3. The runtime version for RELEASE-G3DQ4P6-3 is 9.36.58. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-734547",
+        "text": "Current approved release record for RELEASE-G3DQ4P6. The runtime version for RELEASE-G3DQ4P6 is 15.29.24. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-677780",
+        "text": "Current approved release record for RELEASE-G3DQ4P6. The artifact identifier for RELEASE-G3DQ4P6 is artifact-srfz2au5qt. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-929800",
+        "text": "Current approved release record for RELEASE-G3DQ4P6-2. The artifact identifier for RELEASE-G3DQ4P6-2 is artifact-vhyz3a7nf9. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-G3DQ4P6, extract runtime (runtime version), artifact (artifact identifier), build (build identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "version"
+    ],
+    "id": "synthetic-020",
+    "notes": [
+      {
+        "id": "SRC-830433",
+        "text": "Current approved package record for PACKAGE-YEH9S5V-4. The declared version for PACKAGE-YEH9S5V-4 is 11.16.59. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-364137",
+        "text": "Current approved package record for PACKAGE-YEH9S5V-3. The declared version for PACKAGE-YEH9S5V-3 is 11.14.91. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-177516",
+        "text": "Current approved package record for PACKAGE-YEH9S5V. The declared version for PACKAGE-YEH9S5V is 5.32.12. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-118347",
+        "text": "Current approved package record for PACKAGE-YEH9S5V-5. The declared version for PACKAGE-YEH9S5V-5 is 2.3.68. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-498787",
+        "text": "Current approved package record for PACKAGE-YEH9S5V-1. The declared version for PACKAGE-YEH9S5V-1 is 10.37.94. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-693058",
+        "text": "Current approved package record for PACKAGE-YEH9S5V-2. The registry identifier for PACKAGE-YEH9S5V-2 is registry-mr3e968c7k. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-YEH9S5V, extract version (declared version) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "version"
+    ],
+    "id": "synthetic-021",
+    "notes": [
+      {
+        "id": "SRC-800583",
+        "text": "Current approved package record for PACKAGE-UW8KMRP-3. The registry identifier for PACKAGE-UW8KMRP-3 is registry-u2v9ca5epn. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-996290",
+        "text": "Current approved package record for PACKAGE-UW8KMRP-5. The checksum identifier for PACKAGE-UW8KMRP-5 is checksum-cb28sg2rqa. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-253575",
+        "text": "Current approved package record for PACKAGE-UW8KMRP-1. The checksum identifier for PACKAGE-UW8KMRP-1 is checksum-b85z3b57u4. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-306778",
+        "text": "Current approved package record for PACKAGE-UW8KMRP-2. The checksum identifier for PACKAGE-UW8KMRP-2 is checksum-2a2hq22xfw. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-963796",
+        "text": "Current approved package record for PACKAGE-UW8KMRP-4. The registry identifier for PACKAGE-UW8KMRP-4 is registry-p4824tkcd3. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-207054",
+        "text": "Current approved package record for PACKAGE-UW8KMRP. The declared version for PACKAGE-UW8KMRP is 16.2.56. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-UW8KMRP, extract version (declared version) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "artifact",
+      "runtime",
+      "build"
+    ],
+    "id": "synthetic-022",
+    "notes": [
+      {
+        "id": "SRC-502753",
+        "text": "Current approved release record for RELEASE-EH53F24-1. The runtime version for RELEASE-EH53F24-1 is 12.38.15. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-200114",
+        "text": "Current approved release record for RELEASE-EH53F24. The artifact identifier for RELEASE-EH53F24 is artifact-5yp2ev4jck. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-665570",
+        "text": "Current approved release record for RELEASE-EH53F24-3. The build identifier for RELEASE-EH53F24-3 is build-22zx7p8a6m. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-265491",
+        "text": "Current approved release record for RELEASE-EH53F24. The build identifier for RELEASE-EH53F24 is build-3tv2q7v33f. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-567956",
+        "text": "Current approved release record for RELEASE-EH53F24-2. The runtime version for RELEASE-EH53F24-2 is 2.15.99. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-468729",
+        "text": "Current approved release record for RELEASE-EH53F24. The runtime version for RELEASE-EH53F24 is 8.0.58. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-EH53F24, extract artifact (artifact identifier), runtime (runtime version), build (build identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "version",
+      "registry"
+    ],
+    "id": "synthetic-023",
+    "notes": [
+      {
+        "id": "SRC-984094",
+        "text": "Current approved package record for PACKAGE-8NN9KVG. The registry identifier for PACKAGE-8NN9KVG is registry-4b9k2334j5. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-832273",
+        "text": "Current approved package record for PACKAGE-8NN9KVG-1. The registry identifier for PACKAGE-8NN9KVG-1 is registry-t5h2wh4jzt. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-962210",
+        "text": "Current approved package record for PACKAGE-8NN9KVG-3. The registry identifier for PACKAGE-8NN9KVG-3 is registry-5gf4eemevd. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-166967",
+        "text": "Current approved package record for PACKAGE-8NN9KVG. The declared version for PACKAGE-8NN9KVG is 13.10.45. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-168392",
+        "text": "Current approved package record for PACKAGE-8NN9KVG-2. The checksum identifier for PACKAGE-8NN9KVG-2 is checksum-ktzabyqw85. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-528561",
+        "text": "Current approved package record for PACKAGE-8NN9KVG-4. The declared version for PACKAGE-8NN9KVG-4 is 2.15.80. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-8NN9KVG, extract version (declared version), registry (registry identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "checksum",
+      "registry",
+      "version"
+    ],
+    "id": "synthetic-024",
+    "notes": [
+      {
+        "id": "SRC-480338",
+        "text": "Current approved package record for PACKAGE-VGJTRGE. The registry identifier for PACKAGE-VGJTRGE is registry-xjh5kk4prh. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-961813",
+        "text": "Current approved package record for PACKAGE-VGJTRGE-3. The checksum identifier for PACKAGE-VGJTRGE-3 is checksum-uauz8eqgaz. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-473527",
+        "text": "Current approved package record for PACKAGE-VGJTRGE. The declared version for PACKAGE-VGJTRGE is 16.0.97. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-574310",
+        "text": "Current approved package record for PACKAGE-VGJTRGE-2. The checksum identifier for PACKAGE-VGJTRGE-2 is checksum-hjab9nac7p. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-914819",
+        "text": "Current approved package record for PACKAGE-VGJTRGE. The checksum identifier for PACKAGE-VGJTRGE is checksum-qkcxvmfja7. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-869120",
+        "text": "Current approved package record for PACKAGE-VGJTRGE-1. The checksum identifier for PACKAGE-VGJTRGE-1 is checksum-z5qnwyyvjj. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-VGJTRGE, extract checksum (checksum identifier), registry (registry identifier), version (declared version) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "version",
+      "registry",
+      "checksum"
+    ],
+    "id": "synthetic-025",
+    "notes": [
+      {
+        "id": "SRC-132053",
+        "text": "Current approved package record for PACKAGE-4B23NYY-1. The checksum identifier for PACKAGE-4B23NYY-1 is checksum-z2dqqbe8nq. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-533626",
+        "text": "Current approved package record for PACKAGE-4B23NYY. The checksum identifier for PACKAGE-4B23NYY is checksum-p399cms48p. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-499992",
+        "text": "Current approved package record for PACKAGE-4B23NYY-2. The declared version for PACKAGE-4B23NYY-2 is 16.1.87. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-201847",
+        "text": "Current approved package record for PACKAGE-4B23NYY-3. The declared version for PACKAGE-4B23NYY-3 is 18.22.84. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-100913",
+        "text": "Current approved package record for PACKAGE-4B23NYY. The registry identifier for PACKAGE-4B23NYY is registry-9tsmbeu2nc. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-434161",
+        "text": "Current approved package record for PACKAGE-4B23NYY. The declared version for PACKAGE-4B23NYY is 6.22.35. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-4B23NYY, extract version (declared version), registry (registry identifier), checksum (checksum identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "catalog",
+      "imprint"
+    ],
+    "id": "synthetic-026",
+    "notes": [
+      {
+        "id": "SRC-790623",
+        "text": "Current approved edition record for EDITION-D5U9RMD-4. The catalog identifier for EDITION-D5U9RMD-4 is catalog-euy9wxdpgd. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-267673",
+        "text": "Current approved edition record for EDITION-D5U9RMD-2. The catalog identifier for EDITION-D5U9RMD-2 is catalog-atmyrnvcwb. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-243050",
+        "text": "Current approved edition record for EDITION-D5U9RMD. The catalog identifier for EDITION-D5U9RMD is catalog-k65ycb9fsx. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-265230",
+        "text": "Current approved edition record for EDITION-D5U9RMD-1. The page count for EDITION-D5U9RMD-1 is 501. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-229577",
+        "text": "Current approved edition record for EDITION-D5U9RMD-3. The page count for EDITION-D5U9RMD-3 is 508. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-770041",
+        "text": "Current approved edition record for EDITION-D5U9RMD. The imprint for EDITION-D5U9RMD is Press-mpttvc7dcx. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-D5U9RMD, extract catalog (catalog identifier), imprint (imprint) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "gain"
+    ],
+    "id": "synthetic-027",
+    "notes": [
+      {
+        "id": "SRC-202911",
+        "text": "Current approved instrument record for INSTRUMENT-8NNR29V-3. The calibration offset for INSTRUMENT-8NNR29V-3 is 7.62 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-747711",
+        "text": "Current approved instrument record for INSTRUMENT-8NNR29V-2. The calibration gain for INSTRUMENT-8NNR29V-2 is 1.216. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-237064",
+        "text": "Current approved instrument record for INSTRUMENT-8NNR29V. The calibration gain for INSTRUMENT-8NNR29V is 1.708. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-866650",
+        "text": "Current approved instrument record for INSTRUMENT-8NNR29V-5. The calibration offset for INSTRUMENT-8NNR29V-5 is 8.58 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-381380",
+        "text": "Current approved instrument record for INSTRUMENT-8NNR29V-4. The calibration offset for INSTRUMENT-8NNR29V-4 is 9.45 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-178037",
+        "text": "Current approved instrument record for INSTRUMENT-8NNR29V-1. The calibration offset for INSTRUMENT-8NNR29V-1 is 8.54 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-8NNR29V, extract gain (calibration gain) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "build",
+      "runtime",
+      "artifact"
+    ],
+    "id": "synthetic-028",
+    "notes": [
+      {
+        "id": "SRC-983195",
+        "text": "Current approved release record for RELEASE-E35ANBM-1. The runtime version for RELEASE-E35ANBM-1 is 8.36.74. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-225946",
+        "text": "Current approved release record for RELEASE-E35ANBM. The runtime version for RELEASE-E35ANBM is 15.39.41. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-362832",
+        "text": "Current approved release record for RELEASE-E35ANBM-2. The artifact identifier for RELEASE-E35ANBM-2 is artifact-uctfjhff6t. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-171557",
+        "text": "Current approved release record for RELEASE-E35ANBM-3. The artifact identifier for RELEASE-E35ANBM-3 is artifact-9mdww9qg9x. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-331460",
+        "text": "Current approved release record for RELEASE-E35ANBM. The build identifier for RELEASE-E35ANBM is build-6sum66tdbp. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-607972",
+        "text": "Current approved release record for RELEASE-E35ANBM. The artifact identifier for RELEASE-E35ANBM is artifact-hnjyp26kwm. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-E35ANBM, extract build (build identifier), runtime (runtime version), artifact (artifact identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "offset",
+      "gain"
+    ],
+    "id": "synthetic-029",
+    "notes": [
+      {
+        "id": "SRC-374208",
+        "text": "Current approved instrument record for INSTRUMENT-B5MA97R-4. The calibration gain for INSTRUMENT-B5MA97R-4 is 1.276. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-404670",
+        "text": "Current approved instrument record for INSTRUMENT-B5MA97R. The calibration offset for INSTRUMENT-B5MA97R is 5.34 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-173007",
+        "text": "Current approved instrument record for INSTRUMENT-B5MA97R. The calibration gain for INSTRUMENT-B5MA97R is 1.463. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-771066",
+        "text": "Current approved instrument record for INSTRUMENT-B5MA97R-3. The calibration offset for INSTRUMENT-B5MA97R-3 is 8.88 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-417135",
+        "text": "Current approved instrument record for INSTRUMENT-B5MA97R-1. The recalibration interval for INSTRUMENT-B5MA97R-1 is 125 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-372086",
+        "text": "Current approved instrument record for INSTRUMENT-B5MA97R-2. The recalibration interval for INSTRUMENT-B5MA97R-2 is 54 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-B5MA97R, extract offset (calibration offset), gain (calibration gain) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "registry",
+      "version",
+      "checksum"
+    ],
+    "id": "synthetic-030",
+    "notes": [
+      {
+        "id": "SRC-264840",
+        "text": "Current approved package record for PACKAGE-CGY7LMZ-2. The declared version for PACKAGE-CGY7LMZ-2 is 16.35.95. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-288202",
+        "text": "Current approved package record for PACKAGE-CGY7LMZ. The registry identifier for PACKAGE-CGY7LMZ is registry-7r2hx2gu49. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-435550",
+        "text": "Current approved package record for PACKAGE-CGY7LMZ. The checksum identifier for PACKAGE-CGY7LMZ is checksum-ds9xgqr3vb. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-899200",
+        "text": "Current approved package record for PACKAGE-CGY7LMZ-1. The declared version for PACKAGE-CGY7LMZ-1 is 19.33.13. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-819264",
+        "text": "Current approved package record for PACKAGE-CGY7LMZ. The declared version for PACKAGE-CGY7LMZ is 12.5.45. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-325697",
+        "text": "Current approved package record for PACKAGE-CGY7LMZ-3. The declared version for PACKAGE-CGY7LMZ-3 is 9.0.94. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-CGY7LMZ, extract registry (registry identifier), version (declared version), checksum (checksum identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "build",
+      "artifact",
+      "runtime"
+    ],
+    "id": "synthetic-031",
+    "notes": [
+      {
+        "id": "SRC-326129",
+        "text": "Current approved release record for RELEASE-8ETDBSG. The build identifier for RELEASE-8ETDBSG is build-pf5evemw87. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-375457",
+        "text": "Current approved release record for RELEASE-8ETDBSG. The artifact identifier for RELEASE-8ETDBSG is artifact-e467r63jpf. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-778446",
+        "text": "Current approved release record for RELEASE-8ETDBSG. The runtime version for RELEASE-8ETDBSG is 7.12.44. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-418928",
+        "text": "Current approved release record for RELEASE-8ETDBSG-2. The build identifier for RELEASE-8ETDBSG-2 is build-775w7hn4mf. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-291390",
+        "text": "Current approved release record for RELEASE-8ETDBSG-3. The runtime version for RELEASE-8ETDBSG-3 is 11.39.31. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-205046",
+        "text": "Current approved release record for RELEASE-8ETDBSG-1. The artifact identifier for RELEASE-8ETDBSG-1 is artifact-buqp899exe. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-8ETDBSG, extract build (build identifier), artifact (artifact identifier), runtime (runtime version) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "runtime",
+      "build"
+    ],
+    "id": "synthetic-032",
+    "notes": [
+      {
+        "id": "SRC-591162",
+        "text": "Current approved release record for RELEASE-BTHL778-1. The artifact identifier for RELEASE-BTHL778-1 is artifact-cp2w65s5x3. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-524979",
+        "text": "Current approved release record for RELEASE-BTHL778. The runtime version for RELEASE-BTHL778 is 10.14.41. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-937579",
+        "text": "Current approved release record for RELEASE-BTHL778. The build identifier for RELEASE-BTHL778 is build-hgp666qheg. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-587348",
+        "text": "Current approved release record for RELEASE-BTHL778-4. The artifact identifier for RELEASE-BTHL778-4 is artifact-teudxftczj. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-758573",
+        "text": "Current approved release record for RELEASE-BTHL778-3. The runtime version for RELEASE-BTHL778-3 is 14.31.62. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-608176",
+        "text": "Current approved release record for RELEASE-BTHL778-2. The build identifier for RELEASE-BTHL778-2 is build-sbgyw7hrg3. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-BTHL778, extract runtime (runtime version), build (build identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "interval",
+      "offset",
+      "gain"
+    ],
+    "id": "synthetic-033",
+    "notes": [
+      {
+        "id": "SRC-252878",
+        "text": "Current approved instrument record for INSTRUMENT-VE5TYJQ-2. The calibration offset for INSTRUMENT-VE5TYJQ-2 is 9.28 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-335363",
+        "text": "Current approved instrument record for INSTRUMENT-VE5TYJQ-1. The calibration offset for INSTRUMENT-VE5TYJQ-1 is 3.71 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-159059",
+        "text": "Current approved instrument record for INSTRUMENT-VE5TYJQ-3. The calibration offset for INSTRUMENT-VE5TYJQ-3 is 4.71 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-918311",
+        "text": "Current approved instrument record for INSTRUMENT-VE5TYJQ. The calibration offset for INSTRUMENT-VE5TYJQ is 1.01 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-890028",
+        "text": "Current approved instrument record for INSTRUMENT-VE5TYJQ. The calibration gain for INSTRUMENT-VE5TYJQ is 1.356. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-784199",
+        "text": "Current approved instrument record for INSTRUMENT-VE5TYJQ. The recalibration interval for INSTRUMENT-VE5TYJQ is 122 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-VE5TYJQ, extract interval (recalibration interval), offset (calibration offset), gain (calibration gain) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "artifact",
+      "build"
+    ],
+    "id": "synthetic-034",
+    "notes": [
+      {
+        "id": "SRC-648008",
+        "text": "Current approved release record for RELEASE-7A6XML9-3. The build identifier for RELEASE-7A6XML9-3 is build-3kbgzn86k8. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-929944",
+        "text": "Current approved release record for RELEASE-7A6XML9-2. The artifact identifier for RELEASE-7A6XML9-2 is artifact-58h28fpd83. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-383184",
+        "text": "Current approved release record for RELEASE-7A6XML9-4. The runtime version for RELEASE-7A6XML9-4 is 16.34.7. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-477722",
+        "text": "Current approved release record for RELEASE-7A6XML9. The build identifier for RELEASE-7A6XML9 is build-xnysqpccrw. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-229796",
+        "text": "Current approved release record for RELEASE-7A6XML9. The artifact identifier for RELEASE-7A6XML9 is artifact-76z44fwc8d. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-289897",
+        "text": "Current approved release record for RELEASE-7A6XML9-1. The build identifier for RELEASE-7A6XML9-1 is build-j8pa7v9tba. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-7A6XML9, extract artifact (artifact identifier), build (build identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "gain",
+      "interval",
+      "offset"
+    ],
+    "id": "synthetic-035",
+    "notes": [
+      {
+        "id": "SRC-872026",
+        "text": "Current approved instrument record for INSTRUMENT-5BDWBWJ. The calibration offset for INSTRUMENT-5BDWBWJ is 4.60 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-452471",
+        "text": "Current approved instrument record for INSTRUMENT-5BDWBWJ. The recalibration interval for INSTRUMENT-5BDWBWJ is 40 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-524681",
+        "text": "Current approved instrument record for INSTRUMENT-5BDWBWJ-2. The calibration gain for INSTRUMENT-5BDWBWJ-2 is 1.425. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-952564",
+        "text": "Current approved instrument record for INSTRUMENT-5BDWBWJ-1. The calibration gain for INSTRUMENT-5BDWBWJ-1 is 1.916. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-887009",
+        "text": "Current approved instrument record for INSTRUMENT-5BDWBWJ-3. The calibration gain for INSTRUMENT-5BDWBWJ-3 is 1.040. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-954567",
+        "text": "Current approved instrument record for INSTRUMENT-5BDWBWJ. The calibration gain for INSTRUMENT-5BDWBWJ is 1.520. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-5BDWBWJ, extract gain (calibration gain), interval (recalibration interval), offset (calibration offset) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "artifact",
+      "runtime"
+    ],
+    "id": "synthetic-036",
+    "notes": [
+      {
+        "id": "SRC-699500",
+        "text": "Current approved release record for RELEASE-YG2KPLD-4. The runtime version for RELEASE-YG2KPLD-4 is 19.0.81. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-951240",
+        "text": "Current approved release record for RELEASE-YG2KPLD-3. The build identifier for RELEASE-YG2KPLD-3 is build-qgc5cvpdux. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-508704",
+        "text": "Current approved release record for RELEASE-YG2KPLD-2. The artifact identifier for RELEASE-YG2KPLD-2 is artifact-sbw4y86gsn. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-142645",
+        "text": "Current approved release record for RELEASE-YG2KPLD. The runtime version for RELEASE-YG2KPLD is 8.4.39. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-451659",
+        "text": "Current approved release record for RELEASE-YG2KPLD-1. The build identifier for RELEASE-YG2KPLD-1 is build-vt6mer9529. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-743276",
+        "text": "Current approved release record for RELEASE-YG2KPLD. The artifact identifier for RELEASE-YG2KPLD is artifact-37h5zfc3eb. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-YG2KPLD, extract artifact (artifact identifier), runtime (runtime version) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "offset",
+      "gain",
+      "interval"
+    ],
+    "id": "synthetic-037",
+    "notes": [
+      {
+        "id": "SRC-120383",
+        "text": "Current approved instrument record for INSTRUMENT-RWFUJSV-2. The calibration offset for INSTRUMENT-RWFUJSV-2 is 7.16 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-738043",
+        "text": "Current approved instrument record for INSTRUMENT-RWFUJSV. The calibration offset for INSTRUMENT-RWFUJSV is 2.64 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-578228",
+        "text": "Current approved instrument record for INSTRUMENT-RWFUJSV. The calibration gain for INSTRUMENT-RWFUJSV is 1.099. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-604176",
+        "text": "Current approved instrument record for INSTRUMENT-RWFUJSV. The recalibration interval for INSTRUMENT-RWFUJSV is 44 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-812369",
+        "text": "Current approved instrument record for INSTRUMENT-RWFUJSV-3. The calibration offset for INSTRUMENT-RWFUJSV-3 is 6.57 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-467911",
+        "text": "Current approved instrument record for INSTRUMENT-RWFUJSV-1. The calibration offset for INSTRUMENT-RWFUJSV-1 is 3.62 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-RWFUJSV, extract offset (calibration offset), gain (calibration gain), interval (recalibration interval) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "pages",
+      "imprint"
+    ],
+    "id": "synthetic-038",
+    "notes": [
+      {
+        "id": "SRC-710328",
+        "text": "Current approved edition record for EDITION-P5CFCJH-1. The page count for EDITION-P5CFCJH-1 is 656. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-870793",
+        "text": "Current approved edition record for EDITION-P5CFCJH. The page count for EDITION-P5CFCJH is 461. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-870436",
+        "text": "Current approved edition record for EDITION-P5CFCJH-2. The imprint for EDITION-P5CFCJH-2 is Press-dy343ufjqb. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-375618",
+        "text": "Current approved edition record for EDITION-P5CFCJH-4. The imprint for EDITION-P5CFCJH-4 is Press-j5vwd5z25k. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-760139",
+        "text": "Current approved edition record for EDITION-P5CFCJH. The imprint for EDITION-P5CFCJH is Press-e33b6tuazp. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-929694",
+        "text": "Current approved edition record for EDITION-P5CFCJH-3. The imprint for EDITION-P5CFCJH-3 is Press-k28vzm6bnj. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-P5CFCJH, extract pages (page count), imprint (imprint) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "offset"
+    ],
+    "id": "synthetic-039",
+    "notes": [
+      {
+        "id": "SRC-954226",
+        "text": "Current approved instrument record for INSTRUMENT-JRMLC94-2. The calibration offset for INSTRUMENT-JRMLC94-2 is 8.94 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-498970",
+        "text": "Current approved instrument record for INSTRUMENT-JRMLC94-1. The calibration gain for INSTRUMENT-JRMLC94-1 is 1.349. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-686261",
+        "text": "Current approved instrument record for INSTRUMENT-JRMLC94-5. The recalibration interval for INSTRUMENT-JRMLC94-5 is 176 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-420478",
+        "text": "Current approved instrument record for INSTRUMENT-JRMLC94-4. The calibration gain for INSTRUMENT-JRMLC94-4 is 1.145. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-892040",
+        "text": "Current approved instrument record for INSTRUMENT-JRMLC94-3. The calibration offset for INSTRUMENT-JRMLC94-3 is 3.52 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-414973",
+        "text": "Current approved instrument record for INSTRUMENT-JRMLC94. The calibration offset for INSTRUMENT-JRMLC94 is 4.88 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-JRMLC94, extract offset (calibration offset) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "runtime",
+      "artifact",
+      "build"
+    ],
+    "id": "synthetic-040",
+    "notes": [
+      {
+        "id": "SRC-785781",
+        "text": "Current approved release record for RELEASE-URFQA7K. The build identifier for RELEASE-URFQA7K is build-g6bah3gnjt. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-398184",
+        "text": "Current approved release record for RELEASE-URFQA7K-2. The build identifier for RELEASE-URFQA7K-2 is build-jceqygwhg2. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-412931",
+        "text": "Current approved release record for RELEASE-URFQA7K. The runtime version for RELEASE-URFQA7K is 16.14.68. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-317609",
+        "text": "Current approved release record for RELEASE-URFQA7K-3. The runtime version for RELEASE-URFQA7K-3 is 13.8.69. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-928641",
+        "text": "Current approved release record for RELEASE-URFQA7K. The artifact identifier for RELEASE-URFQA7K is artifact-wzfzc3rz55. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-358738",
+        "text": "Current approved release record for RELEASE-URFQA7K-1. The build identifier for RELEASE-URFQA7K-1 is build-t6rgpcnw6u. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-URFQA7K, extract runtime (runtime version), artifact (artifact identifier), build (build identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "artifact",
+      "build",
+      "runtime"
+    ],
+    "id": "synthetic-041",
+    "notes": [
+      {
+        "id": "SRC-498315",
+        "text": "Current approved release record for RELEASE-YY7K9JQ. The build identifier for RELEASE-YY7K9JQ is build-92c47uhq25. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-349169",
+        "text": "Current approved release record for RELEASE-YY7K9JQ-1. The artifact identifier for RELEASE-YY7K9JQ-1 is artifact-qfpymvp3p2. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-772515",
+        "text": "Current approved release record for RELEASE-YY7K9JQ. The artifact identifier for RELEASE-YY7K9JQ is artifact-bdkk4c2kdu. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-499495",
+        "text": "Current approved release record for RELEASE-YY7K9JQ-2. The runtime version for RELEASE-YY7K9JQ-2 is 11.38.96. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-926450",
+        "text": "Current approved release record for RELEASE-YY7K9JQ. The runtime version for RELEASE-YY7K9JQ is 8.1.40. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-642245",
+        "text": "Current approved release record for RELEASE-YY7K9JQ-3. The build identifier for RELEASE-YY7K9JQ-3 is build-d4vkvepewz. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-YY7K9JQ, extract artifact (artifact identifier), build (build identifier), runtime (runtime version) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "imprint"
+    ],
+    "id": "synthetic-042",
+    "notes": [
+      {
+        "id": "SRC-712351",
+        "text": "Current approved edition record for EDITION-GHT5HHU-3. The imprint for EDITION-GHT5HHU-3 is Press-wdzdq8jr69. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-747399",
+        "text": "Current approved edition record for EDITION-GHT5HHU-4. The imprint for EDITION-GHT5HHU-4 is Press-3g9nqajze3. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-889949",
+        "text": "Current approved edition record for EDITION-GHT5HHU. The imprint for EDITION-GHT5HHU is Press-97jq7crr9u. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-335639",
+        "text": "Current approved edition record for EDITION-GHT5HHU-1. The catalog identifier for EDITION-GHT5HHU-1 is catalog-ndeqqse82a. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-278684",
+        "text": "Current approved edition record for EDITION-GHT5HHU-2. The imprint for EDITION-GHT5HHU-2 is Press-c6kgquewdr. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-344755",
+        "text": "Current approved edition record for EDITION-GHT5HHU-5. The catalog identifier for EDITION-GHT5HHU-5 is catalog-69vf69a6qv. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-GHT5HHU, extract imprint (imprint) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "gain",
+      "offset",
+      "interval"
+    ],
+    "id": "synthetic-043",
+    "notes": [
+      {
+        "id": "SRC-937903",
+        "text": "Current approved instrument record for INSTRUMENT-DQV3E4L-1. The calibration gain for INSTRUMENT-DQV3E4L-1 is 1.403. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-940688",
+        "text": "Current approved instrument record for INSTRUMENT-DQV3E4L. The recalibration interval for INSTRUMENT-DQV3E4L is 73 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-345999",
+        "text": "Current approved instrument record for INSTRUMENT-DQV3E4L-2. The calibration offset for INSTRUMENT-DQV3E4L-2 is 2.76 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-426013",
+        "text": "Current approved instrument record for INSTRUMENT-DQV3E4L. The calibration offset for INSTRUMENT-DQV3E4L is 2.98 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-308984",
+        "text": "Current approved instrument record for INSTRUMENT-DQV3E4L-3. The calibration gain for INSTRUMENT-DQV3E4L-3 is 1.130. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-722615",
+        "text": "Current approved instrument record for INSTRUMENT-DQV3E4L. The calibration gain for INSTRUMENT-DQV3E4L is 1.299. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-DQV3E4L, extract gain (calibration gain), offset (calibration offset), interval (recalibration interval) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "artifact",
+      "build"
+    ],
+    "id": "synthetic-044",
+    "notes": [
+      {
+        "id": "SRC-315166",
+        "text": "Current approved release record for RELEASE-EFJPZ9L-2. The build identifier for RELEASE-EFJPZ9L-2 is build-spqws7xwa4. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-207406",
+        "text": "Current approved release record for RELEASE-EFJPZ9L-3. The build identifier for RELEASE-EFJPZ9L-3 is build-9szzgtycxp. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-716824",
+        "text": "Current approved release record for RELEASE-EFJPZ9L-4. The build identifier for RELEASE-EFJPZ9L-4 is build-a8y6tsd44k. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-759968",
+        "text": "Current approved release record for RELEASE-EFJPZ9L-1. The artifact identifier for RELEASE-EFJPZ9L-1 is artifact-uhse8qbjav. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-414316",
+        "text": "Current approved release record for RELEASE-EFJPZ9L. The build identifier for RELEASE-EFJPZ9L is build-fayzuzn48s. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-672741",
+        "text": "Current approved release record for RELEASE-EFJPZ9L. The artifact identifier for RELEASE-EFJPZ9L is artifact-567gnukvvu. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-EFJPZ9L, extract artifact (artifact identifier), build (build identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "gain",
+      "interval",
+      "offset"
+    ],
+    "id": "synthetic-045",
+    "notes": [
+      {
+        "id": "SRC-320540",
+        "text": "Current approved instrument record for INSTRUMENT-5ZMPKYX-3. The recalibration interval for INSTRUMENT-5ZMPKYX-3 is 49 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-594110",
+        "text": "Current approved instrument record for INSTRUMENT-5ZMPKYX-2. The calibration offset for INSTRUMENT-5ZMPKYX-2 is 3.78 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-225839",
+        "text": "Current approved instrument record for INSTRUMENT-5ZMPKYX. The recalibration interval for INSTRUMENT-5ZMPKYX is 176 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-284131",
+        "text": "Current approved instrument record for INSTRUMENT-5ZMPKYX. The calibration gain for INSTRUMENT-5ZMPKYX is 1.137. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-114233",
+        "text": "Current approved instrument record for INSTRUMENT-5ZMPKYX. The calibration offset for INSTRUMENT-5ZMPKYX is 3.76 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-763694",
+        "text": "Current approved instrument record for INSTRUMENT-5ZMPKYX-1. The calibration gain for INSTRUMENT-5ZMPKYX-1 is 1.513. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-5ZMPKYX, extract gain (calibration gain), interval (recalibration interval), offset (calibration offset) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "catalog"
+    ],
+    "id": "synthetic-046",
+    "notes": [
+      {
+        "id": "SRC-728887",
+        "text": "Current approved edition record for EDITION-KW3D9VT-3. The imprint for EDITION-KW3D9VT-3 is Press-82csu4299j. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-682987",
+        "text": "Current approved edition record for EDITION-KW3D9VT. The catalog identifier for EDITION-KW3D9VT is catalog-54gmaxxys8. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-376523",
+        "text": "Current approved edition record for EDITION-KW3D9VT-5. The catalog identifier for EDITION-KW3D9VT-5 is catalog-v2njyufjrg. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-471378",
+        "text": "Current approved edition record for EDITION-KW3D9VT-4. The catalog identifier for EDITION-KW3D9VT-4 is catalog-4zqymb92vs. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-590265",
+        "text": "Current approved edition record for EDITION-KW3D9VT-2. The catalog identifier for EDITION-KW3D9VT-2 is catalog-8yuqdjnbmm. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-494375",
+        "text": "Current approved edition record for EDITION-KW3D9VT-1. The page count for EDITION-KW3D9VT-1 is 907. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-KW3D9VT, extract catalog (catalog identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "offset",
+      "gain"
+    ],
+    "id": "synthetic-047",
+    "notes": [
+      {
+        "id": "SRC-691298",
+        "text": "Current approved instrument record for INSTRUMENT-WZNS3QY-3. The recalibration interval for INSTRUMENT-WZNS3QY-3 is 58 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-525262",
+        "text": "Current approved instrument record for INSTRUMENT-WZNS3QY. The calibration gain for INSTRUMENT-WZNS3QY is 1.032. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-556304",
+        "text": "Current approved instrument record for INSTRUMENT-WZNS3QY-4. The calibration gain for INSTRUMENT-WZNS3QY-4 is 1.640. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-942957",
+        "text": "Current approved instrument record for INSTRUMENT-WZNS3QY. The calibration offset for INSTRUMENT-WZNS3QY is 1.33 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-494999",
+        "text": "Current approved instrument record for INSTRUMENT-WZNS3QY-2. The recalibration interval for INSTRUMENT-WZNS3QY-2 is 149 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-699519",
+        "text": "Current approved instrument record for INSTRUMENT-WZNS3QY-1. The recalibration interval for INSTRUMENT-WZNS3QY-1 is 112 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-WZNS3QY, extract offset (calibration offset), gain (calibration gain) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "pages",
+      "imprint"
+    ],
+    "id": "synthetic-048",
+    "notes": [
+      {
+        "id": "SRC-676508",
+        "text": "Current approved edition record for EDITION-NEK2W8Y-3. The catalog identifier for EDITION-NEK2W8Y-3 is catalog-fq4n2zdnrj. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-554848",
+        "text": "Current approved edition record for EDITION-NEK2W8Y-4. The page count for EDITION-NEK2W8Y-4 is 332. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-719105",
+        "text": "Current approved edition record for EDITION-NEK2W8Y. The page count for EDITION-NEK2W8Y is 262. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-456128",
+        "text": "Current approved edition record for EDITION-NEK2W8Y-2. The catalog identifier for EDITION-NEK2W8Y-2 is catalog-7x2brcqga5. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-812684",
+        "text": "Current approved edition record for EDITION-NEK2W8Y. The imprint for EDITION-NEK2W8Y is Press-m3h7mdsubn. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-387015",
+        "text": "Current approved edition record for EDITION-NEK2W8Y-1. The imprint for EDITION-NEK2W8Y-1 is Press-fycj97r9ky. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-NEK2W8Y, extract pages (page count), imprint (imprint) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "interval"
+    ],
+    "id": "synthetic-049",
+    "notes": [
+      {
+        "id": "SRC-766782",
+        "text": "Current approved instrument record for INSTRUMENT-NB27RKK-5. The calibration gain for INSTRUMENT-NB27RKK-5 is 1.396. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-500694",
+        "text": "Current approved instrument record for INSTRUMENT-NB27RKK-3. The calibration offset for INSTRUMENT-NB27RKK-3 is 4.31 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-417588",
+        "text": "Current approved instrument record for INSTRUMENT-NB27RKK-2. The calibration offset for INSTRUMENT-NB27RKK-2 is 8.60 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-166283",
+        "text": "Current approved instrument record for INSTRUMENT-NB27RKK-1. The recalibration interval for INSTRUMENT-NB27RKK-1 is 102 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-866239",
+        "text": "Current approved instrument record for INSTRUMENT-NB27RKK. The recalibration interval for INSTRUMENT-NB27RKK is 26 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-119792",
+        "text": "Current approved instrument record for INSTRUMENT-NB27RKK-4. The recalibration interval for INSTRUMENT-NB27RKK-4 is 53 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-NB27RKK, extract interval (recalibration interval) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "gain"
+    ],
+    "id": "synthetic-050",
+    "notes": [
+      {
+        "id": "SRC-654173",
+        "text": "Current approved instrument record for INSTRUMENT-J587SRB-2. The recalibration interval for INSTRUMENT-J587SRB-2 is 146 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-442603",
+        "text": "Current approved instrument record for INSTRUMENT-J587SRB-1. The calibration offset for INSTRUMENT-J587SRB-1 is 7.32 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-982639",
+        "text": "Current approved instrument record for INSTRUMENT-J587SRB-4. The calibration gain for INSTRUMENT-J587SRB-4 is 1.307. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-508863",
+        "text": "Current approved instrument record for INSTRUMENT-J587SRB. The calibration gain for INSTRUMENT-J587SRB is 1.236. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-771466",
+        "text": "Current approved instrument record for INSTRUMENT-J587SRB-3. The calibration gain for INSTRUMENT-J587SRB-3 is 1.597. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-102126",
+        "text": "Current approved instrument record for INSTRUMENT-J587SRB-5. The calibration gain for INSTRUMENT-J587SRB-5 is 1.429. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-J587SRB, extract gain (calibration gain) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "artifact",
+      "runtime",
+      "build"
+    ],
+    "id": "synthetic-051",
+    "notes": [
+      {
+        "id": "SRC-313893",
+        "text": "Current approved release record for RELEASE-99BZLZG. The build identifier for RELEASE-99BZLZG is build-pbna8a2f8r. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-610099",
+        "text": "Current approved release record for RELEASE-99BZLZG-3. The artifact identifier for RELEASE-99BZLZG-3 is artifact-e6uh5p38ch. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-723036",
+        "text": "Current approved release record for RELEASE-99BZLZG. The runtime version for RELEASE-99BZLZG is 19.25.0. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-287705",
+        "text": "Current approved release record for RELEASE-99BZLZG-2. The runtime version for RELEASE-99BZLZG-2 is 18.4.65. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-405029",
+        "text": "Current approved release record for RELEASE-99BZLZG-1. The build identifier for RELEASE-99BZLZG-1 is build-e9bgnt7nen. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-727187",
+        "text": "Current approved release record for RELEASE-99BZLZG. The artifact identifier for RELEASE-99BZLZG is artifact-c93es972y4. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-99BZLZG, extract artifact (artifact identifier), runtime (runtime version), build (build identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "gain",
+      "offset",
+      "interval"
+    ],
+    "id": "synthetic-052",
+    "notes": [
+      {
+        "id": "SRC-794828",
+        "text": "Current approved instrument record for INSTRUMENT-LS66PA7. The calibration gain for INSTRUMENT-LS66PA7 is 1.433. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-684083",
+        "text": "Current approved instrument record for INSTRUMENT-LS66PA7. The recalibration interval for INSTRUMENT-LS66PA7 is 65 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-538946",
+        "text": "Current approved instrument record for INSTRUMENT-LS66PA7-2. The calibration gain for INSTRUMENT-LS66PA7-2 is 1.090. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-767291",
+        "text": "Current approved instrument record for INSTRUMENT-LS66PA7. The calibration offset for INSTRUMENT-LS66PA7 is 4.98 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-315447",
+        "text": "Current approved instrument record for INSTRUMENT-LS66PA7-1. The calibration offset for INSTRUMENT-LS66PA7-1 is 7.44 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-126038",
+        "text": "Current approved instrument record for INSTRUMENT-LS66PA7-3. The calibration offset for INSTRUMENT-LS66PA7-3 is 4.02 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-LS66PA7, extract gain (calibration gain), offset (calibration offset), interval (recalibration interval) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "imprint",
+      "pages",
+      "catalog"
+    ],
+    "id": "synthetic-053",
+    "notes": [
+      {
+        "id": "SRC-722355",
+        "text": "Current approved edition record for EDITION-9Y3YNQF-2. The page count for EDITION-9Y3YNQF-2 is 670. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-943193",
+        "text": "Current approved edition record for EDITION-9Y3YNQF. The page count for EDITION-9Y3YNQF is 393. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-277160",
+        "text": "Current approved edition record for EDITION-9Y3YNQF-3. The imprint for EDITION-9Y3YNQF-3 is Press-jmpnat6nbx. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-677773",
+        "text": "Current approved edition record for EDITION-9Y3YNQF. The catalog identifier for EDITION-9Y3YNQF is catalog-c7wqg59awd. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-122680",
+        "text": "Current approved edition record for EDITION-9Y3YNQF. The imprint for EDITION-9Y3YNQF is Press-kykv35t4jw. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-504335",
+        "text": "Current approved edition record for EDITION-9Y3YNQF-1. The imprint for EDITION-9Y3YNQF-1 is Press-wqqj6w5gqz. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-9Y3YNQF, extract imprint (imprint), pages (page count), catalog (catalog identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "catalog"
+    ],
+    "id": "synthetic-054",
+    "notes": [
+      {
+        "id": "SRC-268317",
+        "text": "Current approved edition record for EDITION-Q2FLHJM. The catalog identifier for EDITION-Q2FLHJM is catalog-qx5g3nuk6t. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-450034",
+        "text": "Current approved edition record for EDITION-Q2FLHJM-1. The imprint for EDITION-Q2FLHJM-1 is Press-mhac95fmv9. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-374405",
+        "text": "Current approved edition record for EDITION-Q2FLHJM-2. The imprint for EDITION-Q2FLHJM-2 is Press-5xnqspgw55. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-987534",
+        "text": "Current approved edition record for EDITION-Q2FLHJM-5. The page count for EDITION-Q2FLHJM-5 is 546. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-470152",
+        "text": "Current approved edition record for EDITION-Q2FLHJM-4. The imprint for EDITION-Q2FLHJM-4 is Press-adc8wczwks. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-701186",
+        "text": "Current approved edition record for EDITION-Q2FLHJM-3. The imprint for EDITION-Q2FLHJM-3 is Press-8xxec2ebgq. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-Q2FLHJM, extract catalog (catalog identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "catalog",
+      "imprint"
+    ],
+    "id": "synthetic-055",
+    "notes": [
+      {
+        "id": "SRC-912398",
+        "text": "Current approved edition record for EDITION-Z5QVAE3-3. The page count for EDITION-Z5QVAE3-3 is 539. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-150648",
+        "text": "Current approved edition record for EDITION-Z5QVAE3-2. The imprint for EDITION-Z5QVAE3-2 is Press-5fqmyd7xe7. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-603680",
+        "text": "Current approved edition record for EDITION-Z5QVAE3-4. The imprint for EDITION-Z5QVAE3-4 is Press-cqct9bheyt. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-842803",
+        "text": "Current approved edition record for EDITION-Z5QVAE3. The imprint for EDITION-Z5QVAE3 is Press-yawxej5f9j. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-934584",
+        "text": "Current approved edition record for EDITION-Z5QVAE3-1. The imprint for EDITION-Z5QVAE3-1 is Press-sfynp4srdv. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-372293",
+        "text": "Current approved edition record for EDITION-Z5QVAE3. The catalog identifier for EDITION-Z5QVAE3 is catalog-t3nandzphn. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-Z5QVAE3, extract catalog (catalog identifier), imprint (imprint) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "interval",
+      "gain",
+      "offset"
+    ],
+    "id": "synthetic-056",
+    "notes": [
+      {
+        "id": "SRC-603650",
+        "text": "Current approved instrument record for INSTRUMENT-ZKFQYBD. The recalibration interval for INSTRUMENT-ZKFQYBD is 90 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-573797",
+        "text": "Current approved instrument record for INSTRUMENT-ZKFQYBD-1. The calibration offset for INSTRUMENT-ZKFQYBD-1 is 3.71 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-205907",
+        "text": "Current approved instrument record for INSTRUMENT-ZKFQYBD-3. The recalibration interval for INSTRUMENT-ZKFQYBD-3 is 49 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-986997",
+        "text": "Current approved instrument record for INSTRUMENT-ZKFQYBD. The calibration offset for INSTRUMENT-ZKFQYBD is 4.15 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-725098",
+        "text": "Current approved instrument record for INSTRUMENT-ZKFQYBD. The calibration gain for INSTRUMENT-ZKFQYBD is 1.046. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-463487",
+        "text": "Current approved instrument record for INSTRUMENT-ZKFQYBD-2. The calibration offset for INSTRUMENT-ZKFQYBD-2 is 1.99 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-ZKFQYBD, extract interval (recalibration interval), gain (calibration gain), offset (calibration offset) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "bibliographic_edition",
+    "fields": [
+      "catalog"
+    ],
+    "id": "synthetic-057",
+    "notes": [
+      {
+        "id": "SRC-198944",
+        "text": "Current approved edition record for EDITION-X4DMGKG. The catalog identifier for EDITION-X4DMGKG is catalog-cu8enpnbap. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-775341",
+        "text": "Current approved edition record for EDITION-X4DMGKG-3. The imprint for EDITION-X4DMGKG-3 is Press-4yjzh42abt. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-602693",
+        "text": "Current approved edition record for EDITION-X4DMGKG-5. The page count for EDITION-X4DMGKG-5 is 238. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-345601",
+        "text": "Current approved edition record for EDITION-X4DMGKG-2. The catalog identifier for EDITION-X4DMGKG-2 is catalog-b8mx7mxbpx. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-794524",
+        "text": "Current approved edition record for EDITION-X4DMGKG-1. The catalog identifier for EDITION-X4DMGKG-1 is catalog-r9tmump9qu. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-207556",
+        "text": "Current approved edition record for EDITION-X4DMGKG-4. The catalog identifier for EDITION-X4DMGKG-4 is catalog-2ezkjsgngm. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact edition identifier EDITION-X4DMGKG, extract catalog (catalog identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "interval",
+      "offset",
+      "gain"
+    ],
+    "id": "synthetic-058",
+    "notes": [
+      {
+        "id": "SRC-185503",
+        "text": "Current approved instrument record for INSTRUMENT-C9KB9NZ-1. The calibration gain for INSTRUMENT-C9KB9NZ-1 is 1.313. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-459505",
+        "text": "Current approved instrument record for INSTRUMENT-C9KB9NZ-2. The calibration offset for INSTRUMENT-C9KB9NZ-2 is 9.43 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-891637",
+        "text": "Current approved instrument record for INSTRUMENT-C9KB9NZ. The calibration offset for INSTRUMENT-C9KB9NZ is 9.41 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-112423",
+        "text": "Current approved instrument record for INSTRUMENT-C9KB9NZ. The recalibration interval for INSTRUMENT-C9KB9NZ is 36 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-890379",
+        "text": "Current approved instrument record for INSTRUMENT-C9KB9NZ. The calibration gain for INSTRUMENT-C9KB9NZ is 1.361. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-871942",
+        "text": "Current approved instrument record for INSTRUMENT-C9KB9NZ-3. The recalibration interval for INSTRUMENT-C9KB9NZ-3 is 180 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-C9KB9NZ, extract interval (recalibration interval), offset (calibration offset), gain (calibration gain) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "checksum",
+      "registry",
+      "version"
+    ],
+    "id": "synthetic-059",
+    "notes": [
+      {
+        "id": "SRC-407600",
+        "text": "Current approved package record for PACKAGE-HYBFCGU-3. The registry identifier for PACKAGE-HYBFCGU-3 is registry-jspz5c3cu3. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-867525",
+        "text": "Current approved package record for PACKAGE-HYBFCGU. The registry identifier for PACKAGE-HYBFCGU is registry-nskxyxzuyk. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-300982",
+        "text": "Current approved package record for PACKAGE-HYBFCGU-1. The registry identifier for PACKAGE-HYBFCGU-1 is registry-m6ef983e9g. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-136031",
+        "text": "Current approved package record for PACKAGE-HYBFCGU. The checksum identifier for PACKAGE-HYBFCGU is checksum-5jm9jz4t3c. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-817664",
+        "text": "Current approved package record for PACKAGE-HYBFCGU. The declared version for PACKAGE-HYBFCGU is 6.6.46. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-992813",
+        "text": "Current approved package record for PACKAGE-HYBFCGU-2. The checksum identifier for PACKAGE-HYBFCGU-2 is checksum-b4mj6qdrb3. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-HYBFCGU, extract checksum (checksum identifier), registry (registry identifier), version (declared version) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "instrument_calibration",
+    "fields": [
+      "gain"
+    ],
+    "id": "synthetic-060",
+    "notes": [
+      {
+        "id": "SRC-838142",
+        "text": "Current approved instrument record for INSTRUMENT-NCKSZEK-1. The calibration offset for INSTRUMENT-NCKSZEK-1 is 5.71 mV. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-312914",
+        "text": "Current approved instrument record for INSTRUMENT-NCKSZEK-5. The calibration gain for INSTRUMENT-NCKSZEK-5 is 1.120. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-225618",
+        "text": "Current approved instrument record for INSTRUMENT-NCKSZEK-4. The calibration gain for INSTRUMENT-NCKSZEK-4 is 1.558. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-735836",
+        "text": "Current approved instrument record for INSTRUMENT-NCKSZEK-3. The recalibration interval for INSTRUMENT-NCKSZEK-3 is 113 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-273769",
+        "text": "Current approved instrument record for INSTRUMENT-NCKSZEK. The calibration gain for INSTRUMENT-NCKSZEK is 1.793. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-881548",
+        "text": "Current approved instrument record for INSTRUMENT-NCKSZEK-2. The recalibration interval for INSTRUMENT-NCKSZEK-2 is 33 days. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact instrument identifier INSTRUMENT-NCKSZEK, extract gain (calibration gain) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "software_release",
+    "fields": [
+      "artifact"
+    ],
+    "id": "synthetic-061",
+    "notes": [
+      {
+        "id": "SRC-445089",
+        "text": "Current approved release record for RELEASE-7DJRFQZ. The artifact identifier for RELEASE-7DJRFQZ is artifact-jn5z4ngafx. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-669821",
+        "text": "Current approved release record for RELEASE-7DJRFQZ-1. The artifact identifier for RELEASE-7DJRFQZ-1 is artifact-ba4c9h3p9j. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-734006",
+        "text": "Current approved release record for RELEASE-7DJRFQZ-4. The runtime version for RELEASE-7DJRFQZ-4 is 7.4.37. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-478690",
+        "text": "Current approved release record for RELEASE-7DJRFQZ-3. The runtime version for RELEASE-7DJRFQZ-3 is 19.28.97. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-925835",
+        "text": "Current approved release record for RELEASE-7DJRFQZ-5. The build identifier for RELEASE-7DJRFQZ-5 is build-wxmw3tmuzm. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-767715",
+        "text": "Current approved release record for RELEASE-7DJRFQZ-2. The build identifier for RELEASE-7DJRFQZ-2 is build-xdxuy7fjdn. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact release identifier RELEASE-7DJRFQZ, extract artifact (artifact identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "version",
+      "checksum",
+      "registry"
+    ],
+    "id": "synthetic-062",
+    "notes": [
+      {
+        "id": "SRC-626051",
+        "text": "Current approved package record for PACKAGE-UC8NSSG-2. The declared version for PACKAGE-UC8NSSG-2 is 18.5.85. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-491798",
+        "text": "Current approved package record for PACKAGE-UC8NSSG. The declared version for PACKAGE-UC8NSSG is 11.0.96. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-316713",
+        "text": "Current approved package record for PACKAGE-UC8NSSG-1. The registry identifier for PACKAGE-UC8NSSG-1 is registry-exhb8zbk42. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-606632",
+        "text": "Current approved package record for PACKAGE-UC8NSSG. The checksum identifier for PACKAGE-UC8NSSG is checksum-vyqrcxpjse. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-603843",
+        "text": "Current approved package record for PACKAGE-UC8NSSG. The registry identifier for PACKAGE-UC8NSSG is registry-zyhym9urqb. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-872348",
+        "text": "Current approved package record for PACKAGE-UC8NSSG-3. The registry identifier for PACKAGE-UC8NSSG-3 is registry-t6b8p2vc35. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-UC8NSSG, extract version (declared version), checksum (checksum identifier), registry (registry identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  },
+  {
+    "domain": "dependency_record",
+    "fields": [
+      "version",
+      "checksum",
+      "registry"
+    ],
+    "id": "synthetic-063",
+    "notes": [
+      {
+        "id": "SRC-958782",
+        "text": "Current approved package record for PACKAGE-83KEYJ3. The declared version for PACKAGE-83KEYJ3 is 9.36.47. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-425079",
+        "text": "Current approved package record for PACKAGE-83KEYJ3-1. The checksum identifier for PACKAGE-83KEYJ3-1 is checksum-emtchv9ghy. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-879481",
+        "text": "Current approved package record for PACKAGE-83KEYJ3. The checksum identifier for PACKAGE-83KEYJ3 is checksum-ujrn8n2h93. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-185261",
+        "text": "Current approved package record for PACKAGE-83KEYJ3-3. The declared version for PACKAGE-83KEYJ3-3 is 6.18.71. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-971368",
+        "text": "Current approved package record for PACKAGE-83KEYJ3-2. The declared version for PACKAGE-83KEYJ3-2 is 4.13.68. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      },
+      {
+        "id": "SRC-347145",
+        "text": "Current approved package record for PACKAGE-83KEYJ3. The registry identifier for PACKAGE-83KEYJ3 is registry-gkwapux33e. This record applies only to the exact identifier stated here; similarly named identifiers are separate records."
+      }
+    ],
+    "query": "For the exact package identifier PACKAGE-83KEYJ3, extract version (declared version), checksum (checksum identifier), registry (registry identifier) from the supplied notes. Return each requested field as an object with value (the exact string, including units) and source (the single supporting note ID). Do not substitute records for similarly named identifiers."
+  }
+]

@@ -318,7 +318,7 @@ class VectorStore:
         if query_text is not None and type(query_text) is not str:
             raise ValueError("query text must be a string")
         with self._conn:
-            self._conn.execute("BEGIN")
+            self._conn.execute("BEGIN IMMEDIATE")
             self._check_index_manifest()
             fetch_k = max(top_k * 4, top_k)
             dense_rows = self._conn.execute(

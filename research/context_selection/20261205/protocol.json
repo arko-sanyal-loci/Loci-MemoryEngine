@@ -1,0 +1,35 @@
+{
+  "cases": 64,
+  "embedding": {
+    "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "name": "nomic-embed-text:v1.5"
+  },
+  "embedding_batches": 4,
+  "embedding_inputs_per_batch": 112,
+  "frozen_files": {
+    "README.md": "538964a10a3f96816ec9f6458afe6b0814823f8ba155117a6b171b4778de8c52",
+    "analyze.py": "7b4f62bffb84e6dc410bb1c96912652405089c586f43ef2259301e1b6dfa2a6b",
+    "dataset.json": "74db169be4e72b8bf9ce37dabdfa4dd7488cc5de52c55c74e03d3646ae961775",
+    "gold.json": "587150e0189c7d7f7ac0460f5a7e1abf8316af8f82c502bb5eeb8e7bd91045a1",
+    "make_dataset.py": "c2c73de52cd0fa29ddcdf592cd4e1226e537f06fc17226f09a2c030dc7c58216",
+    "run.py": "f5adc0f22a0f3dec20448ab7d432307aa25bc096361013bf21392b999c4f45c6",
+    "test_dataset.py": "97b41302e55a97ca655ed59721e058278f9103c2b8bf231656efa0f0d8e94192",
+    "test_worker.py": "50cd17507ad10776b1d20942a862a0255813d243ce9c2976459c97eb1eabfe0b"
+  },
+  "generation": {
+    "digest": "daf0f5720a817732b9c6fc91468dfebc73b03075e620c6983651fcebeb287e16",
+    "name": "loci-coder:7b"
+  },
+  "generation_calls": 128,
+  "global_seconds": 1200,
+  "id": "arc-public-context-selection-20261205-v1",
+  "no_cloud_fallback": true,
+  "no_downloads": true,
+  "no_private_data": true,
+  "no_production_admission": true,
+  "no_retries": true,
+  "ollama_version": "0.40.20",
+  "request_seconds": 60,
+  "schedule_seed": 8051205,
+  "status": "frozen_before_inference"
+}

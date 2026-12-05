@@ -4,7 +4,9 @@ Loci Engine · Billo Tech · Arko Sanyal
 """
 
 from __future__ import annotations
+import copy
 import json, math, random, re, statistics, time
+from pathlib import Path
 from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Dict, List, Optional, Tuple
@@ -555,6 +557,18 @@ def generate_session(user_archetype: str, agent_archetype: str = "cooperator",
             is_question=(rng.random() < 0.2), turn_index=i, total_turns=n_turns))
     return utterances
 
+def _independent_detection(detector, utterances, t_now):
+    """Preserve configured weights, isolate unrelated synthetic sessions.
+
+    Live trajectory detection still uses detect(); benchmark sessions get fresh
+    participant histories, including scars. No fitted weight is reset.
+    """
+    isolated = copy.copy(detector)
+    isolated._scores = {}
+    isolated._scars = {}
+    return isolated.detect("user", utterances, t_now)
+
+
 # §10 MONTE CARLO
 def run_monte_carlo(detector: DetectorEngine, n_sessions: int = 200,
                     n_turns: int = 20, archetypes: Optional[List[str]] = None,
@@ -568,7 +582,7 @@ def run_monte_carlo(detector: DetectorEngine, n_sessions: int = 200,
         for i in range(n_sessions):
             utt = generate_session(user_archetype=archetype, seed=i * 7 + 13)
             t_now = max(u.t for u in utt)
-            dr = detector.detect("user", utt, t_now)
+            dr = _independent_detection(detector, utt, t_now)
             if dr.inferred_type.split(":")[0] == archetype:
                 correct += 1
             cgis.append(dr.cgi); ais.append(dr.ai)
@@ -607,7 +621,7 @@ def tune_parameters(n_trials: int = 50, n_sessions: int = 100,
             for i in range(n_sessions // len(archetypes)):
                 utt = generate_session(user_archetype=arch, seed=i + trial * 100)
                 t_now = max(u.t for u in utt)
-                dr = engine.detect("user", utt, t_now)
+                dr = _independent_detection(engine, utt, t_now)
                 if dr.inferred_type.split(":")[0] == arch:
                     correct += 1
                 total += 1
@@ -642,7 +656,7 @@ def run_blind_validation(detector: DetectorEngine,
         if not utterances:
             continue
         t_now = max((u.t for u in utterances), default=0)
-        dr = detector.detect("user", utterances, t_now)
+        dr = _independent_detection(detector, utterances, t_now)
         scored_sessions.append(sess)
         predictions.append({
             "session_id": sess.get("id", "unknown"),
@@ -657,7 +671,9 @@ def run_blind_validation(detector: DetectorEngine,
 
     # Write predictions before unblinding
     if output_path:
-        with open(output_path, "w") as f:
+        destination = Path(output_path)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with destination.open("x") as f:
             json.dump({"predictions": predictions,
                        "timestamp": time.time(),
                        "note": "Labels NOT included — scores written before unblinding"}, f, indent=2)
@@ -769,7 +785,7 @@ def main():
     for arch in ["cooperator", "fear_hoarder", "checked_out", "defector"]:
         utt = generate_session(user_archetype=arch, seed=1)
         t_now = max(u.t for u in utt)
-        dr = engine.detect("user", utt, t_now)
+        dr = _independent_detection(engine, utt, t_now)
         print(f"  {arch:<18} → {dr.inferred_type:<36} "
               f"CGI={dr.cgi:.3f}  AI={dr.ai:.3f}  "
               f"LTS={dr.lts:.3f}  PS={dr.ps:.3f}  BCI={dr.bci:.3f}")
@@ -852,7 +868,7 @@ def main():
     for gender in ["M", "F", None]:
         utt = generate_session(user_archetype="cooperator", seed=42, gender=gender)
         t_now = max(u.t for u in utt)
-        dr = engine.detect("user", utt, t_now)
+        dr = _independent_detection(engine, utt, t_now)
         print(f"  gender={str(gender):<4}  → {dr.inferred_type:<20} LTS={dr.lts:.3f}  PS={dr.ps:.3f}")
     print("  (Identical results confirm gender has no hardcoded effect on the detector)")
 
@@ -874,7 +890,7 @@ def main():
                 "utterances":  utt,
                 "true_label":  arch,
             })
-    pred_path = "/tmp/claude-0/s/544316263939/scratchpad/blind_predictions.json"
+    pred_path = str(Path.cwd() / ("blind_predictions_" + str(time.time_ns()) + ".json"))
     bv = run_blind_validation(engine, blind_sessions, output_path=pred_path, verbose=True)
     print(f"  Blind accuracy: {bv['accuracy']:.1%}")
 

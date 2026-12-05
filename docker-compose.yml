@@ -1,0 +1,124 @@
+version: "3.9"
+
+# LOCI Memory Engine — VPS Stack
+# Target: Hostinger KVM (glassbox.billo.tech)
+# Deploy user: loci  |  Path: /home/loci/loci-memory-engine
+#
+# Usage:
+#   docker compose --profile unqualified-example config
+#   No live rollout is admitted by this example; see docs/reviews/main-consolidation-20261205.md
+#   docker compose logs -f loci-proxy
+#   docker compose down
+
+networks:
+  loci-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  glassbox-data:
+    driver: local
+  loci-db:
+    driver: local
+
+services:
+  # ── Glassbox bridge (FastAPI + uvicorn) ─────────────────────────────────────
+  loci-proxy:
+    build:
+      context: .
+      dockerfile: loci_proxy/Dockerfile
+    image: billo-tech/loci-proxy:0.3.1
+    profiles: ["unqualified-example"]
+    container_name: loci-proxy
+    restart: unless-stopped
+    networks:
+      - loci-net
+    ports:
+      # nginx terminates TLS on 9443 → forwards to 9443 container port
+      # Expose only to localhost; nginx is the public face
+      - "127.0.0.1:9443:9443"
+    volumes:
+      - glassbox-data:/app/data/glassbox
+      - loci-db:/app/data/db
+      - ./config:/app/config:ro
+    environment:
+      - LOCI_NODE_ID=vps-glassbox
+      - LOCI_VPS_MODE=1
+      - GLASSBOX_DATA_DIR=/app/data/glassbox
+      - LOCI_DB_PATH=/app/data/db/loci.db
+      - PORT=9443
+      # Secrets injected at runtime via .env or Hostinger env panel
+      - LOCI_API_KEY=${LOCI_API_KEY:?LOCI_API_KEY not set}
+      - LOCI_ALLOWED_NODES=${LOCI_ALLOWED_NODES:-workstation,laptop}
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9443/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          memory: 512M
+
+  # ── MCP daemon (read-only VPS replica) ──────────────────────────────────────
+  loci-mcp:
+    image: billo-tech/loci-proxy:0.3.1
+    profiles: ["blocked-legacy-mcp"]
+    container_name: loci-mcp
+    restart: "no"
+    networks:
+      - loci-net
+    volumes:
+      - glassbox-data:/app/data/glassbox:ro
+      - loci-db:/app/data/db:ro
+      - ./config:/app/config:ro
+    environment:
+      - LOCI_NODE_ID=vps-mcp
+      - LOCI_VPS_MODE=1
+      - GLASSBOX_DATA_DIR=/app/data/glassbox
+      - LOCI_DB_PATH=/app/data/db/loci.db
+      - PYTHONPATH=/app
+    env_file:
+      - .env
+    command: ["python3", "-c", "raise SystemExit('Legacy shared-store MCP transport is not admitted')"]
+    depends_on:
+      loci-proxy:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+  # ── nginx (TLS termination) ──────────────────────────────────────────────────
+  nginx:
+    image: nginx:1.27-alpine
+    profiles: ["unqualified-example"]
+    container_name: loci-nginx
+    restart: unless-stopped
+    networks:
+      - loci-net
+    ports:
+      - "127.0.0.1:8443:443"
+      - "127.0.0.1:8088:80"
+    volumes:
+      - ./config/nginx/loci.conf:/etc/nginx/conf.d/loci.conf:ro
+      # Certbot manages these on the host; bind-mount into container
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro
+    depends_on:
+      loci-proxy:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 60s
+      timeout: 5s
+      retries: 2

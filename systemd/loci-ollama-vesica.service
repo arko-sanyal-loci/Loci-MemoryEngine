@@ -1,0 +1,46 @@
+[Unit]
+Description=LOCI Ollama — Vesica/VSC (RTX 5060 Ti, CUDA 12.8, port 11434)
+Documentation=https://github.com/arko-sanyal-loci/LOCI-MemoryEngine
+After=network.target nvidia-persistenced.service
+Wants=nvidia-persistenced.service
+
+[Service]
+Type=simple
+# User unit: runs as the invoking user; not a templated system unit.
+
+# RTX 5060 Ti (Blackwell sm_120) — CUDA-only, Arc B70 excluded
+Environment=OLLAMA_HOST=127.0.0.1:11434
+Environment=OLLAMA_GPU_LAYER=99
+Environment=CUDA_VISIBLE_DEVICES=0
+Environment=GGML_CUDA_VISIBLE_DEVICES=0
+Environment=GGML_VK_VISIBLE_DEVICES=
+Environment=OLLAMA_MODELS=%h/.ollama/models-vesica
+Environment=OLLAMA_KEEP_ALIVE=24h
+Environment=OLLAMA_MAX_LOADED_MODELS=1
+Environment=OLLAMA_NUM_PARALLEL=2
+Environment=OLLAMA_FLASH_ATTENTION=1
+
+# Blackwell sm_120 — requires CUDA 12.8+ and driver 570.x+
+# OLLAMA_CUDA_FORCE_CUBLAS=1 enables cuBLAS path for sm_120
+Environment=OLLAMA_CUDA_FORCE_CUBLAS=1
+
+ExecStartPre=/bin/bash -c 'nvidia-smi -i 0 --query-gpu=name,memory.total,driver_version --format=csv,noheader | grep -i "5060" || { echo "RTX 5060 Ti not found at CUDA device 0"; exit 1; }'
+ExecStart=/usr/local/bin/ollama serve
+
+Restart=always
+RestartSec=5s
+TimeoutStartSec=120
+
+# Resource limits
+LimitNOFILE=65536
+LimitMEMLOCK=infinity
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.ollama
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

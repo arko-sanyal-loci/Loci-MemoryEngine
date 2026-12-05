@@ -21,7 +21,7 @@ class WorkerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);source=root/'input.json'
             source.write_text(json.dumps([dict(source_status='end_of_reader',messages=[dict(role='user',text='Synthetic example',truncated=False,credential_redaction=0)])]))
-            harness=Path(os.environ.get('CORPUS_METRIC_HARNESS',str(Path(__file__).resolve().parents[1]/'fear_and_absence_harness.py')))
+            harness=Path(os.environ.get('CORPUS_METRIC_HARNESS',str(Path(__file__).resolve().parent/'fixtures/frozen_metric_harness.py')))
             def api(port,path,payload=None,timeout=30):
                 if path=='/api/tags':return {'models':[{'name':worker.MODEL,'digest':worker.DIGEST}]}
                 if path=='/api/embed':

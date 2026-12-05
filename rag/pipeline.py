@@ -101,7 +101,7 @@ def query(question: str, top_k: int | None = None, neighborhood_window: int = 1)
     if category in {"multi_session_reasoning", "temporal_reasoning"} and neighborhood_window:
         engine = VectorStore(path=config.DB_PATH)
         try:
-            neighbors = engine.neighbors(results, window=neighborhood_window)
+            neighbors = engine.neighbors(results[:64], window=neighborhood_window)
         finally:
             engine.close()
     context_results = results + neighbors

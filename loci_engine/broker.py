@@ -290,7 +290,8 @@ class Broker:
     def _occupies(slot: _Slot) -> bool:
         # Local cancellation does not prove an in-flight provider stopped.
         return (slot.reserved or slot.status in (JobStatus.RUNNING, JobStatus.PENDING, JobStatus.UNKNOWN)
-                or (slot.future is not None and not slot.future.done()))
+                or (slot.status != JobStatus.DONE
+                    and slot.future is not None and not slot.future.done()))
 
     def _vram_used(self) -> float:
         """
@@ -583,6 +584,7 @@ class Broker:
                     slot.status = JobStatus.CANCELLED
                     slot.ended_at = time.time()
                     return
+                slot.reserved = False  # validated provider is finished before callbacks
                 slot.result   = text
                 slot.status   = JobStatus.DONE
                 slot.ended_at = time.time()

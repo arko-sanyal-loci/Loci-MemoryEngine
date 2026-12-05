@@ -125,6 +125,15 @@ class RagAppendixJournal:
         try:
             # Check again under the write lock, before extending the chain.
             self._require_integrity()
+            if event_type in ("consent_granted", "consent_revoked"):
+                # Allocation and idempotency must share the append write lock.
+                granted, version = self._state(scope)
+                wants_grant = event_type == "consent_granted"
+                if granted == wants_grant:
+                    self.conn.execute("COMMIT")
+                    return {"already_granted" if wants_grant else "already_revoked": True,
+                            "scope": scope, "consent_version": version}
+                consent_version = version + 1 if wants_grant else version
             if require_active_consent:
                 state = self.conn.execute(
                     "SELECT event_type, consent_version FROM journal_events "
@@ -162,20 +171,14 @@ class RagAppendixJournal:
         if scope not in SCOPES:
             raise ValueError(f"scope must be one of {sorted(SCOPES)}")
         purpose = _token(purpose, "purpose")
-        granted, version = self._state(scope)
-        if granted:
-            return {"already_granted": True, "scope": scope, "consent_version": version}
-        return self._append("consent_granted", scope, version + 1,
+        return self._append("consent_granted", scope, 0,
                             {"purpose": purpose}, occurred_at)
 
     def revoke_consent(self, scope: str, *, occurred_at: float | None = None) -> dict[str, Any]:
         """Stop future collection and profile reads; preserve the audit trail."""
         if scope not in SCOPES:
             raise ValueError(f"scope must be one of {sorted(SCOPES)}")
-        granted, version = self._state(scope)
-        if not granted:
-            return {"already_revoked": True, "scope": scope, "consent_version": version}
-        return self._append("consent_revoked", scope, version,
+        return self._append("consent_revoked", scope, 0,
                             {"reason": "user_withdrew_consent"}, occurred_at)
 
     def consent_status(self) -> dict[str, dict[str, Any]]:

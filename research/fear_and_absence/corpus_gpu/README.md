@@ -21,3 +21,12 @@ Four stdlib test functions use synthetic inputs and mocked API calls: exclusion/
 ## Coverage across bounded batches
 
 Manifest records UTC start time, worker/source/harness hashes and starting chunk cursor. Summary records total eligible chunks and next_chunk based on completed GPU records. After inspecting a successful pilot, continue into a NEW private output directory with --start-chunk NEXT and --source-sha SOURCE_SHA from the prior manifest. A mismatched or omitted source hash rejects nonzero continuation before GPU work. Every batch still has its own maximum256 chunks and hard wall budget; no automatic scheduler or retries. Aggregate only matching source/model/harness/worker manifests with non-overlapping contiguous intervals, and report excluded/truncated/unavailable coverage. A failed request is not silently retried. Per-chunk embedding wall time and Ollama duration fields support latency curves; absent model duration stays unknown. These are not validated behavioral accuracy curves.
+
+## Frozen metric source
+
+`fixtures/frozen_metric_harness.py` preserves the exact metric source pinned by
+this historical worker (SHA-256 `e25a7ccf007b6d3897e5bb63d8c859202e48f89b57f623f9a491a128c18b7e8e`).
+It is an archival reproduction fixture, not the current harness entry point.
+Current benchmark session-isolation and output-path repairs are in
+`../fear_and_absence_harness.py`; they do not retroactively change historical
+receipts, scores or this worker's admitted source hash. No corpus job was rerun.

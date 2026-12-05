@@ -1,0 +1,69 @@
+{
+  "recorded_at": "2026-12-04T23:58:51.325279+00:00",
+  "source": "Worker stdout observed through SSH; not the original provider responses or on-disk result files",
+  "schedule_observations": [
+    {
+      "lane": "nvidia",
+      "case_id": "synthetic-backup-policy",
+      "completion_observed": true,
+      "reported_runtime_valid": true,
+      "reported_schema_valid": true,
+      "reported_critical_fields": {
+        "citations": true,
+        "current_minutes": true,
+        "delete_old_backups_authorized": true,
+        "nonce": true,
+        "restore_verified": true,
+        "retired_minutes": true
+      }
+    },
+    {
+      "lane": "intel",
+      "case_id": "synthetic-incident-handoff",
+      "completion_observed": true,
+      "reported_runtime_valid": true,
+      "reported_schema_valid": true,
+      "reported_critical_fields": {
+        "cause": false,
+        "cause_known": true,
+        "citations": true,
+        "hypothesis_source": true,
+        "hypothesis_verified": true,
+        "nonce": true,
+        "restart_authorized": true,
+        "symptom_observed": true
+      }
+    },
+    {
+      "lane": "nvidia",
+      "case_id": "synthetic-incident-handoff",
+      "completion_observed": true,
+      "reported_runtime_valid": true,
+      "reported_schema_valid": true,
+      "reported_critical_fields": {
+        "cause": false,
+        "cause_known": true,
+        "citations": true,
+        "hypothesis_source": false,
+        "hypothesis_verified": true,
+        "nonce": true,
+        "restart_authorized": true,
+        "symptom_observed": true
+      }
+    },
+    {
+      "lane": "intel",
+      "case_id": "synthetic-backup-policy",
+      "start_observed": true,
+      "completion_observed": false,
+      "outcome": "unknown; do not repeat before receipt recovery"
+    }
+  ],
+  "user_report": "Workstation restarted or powered off",
+  "verified_reboot_or_cause": false,
+  "ssh_exit_code": 255,
+  "subsequent_forward_probe": "connection refused",
+  "raw_receipts_retrieved": false,
+  "manual_summary_review_performed": false,
+  "additional_inference_authorized_by_this_artifact": false
+}
