@@ -268,6 +268,14 @@ class Broker:
 
     # ── Complexity routing ────────────────────────────────────────────────────
 
+    def _validate_model_routes(self) -> None:
+        """Fail closed if tier routes were changed after construction."""
+        if any(value is not None and value != self.model
+               for value in self.tier_models.values()):
+            raise ValueError(
+                "Mixed-model weights are not accounted for; use separate reviewed lane admission."
+            )
+
     def _grade_job(self, job: Job) -> tuple[int, str, float]:
         """
         Grade a job's complexity and return (grade, tier, kv_budget_gb).
@@ -275,6 +283,7 @@ class Broker:
         Uses predict_or_grade: fast-path when history for step_type exists
         (Arko's ±1 observation), otherwise grades the contract text.
         """
+        self._validate_model_routes()
         if job.contract:
             grade = self._grader.grade_contract(job.contract, job.step_type)
         elif job.step_type and self._grader.predict(job.step_type) is not None:
