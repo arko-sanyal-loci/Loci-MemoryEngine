@@ -52,9 +52,15 @@ def _check_secret(authorization: Optional[str]) -> None:
 
 
 # ── /health — override proxy.py's /health ────────────────────────────────────
-# FastAPI respects the last-registered route for duplicate paths, so we add
-# ours after importing the base app which already registered its /health.
-# We use include_in_schema=True so it shows in OpenAPI.
+# The imported base app already registered /health. FastAPI resolves routes in
+# registration order, and module reloads would otherwise keep returning the
+# stale base handler (including its previous NODE_ID). Remove only the GET
+# health routes before registering this wrapper's authoritative contract.
+app.router.routes[:] = [
+    route for route in app.router.routes
+    if not (getattr(route, "path", None) == "/health"
+            and "GET" in (getattr(route, "methods", None) or set()))
+]
 
 @app.get("/health", include_in_schema=True)
 async def health():

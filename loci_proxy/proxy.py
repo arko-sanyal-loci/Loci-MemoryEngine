@@ -23,6 +23,7 @@ from __future__ import annotations
 import os
 import json
 import time
+import socket
 import logging
 import asyncio
 import hmac
@@ -60,6 +61,7 @@ API_KEY      = os.environ.get("LOCI_API_KEY", cfg.get("api_key", ""))
 if not isinstance(API_KEY, str):
     raise ValueError("LOCI API key must be a string")
 API_KEY = API_KEY.strip()
+NODE_ID = os.environ.get("LOCI_NODE_ID", socket.gethostname())
 
 # Model routing: model name → backend ("ollama" or "ipex")
 # Any model not listed falls back to "ollama"
@@ -362,7 +364,7 @@ async def health():
                 status[name] = "ok" if r.status_code < 400 else f"http {r.status_code}"
             except Exception as e:
                 status[name] = f"unreachable: {e}"
-    return {"status": "ok", "backends": status}
+    return {"status": "healthy", "node_id": NODE_ID, "backends": status}
 
 # ---------------------------------------------------------------------------
 # Entry point
