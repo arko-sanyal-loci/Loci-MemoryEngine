@@ -74,20 +74,37 @@ class UnknownCompletionError(RuntimeError):
 
 
 # Conservative VRAM estimates. Override via Broker constructor.
-# A 14B model at Q4 uses ~9 GB; KV cache at 32k context ≈ 2 GB.
 # Adjust for your model and context length.
 DEFAULT_MODEL_VRAM_GB: float = 9.0     # weight share per model (not per slot)
-DEFAULT_KV_CACHE_GB: float  = 2.0     # KV cache per active slot
+DEFAULT_KV_CACHE_GB: float  = 1.5     # KV cache per active slot (see ComplexityGrader.kv_cache_gb)
 DEFAULT_STAGING_GB: float   = 0.5     # LOCI hot-tier staging buffer per slot
 
-# Model tier → Ollama model name overrides.
-# If a job grades into "medium" or above, the broker switches the model.
-# Set to None (or leave the entry out) to keep the default model for that tier.
+# LOCI 3-Tier Model Fleet — Billo Tech dual-GPU topology
+# ───────────────────────────────────────────────────────
+# Each tier is a SEPARATE Broker instance with its own model and VRAM budget.
+# Never mix model weights inside one Broker (the constructor guards this).
+# Dispatch to the correct tier via ComplexityGrader.model_tier(grade).
+#
+#   Tier     Grades   Model                    VRAM   Device / Backend
+#   ───────  ──────   ──────────────────────── ──────  ────────────────────────────────
+#   small    1–4      qwen2.5-coder:14b-q4_k_m  ~9 GB  RTX 5060 Ti, Ollama :11434
+#   medium   5–7      codestral:22b-q4_k_m      ~12 GB RTX 5060 Ti, Ollama :11434
+#   large    8–10     qwen2.5-coder:32b-q4_k_m  ~20 GB Intel Arc B70, IPEX-LLM :11435
+#
+# Throughput estimates (tok/s, unloaded device):
+#   small  → 45–55 t/s  (3 parallel slots, 448 GB/s GDDR7)
+#   medium → 22–28 t/s  (1–2 slots; 16 GB leaves ~3.5 GB for KV + staging)
+#   large  → 18–22 t/s  (1 slot; 608 GB/s GDDR6, 32 GB headroom)
+#
+# See loci_proxy/proxy_config.yaml for the per-device YAML routing table.
+# See loci_engine/complexity.py for grade-band definitions.
+#
+# TIER_MODEL_MAP values are None here because each Broker is instantiated
+# with its own model string directly — no same-Broker tier override is used.
 TIER_MODEL_MAP: dict[str, Optional[str]] = {
-    "small"  : None,       # use the Broker's default model
-    "medium" : None,       # e.g. "qwen2.5-coder:32b"
-    "large"  : None,       # e.g. "qwen2.5-coder:72b"
-    "max"    : None,       # e.g. a hosted API endpoint (future)
+    "small"  : None,   # qwen2.5-coder:14b  — set via Broker(model="qwen2.5-coder:14b-q4_k_m")
+    "medium" : None,   # codestral:22b       — set via Broker(model="codestral:22b-q4_k_m")
+    "large"  : None,   # qwen2.5-coder:32b   — set via Broker(model="qwen2.5-coder:32b-q4_k_m", ...)
 }
 
 
