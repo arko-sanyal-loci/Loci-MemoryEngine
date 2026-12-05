@@ -48,11 +48,13 @@ def plan_history(view, *, content_bytes=1024, max_chunks=32768):
         raise ValueError('bounded integer chunk capacity required')
     if type(view) is not dict or set(view) != FIELDS:
         raise ValueError('exact label-free adapter view required')
-    if (view['format'] != 'loci.public-evaluation-input.v1'
+    if (view['format'] not in ('loci.public-evaluation-input.v1', 'loci.public-evaluation-input.v2')
             or view['time_policy'] != 'retain_source_strings_no_inferred_timezone'
             or view['source_file_provenance_verified'] is not False
             or view['private_user_authorization'] is not False):
         raise ValueError('unsupported preparation view; not an admission credential')
+    occurrence_mode = view['format'] == 'loci.public-evaluation-input.v2'
+    empty_turns = 0
     bank = _id(view['bank_id'])
     _text(view['query'], 8192)
     _text(view['query_date'], 128)
@@ -81,7 +83,13 @@ def plan_history(view, *, content_bytes=1024, max_chunks=32768):
             turn_ids.add(tid)
             if type(turn['role']) is not str or turn['role'] not in ('user', 'assistant'):
                 raise ValueError('explicit conversational role required')
-            content = _text(turn['content'], 65536)
+            if occurrence_mode:
+                content = turn['content']
+                if type(content) is not str or len(content.encode('utf-8')) > 262144:
+                    raise ValueError('bounded occurrence content required')
+            else:
+                content = _text(turn['content'], 65536)
+            empty_turns += int(not content)
             total_bytes += len(content.encode('utf-8'))
             total_turns += 1
             if total_bytes > 8 * 1024 * 1024 or total_turns > 32768:
@@ -94,10 +102,11 @@ def plan_history(view, *, content_bytes=1024, max_chunks=32768):
                 chunks.append({'id': hashlib.sha256(identity.encode()).hexdigest(),
                     'source_id': sid, 'turn_id': tid, 'source_date': date,
                     'role': turn['role'], 'start_codepoint': start, 'end_codepoint': end,
-                    'content': part, 'content_sha256': digest})
+                    'content': part, 'content_sha256': digest, 'empty_content': not bool(part)})
     return {'format': 'loci.public-history-plan.v1', 'bank_id': bank,
         'query': view['query'], 'query_date': view['query_date'], 'chunks': chunks,
         'source_count': len(source_ids), 'turn_count': total_turns,
+        'empty_turn_count': empty_turns, 'empty_turn_embedding_policy_required': bool(empty_turns),
         'content_utf8_bytes': total_bytes, 'content_byte_limit': content_bytes,
         'complete_history': True, 'token_admission_verified': False,
         'source_file_provenance_verified': False, 'private_user_authorization': False}

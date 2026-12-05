@@ -1,9 +1,66 @@
 # Public memory evaluation: source and admission review
 
-This is preparation for an independent public-data retrieval evaluation, **not a
-new benchmark result**. No dataset payload, model weight, environment package,
-judge service, private memory or GPU job was downloaded/executed for this stage.
-Only bounded public metadata/cards and upstream README/license material were read.
+The initial metadata-only preparation and its original limits are retained below.
+A subsequent pinned-payload structural audit is now complete; this is **not a
+retrieval, generation or compression-quality benchmark result**. No model weight,
+environment package, judge service, private memory or GPU job was used.
+
+## Current pinned-payload structural audit
+
+The277,383,467-byte S payload matches SHA-256
+`d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442`.
+It resides in an owner-private research-data directory outside Git and all user
+memory stores. The first bounded transfer timed out after180.88s with189,792,256
+bytes preserved. One exact HTTP206 range resume retrieved the remaining87,591,211
+bytes in72.66s; full size and hash were verified before parsing. Neither M nor
+oracle was substituted. Original transfer receipts/partial bytes remain retained.
+
+The original strict adapter accepted479/500 cases and refused21. Thirteen have
+repeated upstream session IDs: their text matches but their dates differ; none
+of these duplicate groups is referenced as evidence. Eight cases contain12 empty
+turns and/or one76,719-byte turn exceeding the original64KiB limit. No case was
+silently skipped, truncated or deduplicated. Baseline failures remain recorded.
+
+The explicit `retrieval_input_occurrences` / `grading_key_occurrences` API emits
+v2 preparation views, **not LongMemEval-V2 data**. It preserves every repeated
+source occurrence with separate opaque IDs, all dates/roles and empty text,
+allows at most256KiB per turn, and retains the original8MiB/32,768-turn bank
+bounds. Duplicated IDs referenced by evidence-session/turn labels remain errors;
+we do not guess the intended occurrence. Legacy functions retain their strict
+v1 behavior. This is a structural compatibility change, not an identity, consent,
+model-token or quality threshold relaxation.
+
+All500 cases pass the occurrence adapter and lossless history planner. All246,750
+turns reconstruct exactly; the fixed1024-content-byte policy yields400,417 chunks
+across the per-question banks, median800 and maximum908 per case. Empty turns
+retain explicit zero-content markers and require a separately reviewed embedding
+policy. These are preparation counts, not inference requests or model-token counts.
+
+Under the predeclared exact ordered-role/content full-session fingerprint rule
+(excluding dates, IDs and grading flags), all500 cases form one connected overlap
+component. The candidate question-hash partition crosses1,543 session fingerprints.
+It is **not** admitted as independent development/test histories. Do not report
+IID500-case uncertainty, blind/unseen generalization or an8–10% quality-loss bound
+from this preparation. A descriptive public-benchmark protocol without in-dataset
+tuning is a possible separate design; it would still need explicit dependence
+limitations, token/index capacity, fixed local budget and current compute admission.
+
+Aggregate evidence and code hashes: `payload-structure.json`. A reproducible
+source-only audit is available; it refuses unpinned bytes, duplicate JSON keys,
+nonfinite JSON and existing output directories. It makes no network/model calls:
+
+```bash
+python audit_payload.py --payload /research/longmemeval_s_cleaned.json \
+  --output-dir /new/private/audit-results --mode occurrences
+```
+
+Default `--mode strict` preserves the original refusal policy. Exit0 establishes
+only complete structural compatibility, not independent splits or inference
+admission. Source text and grading answers are not printed; per-case metadata
+receipts stay private. CLI reproduction matched every aggregate/structural outcome.
+19 fictional adapter/planner tests and27 subtests pass; lint has no new errors.
+
+## Historical metadata-only preparation
 
 ## Primary sources and pins
 

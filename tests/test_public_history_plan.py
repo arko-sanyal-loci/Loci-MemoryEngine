@@ -100,3 +100,77 @@ class PublicHistoryPlanTests(unittest.TestCase):
         self.assertEqual(H.source_ranking(plan, []), [])
         for ids in ([first[0]['id']] * 2, ['f' * 64], [None]):
             with self.assertRaises(ValueError): H.source_ranking(plan, ids)
+
+
+class PublicOccurrencePlanTests(unittest.TestCase):
+    setUp = PublicHistoryPlanTests.setUp
+
+    def test_repeated_non_evidence_dates_are_retained_as_distinct_occurrences(self):
+        c = copy.deepcopy(self.case)
+        c['haystack_session_ids'].append('second')
+        c['haystack_dates'].append('different source-local date')
+        c['haystack_sessions'].append(copy.deepcopy(c['haystack_sessions'][1]))
+        with self.assertRaises(ValueError): A.retrieval_input(c, namespace_salt='fixed_fixture')
+        view = A.retrieval_input_occurrences(c, namespace_salt='fixed_fixture')
+        self.assertEqual(view['format'], 'loci.public-evaluation-input.v2')
+        self.assertEqual(len({s['id'] for s in view['sources']}), 3)
+        self.assertEqual(view['sources'][1]['turns'][0]['content'], view['sources'][2]['turns'][0]['content'])
+        self.assertNotEqual(view['sources'][1]['source_date'], view['sources'][2]['source_date'])
+        self.assertNotEqual(view['sources'][1]['turns'][0]['id'], view['sources'][2]['turns'][0]['id'])
+        plan = H.plan_history(view)
+        self.assertEqual(plan['source_count'], 3)
+        self.assertEqual(len(H.source_ranking(plan, [c['id'] for c in plan['chunks']])), 3)
+
+    def test_ambiguous_duplicate_gold_sessions_and_turns_are_not_guessed(self):
+        c = copy.deepcopy(self.case)
+        c['haystack_session_ids'].append('second')
+        c['haystack_dates'].append('another date')
+        c['haystack_sessions'].append(copy.deepcopy(c['haystack_sessions'][1]))
+        for mutation in ('session', 'turn'):
+            changed = copy.deepcopy(c)
+            if mutation == 'session': changed['answer_session_ids'] = ['second']
+            else: changed['haystack_sessions'][2][0]['has_answer'] = True
+            for function in (A.retrieval_input_occurrences, A.grading_key_occurrences):
+                with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, 'ambiguous duplicate evidence'):
+                    function(changed, namespace_salt='fixed_fixture')
+
+    def test_empty_turn_is_preserved_but_never_claimed_embedding_ready(self):
+        c = copy.deepcopy(self.case)
+        c['haystack_sessions'][1][0]['content'] = ''
+        with self.assertRaises(ValueError): A.retrieval_input(c, namespace_salt='fixed_fixture')
+        view = A.retrieval_input_occurrences(c, namespace_salt='fixed_fixture')
+        plan = H.plan_history(view)
+        empty = [p for p in plan['chunks'] if p['empty_content']]
+        self.assertEqual(len(empty), 1)
+        self.assertEqual((empty[0]['start_codepoint'], empty[0]['end_codepoint'], empty[0]['content']), (0, 0, ''))
+        self.assertEqual(empty[0]['role'], 'assistant')
+        self.assertEqual(empty[0]['source_date'], c['haystack_dates'][1])
+        self.assertEqual(plan['empty_turn_count'], 1)
+        self.assertTrue(plan['empty_turn_embedding_policy_required'])
+        self.assertFalse(plan['token_admission_verified'])
+        with self.assertRaises(ValueError): H.plan_history(dict(view, format='loci.public-evaluation-input.v1'))
+
+    def test_larger_turn_is_lossless_only_in_explicit_bounded_mode(self):
+        c = copy.deepcopy(self.case)
+        c['haystack_sessions'][0][0]['content'] = 'x' * 65537
+        with self.assertRaises(ValueError): A.retrieval_input(c, namespace_salt='fixed_fixture')
+        view = A.retrieval_input_occurrences(c, namespace_salt='fixed_fixture')
+        plan = H.plan_history(view)
+        tid = view['sources'][0]['turns'][0]['id']
+        self.assertEqual(''.join(p['content'] for p in plan['chunks'] if p['turn_id'] == tid), 'x' * 65537)
+        c['haystack_sessions'][0][0]['content'] = 'x' * 262145
+        with self.assertRaises(ValueError): A.retrieval_input_occurrences(c, namespace_salt='fixed_fixture')
+
+    def test_occurrence_mode_still_separates_grading_and_banks(self):
+        changed = copy.deepcopy(self.case)
+        changed['answer'] = 'other grader value'
+        changed['answer_session_ids'] = ['second']
+        changed['haystack_sessions'][0][0]['has_answer'] = False
+        a = A.retrieval_input_occurrences(self.case, namespace_salt='fixed_fixture')
+        b = A.retrieval_input_occurrences(changed, namespace_salt='fixed_fixture')
+        self.assertEqual(H.plan_history(a), H.plan_history(b))
+        self.assertNotEqual(A.grading_key_occurrences(self.case, namespace_salt='fixed_fixture'),
+                            A.grading_key_occurrences(changed, namespace_salt='fixed_fixture'))
+        self.assertNotEqual(a['bank_id'], self.view['bank_id'])
+        self.assertEqual(A.grading_key_occurrences(self.case, namespace_salt='fixed_fixture')['source_ids'],
+                         [a['sources'][0]['id']])
