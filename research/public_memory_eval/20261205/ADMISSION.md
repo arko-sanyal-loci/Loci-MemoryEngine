@@ -110,3 +110,42 @@ cases and prior stream/CAL/canonical access/storage/semantic/manifest checks.
 Push lint has no new errors (12 known unused warnings); diff check passes. Source
 README snapshots were also matched to the connected GitHub blob SHAs; original
 private capture copies remain preserved. No runtime engine or manifest changed.
+
+## Complete-history planning preparation
+
+`history_plan.py` adds an offline, label-free planning step after `retrieval_input`.
+It validates the exact preparation schema, opaque IDs, roles, dates and original
+resource bounds again. All sources and all turns are included, or the whole call
+raises; there is no first-seven-facts selection, evidence-only pool or silent
+capacity truncation. This is evaluation tooling, not a private-store interface.
+
+Long turns split at Unicode codepoint boundaries under an explicit128–8192
+content-UTF8-byte limit. Exact adjacent start/end offsets, original roles/dates
+and content hashes support lossless reconstruction. Chunk IDs bind bank, source,
+turn, offsets and exact content. No overlap, summarization, sentence relevance,
+semantic independence, inferred timezone or ownership is asserted. Combining
+marks or qualifiers may span chunks: context assembly must reconstruct appropriate
+adjacent evidence before making an answer-quality claim.
+
+The content byte bound excludes metadata, prefixes, serialization and the query.
+It is **not** an embedding-model token bound or a provider request limit. The
+plan explicitly reports token admission, source-file provenance and private
+user authorization as unverified/false. No embedding or generation code is called;
+a pinned tokenizer/context audit must account for the final rendered request.
+Complete-bank capacity refusal is a reportable evaluation outcome, not permission
+to drop records or switch to an oracle pool.
+
+`source_ranking(plan, ranked_chunk_ids)` is an evaluator-only projection from a
+trusted generated plan to first-occurrence unique-source order. Several retrieved
+chunks from one session count once for session/source-level MRR; chunk/turn
+metrics remain separate and must name their ranking unit and cutoff. Repeated or
+foreign chunk IDs fail rather than being counted or silently skipped. No grading
+answer, category, answer-session or answer-turn label enters the planner/ranker.
+This helper does not itself calculate or publish an MRR or answer-accuracy score.
+
+Six new fictional tests cover complete multilingual reconstruction, date/role
+retention, lossless offsets, capacity refusal, label-change invariance, stable
+content-bound IDs, per-question isolation, strict schema and source-rank behavior.
+Together with the existing adapter checks:14 tests and23 subtests pass. These do
+not admit the actual500-case payload or replace split/overlap, real tokenizer,
+index-capacity, inference-budget or held-out quality gates above.
