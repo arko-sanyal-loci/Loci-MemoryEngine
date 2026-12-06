@@ -473,8 +473,14 @@ async def bridge_ollama_generate(req: OllamaGenerateReq):
     import httpx
 
     routing = route_inference(model=req.model)
-    endpoint = routing.get("endpoint") or OLLAMA_DEFAULT
-    routed_gpu = routing.get("gpu", "nvidia_rtx_5060_ti")
+    if type(routing) is not dict:
+        raise HTTPException(status_code=503, detail="Local compute admission is unavailable; no request sent")
+    endpoint = routing.get("endpoint")
+    routed_gpu = routing.get("gpu")
+    if (routing.get("queue") is True or type(endpoint) is not str or not endpoint
+            or type(routed_gpu) is not str or routed_gpu not in OLLAMA_ENDPOINTS
+            or endpoint != OLLAMA_ENDPOINTS[routed_gpu]):
+        raise HTTPException(status_code=503, detail="Safe local compute capacity is unavailable; no request sent")
 
     payload: Dict[str, Any] = {
         "model": req.model,
