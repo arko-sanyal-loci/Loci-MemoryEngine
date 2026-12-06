@@ -96,3 +96,9 @@ This upgrades the ephemeral runner rather than ignoring findings, uninstalling a
 vulnerable package to hide it, changing project dependency pins or updating user
 machines. Initial failed runs47596984198/47596989640 are retained; final audit/test
 results must be checked on the new exact head.
+
+With dependency audit passing, lint then exposed a pre-existing unused
+`typing.Optional` import in the trading module already present on base main. The
+patch removes that single unused import and regenerates the shared manifest. It
+adds no trading feature, order execution, account configuration or dependency
+change. The lint gate remains enabled and its baseline is not weakened.

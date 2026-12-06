@@ -27,7 +27,7 @@ import sqlite3
 import statistics
 import time
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Tuple
 
 # --- 1. TRS Thermal Schema Constants ---
 ALPHA_FLOOR = 0.0500
