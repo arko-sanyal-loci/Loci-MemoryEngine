@@ -87,3 +87,12 @@ execution is disabled because installed versions are fully enumerated; the audit
 still queries vulnerability data. Exact-head CI must validate this repair before
 merge. This changes audit input preparation, not the source package's security
 claims or any production environment.
+
+The repaired audit then completed dependency collection and reported the runner's
+preinstalled `setuptools79.0.1`: `PYSEC-2026-3447` (listed twice by the feed) and
+`GHSA-xmj3-9gf7-h52w`, with fixes up to84.1.0. CI now upgrades its build/audit
+bootstrap tool to `setuptools>=84.1.0` before collecting the installed package list.
+This upgrades the ephemeral runner rather than ignoring findings, uninstalling a
+vulnerable package to hide it, changing project dependency pins or updating user
+machines. Initial failed runs47596984198/47596989640 are retained; final audit/test
+results must be checked on the new exact head.

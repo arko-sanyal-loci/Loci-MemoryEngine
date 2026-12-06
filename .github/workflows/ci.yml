@@ -23,7 +23,7 @@ jobs:
         run: pip install -e ".[dev,mcp,bridge,docs]"
       - name: Audit installed dependencies
         run: |
-          python -m pip install --upgrade pip pip-audit
+          python -m pip install --upgrade pip "setuptools>=84.1.0" pip-audit
           # The editable root is reviewed source, not an installed dependency.
           python -m pip list --format=freeze --exclude-editable > "$RUNNER_TEMP/loci-audit-requirements.txt"
           pip-audit --strict --no-deps --disable-pip -r "$RUNNER_TEMP/loci-audit-requirements.txt"
