@@ -5,13 +5,13 @@
 #   pip install -r loci_proxy/requirements_gui.txt
 
 fastapi>=0.111.0
-uvicorn[standard]>=0.29.0
+uvicorn[standard]>=0.54.0
 httpx>=0.27.0
 pyyaml>=6.0
 python-dotenv>=1.0.0
 
 # OAuth + session middleware
-authlib>=1.3.0          # Google OAuth 2.0 via OIDC
+authlib>=1.9.11          # Google OAuth 2.0 via OIDC
 itsdangerous>=2.2.0     # SessionMiddleware signing (bundled with Starlette)
 starlette>=0.37.0       # SessionMiddleware (already a FastAPI dependency)
 httpx>=0.27.0           # used by authlib for OIDC discovery
