@@ -20,6 +20,7 @@ Safety Margins (5% below rated limits):
   VRAM:   95% max allocation per GPU — always keep 5% free for system overhead
 """
 
+import math
 import os
 import subprocess
 from datetime import datetime, timezone
@@ -118,7 +119,13 @@ def get_nvidia_status() -> Dict[str, Any]:
         mem_total = int(parts[5])
         util = int(parts[6])
 
+        if (not all(math.isfinite(value) for value in (temp, power_draw, power_limit))
+                or not 0 <= temp <= 200 or power_draw < 0 or power_limit <= 0
+                or not 0 <= fan <= 100 or not 0 <= util <= 100
+                or not 0 <= mem_used <= mem_total or mem_total <= 0):
+            raise ValueError("invalid NVIDIA telemetry")
         spec = GPU_SPECS["nvidia_rtx_5060_ti"]
+        safe_vram = min(spec["safe_vram_mb"], int(mem_total * 0.95))
         return {
             "gpu": "nvidia_rtx_5060_ti",
             "name": spec["name"],
@@ -132,14 +139,14 @@ def get_nvidia_status() -> Dict[str, Any]:
             "utilization_pct": util,
             "safe_power_w": spec["safe_power_watts"],
             "safe_thermal_c": spec["safe_thermal_c"],
-            "safe_vram_mb": spec["safe_vram_mb"],
+            "safe_vram_mb": safe_vram,
             "power_headroom_w": round(spec["safe_power_watts"] - power_draw, 1),
             "thermal_headroom_c": round(spec["safe_thermal_c"] - temp, 1),
-            "vram_headroom_mb": spec["safe_vram_mb"] - mem_used,
+            "vram_headroom_mb": max(0, safe_vram - mem_used),
             "within_safety_margin": (
                 power_draw <= spec["safe_power_watts"]
                 and temp <= spec["safe_thermal_c"]
-                and mem_used <= spec["safe_vram_mb"]
+                and mem_used <= safe_vram
             ),
             "active_tasks": len(ACTIVE_TASKS["nvidia_rtx_5060_ti"]),
             "can_accept_task": len(ACTIVE_TASKS["nvidia_rtx_5060_ti"]) < MAX_CONCURRENT_TASKS_PER_GPU,
@@ -170,7 +177,7 @@ def get_intel_arc_status() -> Dict[str, Any]:
         with open(f"{hwmon_path}/power1_cap") as f:
             power_cap_uw = int(f.read().strip())
             status["power_cap_w"] = power_cap_uw / 1_000_000
-    except (FileNotFoundError, ValueError):
+    except (OSError, ValueError):
         status["power_cap_w"] = None
 
     # Read temperature (may not be available if card is in D3hot)
@@ -179,7 +186,7 @@ def get_intel_arc_status() -> Dict[str, Any]:
             temp_mc = int(f.read().strip())
             status["temperature_c"] = temp_mc / 1000
             status["thermal_headroom_c"] = round(spec["safe_thermal_c"] - temp_mc / 1000, 1)
-    except (FileNotFoundError, ValueError):
+    except (OSError, ValueError):
         status["temperature_c"] = None
         status["thermal_headroom_c"] = None
         status["power_state"] = (
@@ -191,14 +198,16 @@ def get_intel_arc_status() -> Dict[str, Any]:
     # The active lane uses Vulkan, not the older OpenCL/Level Zero probe.
     # Require both the render node and the user service so routing reflects
     # the endpoint that can actually accept work.
-    service = subprocess.run(
-        ["systemctl", "--user", "is-active", "--quiet", "loci-ollama-intel.service"],
-        capture_output=True,
-        check=False,
-    )
-    status["compute_ready"] = (
-        os.path.exists("/dev/dri/renderD129") and service.returncode == 0
-    )
+    try:
+        service = subprocess.run(
+            ["systemctl", "--user", "is-active", "--quiet", "loci-ollama-intel.service"],
+            capture_output=True, check=False, timeout=3,
+        )
+        status["compute_ready"] = (
+            os.path.exists("/dev/dri/renderD129") and service.returncode == 0
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        status["compute_ready"] = False
     if status["compute_ready"] and status.get("power_state", "").startswith("D3hot"):
         status["power_state"] = "telemetry-unavailable (lane active)"
     if not status["compute_ready"]:
@@ -207,7 +216,11 @@ def get_intel_arc_status() -> Dict[str, Any]:
             "check /dev/dri/renderD129 and the Intel Vulkan lane on 127.0.0.1:11435",
         ]
 
-    status["within_safety_margin"] = True  # Can't measure load until compute is active
+    # A configured device capacity/service does not measure current free memory.
+    status["vram_free_mb"] = None
+    status["vram_headroom_mb"] = None
+    status["within_safety_margin"] = None
+    status["vram_capacity_kind"] = "configured_not_observed"
 
     return status
 
@@ -218,8 +231,10 @@ def get_full_gpu_status() -> Dict[str, Any]:
     arc = get_intel_arc_status()
 
     total_vram_mb = GPU_SPECS["nvidia_rtx_5060_ti"]["vram_mb"] + GPU_SPECS["intel_arc_b580_pro"]["vram_mb"]
-    nvidia_free = nvidia.get("vram_free_mb", 0)
-    arc_free = GPU_SPECS["intel_arc_b580_pro"]["vram_mb"]  # All free until compute active
+    free = (nvidia.get("vram_free_mb"), arc.get("vram_free_mb"))
+    free_total = sum(free) if all(_nonnegative_number(value) for value in free) else None
+    safety = (nvidia.get("within_safety_margin"), arc.get("within_safety_margin"))
+    all_safe = False if any(value is False for value in safety) else True if all(value is True for value in safety) else None
 
     return {
         "timestamp": _utc_iso(),
@@ -227,8 +242,9 @@ def get_full_gpu_status() -> Dict[str, Any]:
         "combined": {
             "total_vram_mb": total_vram_mb,
             "total_vram_gb": round(total_vram_mb / 1024, 1),
-            "estimated_free_vram_mb": nvidia_free + arc_free,
-            "all_within_safety": nvidia.get("within_safety_margin", False) and arc.get("within_safety_margin", True),
+            "total_vram_kind": "configured_capacity_not_observed",
+            "estimated_free_vram_mb": free_total,
+            "all_within_safety": all_safe,
             "total_active_tasks": len(ACTIVE_TASKS["nvidia_rtx_5060_ti"]) + len(ACTIVE_TASKS["intel_arc_b580_pro"]),
             "queued_tasks": len(TASK_QUEUE),
         },
@@ -255,14 +271,13 @@ def allocate_task(
     If the preferred GPU is full or would exceed safety margins, the task
     is either routed to the other GPU or queued.
     """
+    _require_estimate(vram_estimate_mb)
     nvidia = get_nvidia_status()
     arc = get_intel_arc_status()
 
     # Try preferred GPU first
     if preferred_gpu == "nvidia" or preferred_gpu is None:
-        if (nvidia.get("can_accept_task", False)
-            and nvidia.get("vram_headroom_mb", 0) >= vram_estimate_mb
-            and nvidia.get("within_safety_margin", False)):
+        if _can_plan(nvidia, vram_estimate_mb):
             task = {
                 "task_name": task_name,
                 "agent_id": agent_id,
@@ -275,7 +290,7 @@ def allocate_task(
 
     # Try Arc if NVIDIA is full/unavailable
     if preferred_gpu == "intel_arc" or preferred_gpu is None:
-        if arc.get("can_accept_task", False) and arc.get("compute_ready", False):
+        if arc.get("compute_ready") is True and _can_plan(arc, vram_estimate_mb):
             task = {
                 "task_name": task_name,
                 "agent_id": agent_id,
@@ -311,7 +326,8 @@ def complete_task(task_name: str, gpu: str) -> Dict[str, Any]:
     # Try to dequeue
     dequeued = []
     remaining = []
-    for queued in TASK_QUEUE:
+    # Allocation can append a held task; never iterate that growing list.
+    for queued in tuple(TASK_QUEUE):
         if not dequeued:  # Only dequeue one at a time
             result = allocate_task(
                 queued["task_name"],
@@ -373,34 +389,39 @@ def get_model_allocation_plan() -> Dict[str, Any]:
 # Inference routing (restored 2026-11-19, see OLLAMA_ENDPOINTS above)
 # ---------------------------------------------------------------------------
 
-def route_inference(model: str, vram_estimate_mb: int = 0) -> Dict[str, Any]:
-    """Pick the inference endpoint for a model from current GPU state.
+def _nonnegative_number(value):
+    return ((type(value) is int and 0 <= value <= 2**63 - 1)
+            or (type(value) is float and math.isfinite(value) and 0 <= value <= 2**63 - 1))
 
-    Priority:
-      1. NVIDIA, if it can take a task, is inside its safety margin and has the
-         VRAM headroom (when an estimate is given).
-      2. Arc, if its compute stack is installed and it can take a task.
-      3. NVIDIA anyway, if it can take a task (Arc not ready).
-      4. Neither: tell the caller to queue.
+
+def _require_estimate(value):
+    if type(value) is not int or not 0 <= value <= 2**31 - 1:
+        raise ValueError("bounded nonnegative integer memory estimate required")
+
+
+def _can_plan(status, required_mb):
+    """Conservative local planning only, not a global resource reservation."""
+    headroom = status.get("vram_headroom_mb")
+    return (status.get("can_accept_task") is True
+            and status.get("within_safety_margin") is True
+            and _nonnegative_number(headroom) and headroom >= required_mb)
+
+
+def route_inference(model: str, vram_estimate_mb: int = 0) -> Dict[str, Any]:
+    """Suggest a measured-safe lane, otherwise hold without an endpoint.
+
+    Zero retains the legacy planning interface; an executor still needs a real
+    memory estimate, current authority, and durable global resource reservation.
+    A responsive service or configured capacity is not observed free memory.
     """
+    _require_estimate(vram_estimate_mb)
     nvidia = get_nvidia_status()
     arc = get_intel_arc_status()
-
-    nvidia_ok = (
-        nvidia.get("can_accept_task", False)
-        and nvidia.get("within_safety_margin", False)
-        and (vram_estimate_mb == 0 or nvidia.get("vram_headroom_mb", 0) >= vram_estimate_mb)
-    )
-    arc_ok = arc.get("compute_ready", False) and arc.get("can_accept_task", False)
-
-    if nvidia_ok:
+    if _can_plan(nvidia, vram_estimate_mb):
         return {"gpu": "nvidia_rtx_5060_ti", "endpoint": OLLAMA_ENDPOINTS["nvidia_rtx_5060_ti"],
-                "model": model, "reason": "NVIDIA has headroom"}
-    if arc_ok:
+                "model": model, "reason": "NVIDIA has observed safe headroom"}
+    if arc.get("compute_ready") is True and _can_plan(arc, vram_estimate_mb):
         return {"gpu": "intel_arc_b580_pro", "endpoint": OLLAMA_ENDPOINTS["intel_arc_b580_pro"],
-                "model": model, "reason": "Routed to Arc: NVIDIA at capacity or short on VRAM"}
-    if nvidia.get("can_accept_task", False):
-        return {"gpu": "nvidia_rtx_5060_ti", "endpoint": OLLAMA_ENDPOINTS["nvidia_rtx_5060_ti"],
-                "model": model, "reason": "Fallback to NVIDIA: Arc compute not ready"}
+                "model": model, "reason": "Intel has observed safe headroom"}
     return {"gpu": None, "endpoint": None, "model": model,
-            "reason": "Both GPUs at capacity. Queue the task.", "queue": True}
+            "reason": "Safe measured capacity is unavailable. Hold the task.", "queue": True}
