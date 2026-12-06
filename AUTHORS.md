@@ -12,8 +12,9 @@ Founder, Billo Tech / Atlas BD
 GitHub: [@arko-sanyal-loci](https://github.com/arko-sanyal-loci)
 
 Role: All architecture decisions, design principles, research publications, system integration,
-hardware configuration, and project direction. Sole human author across all LOCI research
-publications (TD Commons defensive publications). Author on all 9 TD Commons papers.
+hardware configuration, and project direction. Author across the nine-paper LOCI catalogue:
+eight TD Commons disclosures and one TRS preprint (see PAPERS.md). The publisher lists
+Roza as a coauthor on [Art. 10843](https://www.tdcommons.org/dpubs_series/10843/).
 
 Specific contributions:
 - Heat thermodynamics: open-interval invariant (A1–A3), Constant of Hope (α), evidence accumulation
@@ -24,7 +25,7 @@ Specific contributions:
 - SessionIngester: live conversation feed → memory pipeline design
 - Multi-agent ethical architecture: Aethel Council, scar heat, competence gates, autonomy curves
 - Full system integration, operational scripts, node deployment procedures
-- All 9 TD Commons defensive publications (see PAPERS.md)
+- The nine-paper research catalogue: eight TD Commons disclosures and one TRS preprint (see PAPERS.md)
 
 ---
 
@@ -109,3 +110,24 @@ repository contains the superset of all valuable work from all three.
 
 *This document is maintained by Arko Sanyal. To dispute or update credits, open an issue in the
 canonical repository (`arko-sanyal-loci/loci-memory-engine`).*
+
+## Publication metadata verification — 6 December 2026
+
+The publisher's author lists include Arko Sanyal on all eight disclosures:
+[11089](https://www.tdcommons.org/dpubs_series/11089/),
+[11090](https://www.tdcommons.org/dpubs_series/11090/),
+[11091](https://www.tdcommons.org/dpubs_series/11091/),
+[10856](https://www.tdcommons.org/dpubs_series/10856/),
+[11666](https://www.tdcommons.org/dpubs_series/11666/),
+[11092](https://www.tdcommons.org/dpubs_series/11092/),
+[10806](https://www.tdcommons.org/dpubs_series/10806/), and
+[10843](https://www.tdcommons.org/dpubs_series/10843/).
+Article 10843 explicitly lists Arko Sanyal and Roza. Article 11666 additionally
+lists "Independent Research" as an author; this is the publisher's current metadata,
+not an independently verified person's name. Preserve that citation pending any
+publisher correction. Paper 09 is a preprint, not a ninth TD Commons disclosure.
+
+This check verifies publication metadata only. It does not independently establish
+legal inventorship, reproduce reported experiments, or change the existing contributor
+credits above. Arko Sanyal requested the authorship audit; Codex performed this metadata
+comparison and documentation correction.
