@@ -24,7 +24,9 @@ jobs:
       - name: Audit installed dependencies
         run: |
           python -m pip install --upgrade pip pip-audit
-          pip-audit --strict --skip-editable
+          # The editable root is reviewed source, not an installed dependency.
+          python -m pip list --format=freeze --exclude-editable > "$RUNNER_TEMP/loci-audit-requirements.txt"
+          pip-audit --strict --no-deps --disable-pip -r "$RUNNER_TEMP/loci-audit-requirements.txt"
       - name: Lint (fail on new diagnostics)
         run: python scripts/check_push_lint.py
       - name: Run tests (pytest also collects the unittest suites)

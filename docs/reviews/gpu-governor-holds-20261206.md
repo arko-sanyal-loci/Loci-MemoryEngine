@@ -67,3 +67,23 @@ proof that unknown remote work stopped. Real dispatch still needs those gates;
 no paid fallback, model download, private-history training or frozen-study rerun
 is added. Keep ArcNet dispatch/release holds until separately qualified. The
 existing two unused imports in the bridge are unchanged baseline lint warnings.
+
+## Existing CI audit failure discovered during review
+
+The initial candidate's CI stopped before tests at dependency auditing, as did
+unchanged base main. Job145914536055 reported `loci-memory-engine: distribution
+marked as editable` under `pip-audit --strict --skip-editable`; no completed audit
+or vulnerability-free claim follows from that failure. Historical failed runs are
+retained; they were not blindly rerun.
+
+The workflow now obtains an exact installed non-editable package list using
+`python -m pip list --format=freeze --exclude-editable`, then audits that list with
+`pip-audit --strict --no-deps --disable-pip -r ...`. The isolated runner installs
+only this root project editable; that source is under review rather than a PyPI
+third-party dependency. Installed third-party packages and the audit tool's own
+packages remain in the pinned list. Strict failures remain enabled, no vulnerability
+IDs are ignored, and no dependency constraint or protected pin changes. Resolver
+execution is disabled because installed versions are fully enumerated; the audit
+still queries vulnerability data. Exact-head CI must validate this repair before
+merge. This changes audit input preparation, not the source package's security
+claims or any production environment.
